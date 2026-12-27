@@ -3,6 +3,8 @@ CREATE TABLE source (id TEXT PRIMARY KEY, title TEXT NOT NULL, version TEXT, lic
 CREATE TABLE standard (form INTEGER, code TEXT, text TEXT NOT NULL, skill TEXT NOT NULL, page INTEGER, document TEXT NOT NULL, PRIMARY KEY (form, code));
 CREATE TABLE lexeme (id TEXT PRIMARY KEY, lang TEXT NOT NULL CHECK (lang IN ('en','zh','ms')), base TEXT NOT NULL, pinyin TEXT, pos TEXT,
   level TEXT, form INTEGER, everyday_rank INTEGER, zipf REAL, origin TEXT, UNIQUE (lang, base));
+-- which word means which, in both directions; a word can have several partners
+CREATE TABLE pair (en TEXT NOT NULL REFERENCES lexeme(id), zh TEXT NOT NULL REFERENCES lexeme(id), checked TEXT NOT NULL CHECK (checked IN ('dictionary','both ways','person')), PRIMARY KEY (en, zh));
 CREATE TABLE target (lexeme_id TEXT PRIMARY KEY REFERENCES lexeme(id), chapter INTEGER NOT NULL, mandarin TEXT NOT NULL);
 CREATE TABLE character (id TEXT PRIMARY KEY, name TEXT NOT NULL, zh TEXT NOT NULL, details TEXT NOT NULL);
 CREATE TABLE chapter (id TEXT PRIMARY KEY, no INTEGER UNIQUE NOT NULL, title_en TEXT NOT NULL, title_zh TEXT NOT NULL, status TEXT NOT NULL, version TEXT);

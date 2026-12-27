@@ -1,11 +1,13 @@
-"""Adds the next chapter to the story. Four steps, and a person reads the result between them:
+"""Adds the next chapter to the story. The editor (Claude or a person) reads the result between the steps:
 
   python -m mnle.next_chapter words              which words must come back, and which new ones may join
   python -m mnle.next_chapter plan "your idea"   an outline that continues the story, checked against its facts
   python -m mnle.next_chapter write              the scenes, each checked before the next one is written
+  python -m mnle.next_chapter revise             sends scenes back to the writer with the editor's notes
   python -m mnle.next_chapter accept             puts the draft into the story (still a draft for the teacher)
 
-Drafts are kept in build/drafts/. Nothing before `accept` changes the story.
+The editor's notes are in review.json next to the draft: {"sc02": ["Line 030: ...", "..."]}. A mistake that comes back
+becomes a rule in content/rules.json. Drafts are kept in build/drafts/. Nothing before `accept` changes the story.
 """
 import argparse
 import copy
@@ -18,6 +20,7 @@ from wordfreq import zipf_frequency
 from . import coverage, schedule, story
 from .build import ROOT, build, process
 from .generate import best_of, line_text
+from .markup import parse_line
 from .providers import PROVIDERS
 
 SCENES = (4, 6)
@@ -43,12 +46,24 @@ class Story:
         self.scores = schedule.scores(self.targets, history, self.no, lambda w: zipf_frequency(w, "en"))
         words = schedule.master()
         planned = [t["word"] for t in self.targets if t["chapter"] == self.next]
+        self.partner = {w["word"]: w["mandarin"] for w in words}
         self.boosted = schedule.boost(self.scores)
         self.pool = planned + schedule.fresh_words(words, schedule.list_coverage(words, self.segments), self.targets, self.bible["form"])
         self.folder = ROOT / "build" / "drafts" / f"ch{self.next:02d}"
 
     def before(self, lines=12):
         return "\n".join(f"{s.who} ({s.kind}): {s.en}" for s in self.segments[-lines:])
+
+
+def write_brief(site):
+    """Everything that Claude needs to direct the next chapter from inside the app: teacher only, never sent to pupils."""
+    s = Story()
+    meaning = {t["word"]: "/".join(t["mandarin"]) for t in s.targets}
+    state = {"facts": s.state["facts"], "knows": {w: sorted(k) for w, k in s.state["knows"].items()}, "objects": sorted(s.state["objects"]), "clock": list(s.state["clock"])}
+    brief = {"chapter": s.next, "plan_prompt": plan_prompt(s, "{{idea}}", rules="{{rules}}"), "write_prompt": (story.CONTENT / "prompts" / "write.txt").read_text(encoding="utf-8"),
+             "rules": json.loads((story.CONTENT / "rules.json").read_text(encoding="utf-8"))["rules"], "bible": s.bible, "characters": {w: s.characters[w] for w in s.bible["characters"]},
+             "state": state, "before": s.before(), "boosted": s.boosted, "new_words": s.pool, "new_words_to_choose": schedule.room(s.scores), "meaning": meaning, "scenes": SCENES}
+    (site / "chapters" / "next.json").write_text(json.dumps(brief, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def merged(bible, plan):
@@ -59,7 +74,7 @@ def merged(bible, plan):
     return b
 
 
-def plan_prompt(s, idea):
+def plan_prompt(s, idea, rules=None):
     b, c = s.bible, s.characters
     aim = next((x.get("aim", "") for x in b["chapters"] if x["no"] == s.next), "")
     told = "\n".join(f"- Chapter {ch['no']} {x['id']} (day {x['day']}, {x['time']}): {x['title']['en']}. {x['purpose']}" for ch in b["chapters"] if "file" in ch for x in ch["scenes"])
@@ -85,8 +100,9 @@ The story clock is at day {s.state['clock'][0]}, {s.state['clock'][1]}. Each sce
 Open questions:
 {open_threads}
 Words that pupils have not met often enough. Give every one of them to the scene where it fits best: {', '.join(s.boosted)}
-New words. Choose {schedule.room(s.scores)} that fit the idea: {', '.join(s.pool)}
-Rules: {SCENES[0]} to {SCENES[1]} scenes. Each scene is caused by an earlier one and changes something. People act on what they want and know. No coincidences, no sudden new people. Real feelings and some humour. End with a question that makes pupils want the next chapter. Fit for school.
+New words. Choose {schedule.room(s.scores)} that fit the idea, with one of the Mandarin meanings that are shown: {', '.join(f'{w} ({s.partner[w]})' if s.partner.get(w) else w for w in s.pool)}
+{rules or story.rules('plan')}
+{SCENES[0]} to {SCENES[1]} scenes. Each scene is caused by an earlier one and changes something. People act on what they want and know. No coincidences, no sudden new people. Real feelings and some humour. End with a question that makes pupils want the next chapter. Fit for school.
 Reply with JSON only:
 {{"title": {{"en": "", "zh": ""}}, "grammar": ["Past simple"],
 "places": {{"new_id": "name, only if needed"}}, "objects": {{"new_id": {{"en": ["singular", "plural"], "owner": ""}}}}, "knowledge": {{"k_new_id": "one fact that somebody learns in this chapter"}},
@@ -152,20 +168,40 @@ def targets_with(s, plan):
     return s.targets + [{"word": w["word"], "mandarin": w["zh"].split("/"), "chapter": s.next} for w in plan["new_words"] if w["word"] not in {t["word"] for t in s.targets}]
 
 
-def write_scenes(s, plan, model, candidates=2, say=print):
-    """Scene after scene. Each one starts from the facts and the last lines of the one before it."""
+def split_scenes(text):
+    """{scene id: its lines} from a draft."""
+    parts = re.split(r"^== (sc\d\d)$", text, flags=re.M)
+    return {k: [x for x in v.strip().splitlines() if x] for k, v in zip(parts[1::2], parts[2::2])}
+
+
+def write_scenes(s, plan, model, candidates=2, say=print, old=None, notes=None):
+    """Scene after scene. Each one starts from the facts and the last lines of the one before it.
+    With `old` and `notes`, only the scenes that have notes are written again."""
     bible, state, targets = merged(s.bible, plan), copy.deepcopy(s.state), targets_with(s, plan)
-    before, out = s.before(), []
+    before, done, old, notes = s.before(), {}, old or {}, notes or {}
     for x in plan["scenes"]:
-        best = best_of(x, s.next, bible, s.characters, targets, state, before, x["words"], [], model, candidates)[0]
-        if best["errors"]:
-            return out, [f"{x['id']}: {e}" for e in best["errors"]]
-        story.check_scene(x, best["segments"], bible, state)
-        out += [f"== {x['id']}", *(f"{l.id.split('-')[-1]}|{raw}" for l, raw in zip(best["segments"], best["raw"]))]
-        before = "\n".join(line_text(l) for l in best["segments"][-12:])
-        used = best["metrics"]["coverage"]
-        say(f"{x['id']} {x['title']['en']}: {len(best['raw'])} lines, {used:.0%} of its {len(x['words'])} words used, score {best['score']}")
-    return out, []
+        sid = x["id"]
+        if sid in old and sid not in notes:
+            lines = old[sid]
+            segments = [parse_line(l, f"ch{s.next:02d}", sid) for l in lines]
+        else:
+            review = ""
+            if sid in old:
+                review = "\n\nThis is your earlier version:\n" + "\n".join(old[sid]) + "\n\nThe editor read it. Keep what is good and change this:\n" + "\n".join(f"- {n}" for n in notes[sid]) + "\nSend the whole scene again as JSON, without line numbers."
+            best = best_of(x, s.next, bible, s.characters, targets, state, before, x["words"], [], model, candidates, review)[0]
+            if best["errors"]:
+                return {**old, **done}, [f"{sid}: {e}" for e in best["errors"]]
+            segments = best["segments"]
+            lines = [f"{l.id.split('-')[-1]}|{raw}" for l, raw in zip(segments, best["raw"])]
+            say(f"{sid} {x['title']['en']}: {len(lines)} lines, {best['metrics']['coverage']:.0%} of its {len(x['words'])} words used, score {best['score']}")
+        story.check_scene(x, segments, bible, state)
+        done[sid] = lines
+        before = "\n".join(line_text(l) for l in segments[-12:])
+    return done, []
+
+
+def join_scenes(scenes):
+    return "\n".join("\n".join([f"== {k}", *v]) for k, v in scenes.items())
 
 
 def accept(s, plan, text):
@@ -208,7 +244,7 @@ def show(plan):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["words", "plan", "write", "accept"])
+    ap.add_argument("step", choices=["words", "plan", "write", "revise", "accept"])
     ap.add_argument("idea", nargs="?", default="")
     ap.add_argument("--candidates", type=int, default=2)
     ap.add_argument("--provider", default="gemini", choices=PROVIDERS)
@@ -235,10 +271,13 @@ def main():
     errors = check_plan(plan, s)
     if errors:
         raise SystemExit("The outline does not fit the story:\n" + "\n".join(errors))
-    if a.step == "write":
-        model = PROVIDERS[a.provider]()
-        lines, errors = write_scenes(s, plan, model, a.candidates)
-        text_file.write_text("\n".join(lines), encoding="utf-8")
+    if a.step in ("write", "revise"):
+        model, old, notes = PROVIDERS[a.provider](), None, None
+        if a.step == "revise":
+            old = split_scenes(text_file.read_text(encoding="utf-8"))
+            notes = json.loads((s.folder / "review.json").read_text(encoding="utf-8"))
+        scenes, errors = write_scenes(s, plan, model, a.candidates, old=old, notes=notes)
+        text_file.write_text(join_scenes(scenes), encoding="utf-8")
         print(f"{model.name} {model.model}: {model.tokens} tokens. The draft is in {text_file}")
         if errors:
             raise SystemExit("Stopped, because no version of this scene passed:\n" + "\n".join(errors))

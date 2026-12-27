@@ -131,9 +131,11 @@ def load_lexicon(db, targets):
     for form, c in json.loads((DATA / "curriculum.json").read_text(encoding="utf-8")).items():
         db.executemany("INSERT INTO standard VALUES (?,?,?,?,?,?)", [(int(form), s["code"], s["text"], s["skill"], s["page"], c["document"]) for s in c["standards"]])
     with open(DATA / "words-en.csv", encoding="utf-8") as f:
-        db.executemany("INSERT INTO lexeme VALUES ('en:'||:word,'en',:word,NULL,:pos,:cefr,:form,NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
+        db.executemany("INSERT INTO lexeme VALUES ('en:'||:word,'en',:word,NULL,:pos,:cefr,NULLIF(:form,''),NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
     with open(DATA / "words-zh.csv", encoding="utf-8") as f:
-        db.executemany("INSERT INTO lexeme VALUES ('zh:'||:word,'zh',:word,:pinyin,NULL,:hsk,NULL,NULLIF(:everyday_rank,''),:zipf,'everyday use')", csv.DictReader(f))
+        db.executemany("INSERT INTO lexeme VALUES ('zh:'||:word,'zh',:word,:pinyin,NULL,:hsk,NULL,NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
+    with open(DATA / "pairs.csv", encoding="utf-8") as f:
+        db.executemany("INSERT INTO pair VALUES ('en:'||:english,'zh:'||:mandarin,:checked)", csv.DictReader(f))
     for t in targets:
         db.execute("INSERT OR IGNORE INTO lexeme VALUES (?,'en',?,NULL,'',NULL,1,NULL,NULL,'chosen for the story')", (f"en:{t['word']}", t["word"]))
         db.execute("INSERT INTO target VALUES (?,?,?)", (f"en:{t['word']}", t["chapter"], "/".join(t["mandarin"])))
@@ -177,6 +179,7 @@ def build(out=ROOT / "build", site=ROOT / "site"):
 
 
 def main():
+    from .next_chapter import write_brief  # it builds on this file
     bad = False
     for r in build():
         c = r["counts"]
@@ -190,6 +193,8 @@ def main():
         for e in r["errors"]:
             bad = True
             print("  ERROR", e)
+    if not bad:
+        write_brief(ROOT / "site")
     sys.exit(bad)
 
 

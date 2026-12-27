@@ -138,8 +138,17 @@ async function desk() {
       el('p', { className: 'words', textContent: 'The key is locked with your password and stays on the server. It is never shown again. If you change the password, paste the key once more.' }));
   };
   drawKey((await api('/api/provider')).provider);
+  const link = el('section'), drawLink = (on, url) => {
+    const msg = el('p', { className: 'msg' }), make = el('button', { type: 'button', className: on ? '' : 'go', textContent: on ? 'Make a new address' : 'Connect Claude' }), off = el('button', { type: 'button', textContent: 'Disconnect Claude' }); msg.setAttribute('role', 'status');
+    make.onclick = async () => { try { drawLink(true, (await api('/api/claude', 'POST', {})).url); } catch (e) { msg.textContent = e.message; } };
+    off.onclick = async () => { try { await api('/api/claude', 'DELETE'); drawLink(false); } catch (e) { msg.textContent = e.message; } };
+    link.replaceChildren(el('h2', { textContent: 'Claude' }), el('p', { textContent: 'Claude can choose the plot, set the rules for Gemini, have scenes written with your key and correct them. Only you can approve a chapter for pupils.' }),
+      ...(url ? [el('label', { htmlFor: 'f-mcp', textContent: 'Copy this address now. It is shown once.' }), el('input', { id: 'f-mcp', readOnly: true, value: url, onfocus() { this.select(); } }), el('p', { textContent: 'In Claude, open Settings, Connectors, Add custom connector, and paste it. Keep it private, like a password.' })] : []),
+      el('p', { textContent: on ? 'Claude has an address. A new one stops the old one.' : 'Claude is not connected.' }), el('div', { className: 'row' }, make, ...(on ? [off] : [])), msg);
+  };
+  drawLink((await api('/api/me')).claude);
   const out = el('button', { type: 'button', textContent: 'Sign out' }); out.onclick = async () => { await api('/api/logout', 'POST', {}); teacher = false; library = await api('/api/library'); location.hash = 'read'; route(); };
-  page.append(key, el('section', {}, out)); main.replaceChildren(page);
+  page.append(key, link, el('section', {}, out)); main.replaceChildren(page);
 }
 
 /* ---------- start ---------- */

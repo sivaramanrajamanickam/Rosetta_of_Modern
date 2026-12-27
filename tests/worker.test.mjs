@@ -66,3 +66,37 @@ test('names from JavaScript itself are not providers', async () => {
   const w = world(); await w.signIn();
   assert.equal((await w.call('/api/provider', 'POST', { name: 'constructor', key: 'x'.repeat(20) })).status, 400);
 });
+test('Claude plans, has Gemini write, corrects and teaches, but cannot approve', async () => {
+  const w = world(), key = 'test-key-1234567890-wxyz';
+  assert.equal((await w.call('/api/claude', 'POST', {})).status, 401);
+  await w.signIn(); await w.call('/api/provider', 'POST', { name: 'gemini', key });
+  assert.equal((await w.call('/chapters/next.json')).status, 404); // the plan of the next chapter would spoil the story
+  const path = new URL((await w.call('/api/claude', 'POST', {})).d.url).pathname;
+  assert.ok(![...w.rows.values()].join().includes(path.slice(5)));
+  const rpc = async (method, params) => (await w.call(path, 'POST', { jsonrpc: '2.0', id: 1, method, params }, { cookie: '', origin: 'https://claude.ai' })).d.result;
+  const use = async (name, args = {}) => { const r = await rpc('tools/call', { name, arguments: args }); return { bad: !!r.isError, text: r.content[0].text }; };
+  const names = (await rpc('tools/list')).tools.map(t => t.name);
+  assert.ok(names.includes('write_scene') && !names.some(n => /approve|delete/.test(n)));
+  const B = JSON.parse(await readFile(new URL('../site/chapters/next.json', import.meta.url)));
+  assert.match((await use('next_chapter')).text, /Words that pupils have not met often enough/);
+  const due = B.bible.threads.filter(t => !t.resolved && t.resolve_in <= B.chapter).map(t => t.id);
+  const scenes = [1, 2, 3, 4].map(i => ({ id: `sc0${i}`, title: { en: 'A', zh: '甲' }, day: B.state.clock[0] + 1, time: `1${i}:00`, place: 'room_9', cast: ['jun', 'mei'], purpose: 'p', events: 'e', needs: {}, introduces: [], sets: {}, learns: {}, uses: {}, words: [] }));
+  const plan = { title: { en: 'T', zh: '题' }, grammar: [], threads: { answered: due, opened: [] }, new_words: [{ word: B.new_words[0], zh: '新词' }], scenes };
+  const broken = structuredClone(plan); broken.scenes[0].needs = { 'box_1987.state': 'open' }; broken.scenes[2].day = 1; broken.threads.answered = [];
+  const no = await use('save_plan', { plan: broken }); assert.ok(no.bad); for (const x of ['needs box_1987.state = open', 'already at', 'must be answered']) assert.ok(no.text.includes(x), x);
+  assert.ok((await use('save_plan', { plan: {} })).bad);
+  const saved = JSON.parse((await use('save_plan', { plan })).text); assert.equal(Object.values(saved.words).flat().length, B.boosted.length + 1);
+  assert.ok(!(await use('save_rule', { id: 'humour', for: 'write', rule: 'One small joke in every scene.' })).bad);
+  assert.ok((await use('write_scene', { scene: 'sc02' })).bad); // in order
+  const real = globalThis.fetch, asked = []; let lines = ['mei|[Hello]1, Jun Wei.|[你好]1。', 'kavi|[Yes]1.|[是]2。'];
+  globalThis.fetch = async (u, o) => { asked.push(JSON.parse(o.body).contents[0].parts[0].text); return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ lines }) }] } }], usageMetadata: { totalTokenCount: 50 } }); };
+  try {
+    const first = JSON.parse((await use('write_scene', { scene: 'sc01' })).text); assert.equal(first.faults.length, 3);
+    assert.ok(asked[0].includes('One small joke') && !asked[0].includes('{{') && !asked[0].includes('undefined'), asked[0]);
+    const fixed = JSON.parse((await use('correct_scene', { scene: 'sc01', fixes: [{ line: 1, text: 'mei|[Hello]1, Jun Wei.|[你好]1，俊伟。' }, { line: 2, text: '' }] })).text); assert.deepEqual([fixed.faults, fixed.lines.length], [[], 1]);
+    lines = ['jun|[Good morning]1.|[早上好]1。']; await use('write_scene', { scene: 'sc01', notes: ['Too short.'] }); assert.ok(asked[1].includes('Too short.') && asked[1].includes('你好'));
+  } finally { globalThis.fetch = real; }
+  assert.equal(JSON.parse((await use('read_draft')).text).text, '== sc01\n010|jun|[Good morning]1.|[早上好]1。');
+  assert.deepEqual(JSON.parse((await use('usage')).text), { requests: 2, tokens: 100 });
+  await w.call('/api/claude', 'DELETE'); assert.equal((await w.call(path, 'POST', { jsonrpc: '2.0', id: 1, method: 'ping' })).status, 404);
+});

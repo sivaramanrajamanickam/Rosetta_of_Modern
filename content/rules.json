@@ -1,0 +1,16 @@
+{
+ "about": "Rules for the AI that writes drafts (Gemini). Claude keeps this list: after every review a repeated mistake becomes a rule. 'for' says who reads it: plan, write or both.",
+ "rules": [
+  {"id": "facts", "for": "both", "rule": "Use only facts from the story. Never invent a number, a place, a thing that was found or an event that already happened. Count money from the facts.", "why": "A trial draft said RM5 was left when the club had RM90."},
+  {"id": "reason", "for": "both", "rule": "Nobody guesses the answer. A person suspects, blames or decides only after the reader has seen the reason in an earlier line.", "why": "A trial draft let Jun Wei name Pak Din before any clue."},
+  {"id": "source", "for": "write", "rule": "Say only what the people have seen or heard themselves. If somebody found a thing on the floor, do not say later that it was on a person.", "why": "A trial draft moved the oil from the floor to Pak Din's hands."},
+  {"id": "answer", "for": "write", "rule": "Each line answers the line before it or acts on it. A new topic needs a cause.", "why": "Drafts jumped between topics to fit words in."},
+  {"id": "word", "for": "write", "rule": "A practice word must do a job in its sentence. Do not build a line only to hold a word, and do not use the same practice word in two lines next to each other. Leave it out if it does not fit.", "why": "'I had to choose between truth and my fear' was written only for the word."},
+  {"id": "show", "for": "write", "rule": "Show a feeling with something the body or hands do in this place. Do not repeat 'my heart' or 'my hands were cold' in the chapter.", "why": "Almost every scene ended with a cold heart."},
+  {"id": "voice", "for": "write", "rule": "Each person sounds different. Aiman is loud and jokes. Mei Ling is exact and asks questions. Kavitha speaks like a reporter. Jun Wei speaks in short, simple sentences but thinks in full ones. Pak Din speaks slowly, with few words. Puan Salmah asks before she tells.", "why": "Drafts gave everybody the same voice."},
+  {"id": "thought", "for": "write", "rule": "Give Jun Wei a real inner argument in two or three places: two or three thoughts one after the other that disagree with each other.", "why": "The teacher asked for a story carried mainly by monologue and dialogue."},
+  {"id": "turn", "for": "plan", "rule": "In every scene somebody wants something, something stops them, and the scene ends in a different place from where it started.", "why": "Scenes that only pass on information are dull."},
+  {"id": "mandarin", "for": "write", "rule": "Write each Mandarin line as a Malaysian Chinese speaker would say it to a 13-year-old. Do not follow the English word order. Read it alone: it must be a complete, correct sentence.", "why": "A draft joined two versions of one sentence: 我羞愧得什么也没说想保持沉默."},
+  {"id": "groups", "for": "write", "rule": "Colour whole meaning units, and give every noun, verb and time phrase that has a partner a group.", "why": "Weak pupils learn from phrases that match."}
+ ]
+}

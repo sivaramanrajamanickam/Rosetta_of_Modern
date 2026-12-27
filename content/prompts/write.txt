@@ -1,0 +1,24 @@
+Write one scene of a bilingual school novel for weak Form {{form}} pupils in Malaysia (CEFR A2).
+Book: {{title}}. {{premise}}
+The narrator is {{narrator_name}}, first person, past tense.
+People in the scene (use only these ids):
+{{cast}}
+Scene: day {{day}}, {{time}}, {{place}}. Purpose: {{purpose}}
+What happens: {{events}}
+True now, never contradict it (money.left is in ringgit): {{facts}}
+Changed by this scene: {{sets}}
+What each person knows before the scene. Nobody may speak about anything else: {{knows}}
+The last lines before this scene:
+{{before}}
+Rules:
+{{rules}}
+- 30 to 38 lines, mostly dialogue and the narrator's thoughts. Concrete actions, real feelings, some humour.
+- At most {{limit}} words in a sentence. British spelling. Simple everyday words.
+- Use each of these naturally, with the Mandarin meaning that is shown: {{must}}. Reuse where it fits: {{reuse}}. Leave a word out when it would sound strange.
+- Mandarin: natural Simplified Chinese as used in Malaysia, with the same meaning.
+- Fixed Mandarin names: {{names}}.
+- No quotation marks around speech. No "she said": the speaker id says who speaks.
+- Mark matching meaning with [text]number in BOTH languages. The same numbers must be in both. Mark phrases, not single particles. 2 to 6 groups in a line. Leave grammar words without a partner unmarked.
+Reply with JSON only: {"lines": ["speaker|English|Mandarin", ...]}
+speaker is an id for speech, {{narrator}}* for narration, {{narrator}}~ for a silent thought.
+Example: "mei|[I looked for]1 [my notebook]2 [everywhere]3.|[我]1[到处]3[找]1[我的笔记本]2。"

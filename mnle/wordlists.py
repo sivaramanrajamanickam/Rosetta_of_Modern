@@ -3,7 +3,7 @@
 English: everyday frequency (wordfreq: films, news, books, web, encyclopedia), CEFR level (CEFR-J) and the
 words named in the weekly plan's units. Mandarin: everyday frequency (wordfreq), a dictionary check (CC-CEDICT)
 and the HSK 2021 level. The form of each word is our own suggestion. No official SPM word list exists.
-Run: python -m mnle.wordlists
+Run: python -m mnle.wordlists, then python -m mnle.pairs, which adds the partners.
 """
 import csv
 import json

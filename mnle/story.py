@@ -21,6 +21,18 @@ def load_characters(path=CONTENT / "characters.json"):
     return json.loads(Path(path).read_text(encoding="utf-8"))["characters"]
 
 
+def rules(reader):
+    """The writing rules for one job: 'plan' or 'write'."""
+    items = json.loads((CONTENT / "rules.json").read_text(encoding="utf-8"))["rules"]
+    return "\n".join(f"- {r['rule']}" for r in items if r["for"] in (reader, "both"))
+
+
+def prompt(name, **values):
+    """Fills a prompt from content/prompts/. The app's own server fills the same files."""
+    text = (CONTENT / "prompts" / f"{name}.txt").read_text(encoding="utf-8").strip()
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m[1]]), text)
+
+
 def new_state():
     return {"facts": {}, "knows": {}, "objects": set(), "clock": (0, "00:00")}
 

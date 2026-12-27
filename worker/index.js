@@ -1,6 +1,7 @@
 /* The hosted app. One Worker serves the reader, keeps the approvals and the AI key (D1) and checks who is asking.
    Teacher: signed cookie after the password. Pupils: approved chapters only, no sign-in, nothing they do is sent here.
    The key is stored the way English Quest Studio does it: locked with the teacher password and never sent back. */
+import { mcp } from './mcp.js';
 const PROVIDERS = {
   gemini: { label: 'Gemini', model: 'gemini-3.8-flash', test: (p, base) => [`${base || 'https://generativelanguage.googleapis.com'}/v1beta/models/${p.model}`, { 'x-goog-api-key': p.key }] },
   claude: { label: 'Claude API', model: 'claude-sonnet-5-6', test: (p, base) => [`${base || 'https://api.anthropic.com'}/v1/models/${p.model}`, { 'x-api-key': p.key, 'anthropic-version': '2023-06-01' }] }
@@ -8,14 +9,14 @@ const PROVIDERS = {
 const COOKIE = 'rm_teacher', enc = new TextEncoder();
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-class Fault extends Error { constructor(status, message) { super(message); this.status = status; } }
+export class Fault extends Error { constructor(status, message) { super(message); this.status = status; } }
 const SAFE = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY',
   'content-security-policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 };
 const json = (d, status = 200, h = {}) => new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SAFE, ...h } });
 const same = (a, b) => { a = enc.encode(a); b = enc.encode(b); let x = a.length ^ b.length; for (let i = 0; i < a.length; i++) x |= a[i] ^ b[i % (b.length || 1)]; return x === 0; };
-const sha = async t => b64(await crypto.subtle.digest('SHA-256', enc.encode(t)));
+export const sha = async t => b64(await crypto.subtle.digest('SHA-256', enc.encode(t)));
 const sign = async (env, text) => b64(await crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', enc.encode('session:' + env.TEACHER_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), enc.encode(text)));
 
 /* ---------- saved data ---------- */
@@ -49,7 +50,7 @@ async function login(req, env, S) {
 
 /* ---------- the AI key ---------- */
 const boxKey = async env => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', enc.encode('keys:' + env.TEACHER_PASSWORD)), 'AES-GCM', false, ['encrypt', 'decrypt']);
-async function provider(env, S) {
+export async function provider(env, S) {
   const d = await S.get('meta/provider'); if (!d) return null;
   try { return { name: d.name, model: d.model, end: d.end, key: new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(d.iv) }, await boxKey(env), un64(d.box))) }; } catch { return null; }
 }
@@ -75,7 +76,7 @@ async function testKey(env, S) {
 
 /* ---------- chapters ---------- */
 const asset = (env, req, path) => env.ASSETS.fetch(new Request(new URL(path, req.url)));
-async function chapter(env, req, id) { const r = await asset(env, req, `/chapters/${id}.json`); return r.ok ? r.json() : null; }
+export async function chapter(env, req, id) { const r = await asset(env, req, `/chapters/${id}.json`); return r.ok ? r.json() : null; }
 const approved = async (S, c) => { const a = await S.get('approved/' + c.id); return !!a && a.version === c.version; };
 async function library(env, req, S, teacher) {
   const idx = await (await asset(env, req, '/chapters/index.json')).json(), out = [];
@@ -85,7 +86,7 @@ async function library(env, req, S, teacher) {
 
 async function route(req, env) {
   const u = new URL(req.url), p = u.pathname, M = req.method, S = store(env);
-  const ours = /^\/(api|chapters)\//.test(p);
+  const ours = /^\/(api|chapters|mcp)\//.test(p);
   if (!ours) {
     if (M !== 'GET' && M !== 'HEAD') throw new Fault(405, 'Not allowed.');
     const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); for (const k in SAFE) h.set(k, SAFE[k]);
@@ -93,11 +94,12 @@ async function route(req, env) {
   }
   if (!env.TEACHER_PASSWORD || env.TEACHER_PASSWORD.length < 10) throw new Fault(503, 'Set TEACHER_PASSWORD with at least 10 characters first.');
   await ready(env);
+  if (p.startsWith('/mcp/')) return mcp(req, env, S, p.slice(5));
   if (M !== 'GET' && req.headers.get('origin') !== u.origin) throw new Fault(403, 'Open the app itself to do this.');
   if (p === '/api/login' && M === 'POST') return login(req, env, S);
   const T = await isTeacher(req, env);
   if (p === '/api/library' && M === 'GET') return json(await library(env, req, S, T));
-  if (p === '/api/me' && M === 'GET') return json({ teacher: T });
+  if (p === '/api/me' && M === 'GET') return json({ teacher: T, claude: T && !!await S.get('meta/mcp') });
   const m = /^\/chapters\/(ch\d{2})(\.report)?\.json$/.exec(p);
   if (m && M === 'GET') {
     const c = await chapter(env, req, m[1]); if (!c) throw new Fault(404, 'Not found.');
@@ -110,6 +112,9 @@ async function route(req, env) {
   if (p === '/api/provider' && M === 'POST') return json({ provider: await saveKey(env, S, await body(req)) });
   if (p === '/api/provider' && M === 'DELETE') { await S.del('meta/provider'); return json({ provider: null }); }
   if (p === '/api/provider/test' && M === 'POST') return json(await testKey(env, S));
+  /* A private address for Claude. Only its fingerprint is kept, so it is shown once. */
+  if (p === '/api/claude' && M === 'POST') { const t = b64(crypto.getRandomValues(new Uint8Array(32))); await S.set('meta/mcp', { hash: await sha(t) }); return json({ url: `${u.origin}/mcp/${t}` }); }
+  if (p === '/api/claude' && M === 'DELETE') { await S.del('meta/mcp'); return json({ ok: true }); }
   if (p === '/api/approve' && M === 'POST') {
     const b = await body(req), c = /^ch\d{2}$/.test(b.id) && await chapter(env, req, b.id); if (!c) throw new Fault(404, 'That chapter was not found.');
     if (!b.on) { await S.del('approved/' + c.id); return json({ approved: false }); }

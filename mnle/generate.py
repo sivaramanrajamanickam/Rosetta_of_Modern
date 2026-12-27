@@ -19,30 +19,14 @@ NOT_SCORED = ["coherence beyond the declared facts", "translation accuracy", "na
 
 
 def make_prompt(scene, bible, characters, before, must, reuse, state):
-    cast = "\n".join(f"- {w}: {characters[w]['name']} = {characters[w]['zh']}. {characters[w]['person']} Speech: {characters[w]['talk']}" for w in scene["cast"])
-    return f"""Write one scene of a bilingual school novel for weak Form {bible['form']} pupils in Malaysia (CEFR A2).
-Book: {bible['title']['en']}. {bible['premise']}
-The narrator is {characters[bible['narrator']]['name']}, first person, past tense.
-People in the scene (use only these ids):
-{cast}
-Scene: day {scene['day']}, {scene['time']}, {bible['places'][scene['place']]}. Purpose: {scene['purpose']}
-What happens: {scene['events']}
-True now, never contradict it (money.left is in ringgit): {json.dumps({**state['facts'], **scene['needs']}, ensure_ascii=False)}
-Changed by this scene: {json.dumps(scene['sets'], ensure_ascii=False)}
-What each person knows before the scene. Nobody may speak about anything else: {json.dumps({w: [bible['knowledge'].get(k, k) for k in sorted(state['knows'].get(w, ()))] for w in scene['cast']})}
-The last lines before this scene:
-{before}
-Rules:
-- 22 to 30 lines, mostly dialogue and the narrator's thoughts. Each line answers the one before it. Concrete actions, real feelings, some humour.
-- At most {bible['limits']['max_words_per_sentence']} words in a sentence. British spelling. Simple everyday words.
-- Use each of these naturally, with the Mandarin meaning that is shown: {', '.join(must)}. Reuse where it fits: {', '.join(reuse) or 'any earlier word'}. Leave a word out when it would sound strange.
-- Mandarin: natural Simplified Chinese as used in Malaysia, with the same meaning.
-- Fixed Mandarin names: {', '.join(f'{k} = {v}' for k, v in bible['fixed_names'].items())}.
-- No quotation marks around speech. No "she said": the speaker id says who speaks.
-- Mark matching meaning with [text]number in BOTH languages. The same numbers must be in both. Mark phrases, not single particles. 2 to 6 groups in a line. Leave grammar words without a partner unmarked.
-Reply with JSON only: {{"lines": ["speaker|English|Mandarin", ...]}}
-speaker is an id for speech, {bible['narrator']}* for narration, {bible['narrator']}~ for a silent thought.
-Example: "mei|[I looked for]1 [my notebook]2 [everywhere]3.|[我]1[到处]3[找]1[我的笔记本]2。" """
+    dump = lambda x: json.dumps(x, ensure_ascii=False)
+    return story.prompt("write", form=bible["form"], title=bible["title"]["en"], premise=bible["premise"], narrator=bible["narrator"], narrator_name=characters[bible["narrator"]]["name"],
+                        cast="\n".join(f"- {w}: {characters[w]['name']} = {characters[w]['zh']}. {characters[w]['person']} Speech: {characters[w]['talk']}" for w in scene["cast"]),
+                        day=scene["day"], time=scene["time"], place=bible["places"][scene["place"]], purpose=scene["purpose"], events=scene["events"],
+                        facts=dump({**state["facts"], **scene["needs"]}), sets=dump(scene["sets"]),
+                        knows=dump({w: [bible["knowledge"].get(k, k) for k in sorted(state["knows"].get(w, ()))] for w in scene["cast"]}),
+                        before=before, rules=story.rules("write"), limit=bible["limits"]["max_words_per_sentence"], must=", ".join(must), reuse=", ".join(reuse) or "any earlier word",
+                        names=", ".join(f"{k} = {v}" for k, v in bible["fixed_names"].items()))
 
 
 def read_answer(text, scene, chapter):
@@ -79,10 +63,10 @@ def line_text(s):
     return f"{s.who} ({s.kind}): {s.en}"
 
 
-def best_of(scene, chapter_no, bible, characters, targets, state, before, must, reuse, model, candidates):
-    """Several versions of one scene, best first."""
+def best_of(scene, chapter_no, bible, characters, targets, state, before, must, reuse, model, candidates, review=""):
+    """Several versions of one scene, best first. `review` holds an earlier version and what the editor wants changed."""
     meaning = {t["word"]: "/".join(t["mandarin"]) for t in targets}
-    prompt = make_prompt(scene, bible, characters, before, [f"{w} ({meaning[w]})" if w in meaning else w for w in must], reuse, state)
+    prompt = make_prompt(scene, bible, characters, before, [f"{w} ({meaning[w]})" if w in meaning else w for w in must], reuse, state) + review
     out = []
     for _ in range(candidates):
         ask = prompt

@@ -61,8 +61,9 @@ def room(rows):
 
 
 def master():
+    """The words to teach. Words that are only there as the partner of a Mandarin word have no form and are left out."""
     with open(DATA / "words-en.csv", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        return [w for w in csv.DictReader(f) if w["source"] != "partner"]
 
 
 def list_coverage(words, segments):

@@ -4,7 +4,7 @@ import shutil
 
 import pytest
 
-from mnle import build, coverage, generate, next_chapter, schedule, story
+from mnle import build, coverage, generate, next_chapter, pairs, schedule, story
 from mnle.english import find_lexeme, lemma, tokenize
 from mnle.mandarin import annotate, segment
 from mnle.markup import MarkupError, parse_chapter, parse_line
@@ -275,7 +275,40 @@ def test_a_chapter_is_accepted_or_taken_back_completely(tmp_path, monkeypatch):
 def test_scenes_are_written_one_after_the_other():
     plan, _ = next_chapter.make_plan(STORY, "idea", Replay([json.dumps(outline())]))
     ok = json.dumps({"lines": ["mei|[Hello]1.|[你好]1。"]})
-    lines, errors = next_chapter.write_scenes(STORY, plan, Replay([ok] * 4), 1, say=lambda *_: None)
-    assert errors == [] and lines[:2] == ["== sc01", "010|mei|[Hello]1.|[你好]1。"] and len(lines) == 8
-    lines, errors = next_chapter.write_scenes(STORY, plan, Replay([ok, LEAK, LEAK]), 1, say=lambda *_: None)
-    assert "kavi speaks" in errors[0] and len(lines) == 2
+    quiet = lambda *_: None
+    scenes, errors = next_chapter.write_scenes(STORY, plan, Replay([ok] * 4), 1, say=quiet)
+    assert errors == [] and scenes["sc01"] == ["010|mei|[Hello]1.|[你好]1。"] and len(scenes) == 4
+    assert next_chapter.split_scenes(next_chapter.join_scenes(scenes)) == scenes
+    part, errors = next_chapter.write_scenes(STORY, plan, Replay([ok, LEAK, LEAK]), 1, say=quiet)
+    assert "kavi speaks" in errors[0] and len(part) == 1
+    # only the scene with a note is written again, and the writer sees the note
+    asked = []
+    model = Replay([json.dumps({"lines": ["mei|[Good morning]1.|[早上好]1。"]})])
+    ask, model.ask = model.ask, lambda p: asked.append(p) or ask(p)
+    new, errors = next_chapter.write_scenes(STORY, plan, model, 1, say=quiet, old=scenes, notes={"sc02": ["Too short."]})
+    assert errors == [] and "早上好" in new["sc02"][0] and new["sc01"] == scenes["sc01"] and new["sc03"] == scenes["sc03"]
+    assert len(asked) == 1 and "Too short." in asked[0]
+
+
+def test_the_writer_and_the_planner_get_their_rules():
+    assert "Nobody guesses" in story.rules("write") and "Nobody guesses" in story.rules("plan")
+    assert "somebody wants something" in story.rules("plan") and "somebody wants something" not in story.rules("write")
+
+
+# ---- pairs ----
+def test_every_word_has_a_partner_in_the_other_list():
+    en, zh, rows = pairs.load("words-en.csv"), pairs.load("words-zh.csv"), pairs.load("pairs.csv")
+    english, mandarin = {r["word"] for r in en}, {r["word"] for r in zh}
+    assert [r["word"] for r in en if not r["mandarin"]] == [] and [r["word"] for r in zh if not r["english"]] == []
+    assert all(r["english"] in english and r["mandarin"] in mandarin for r in rows)
+    assert len(english) == len(en) and len(mandarin) == len(zh)
+
+
+def test_a_missing_partner_is_added_to_the_other_list():
+    en = [dict(word="key", form="1", cefr="A1", pos="noun", everyday_rank="1", zipf="5", source="everyday use")]
+    zh = [dict(word="门", pinyin="mén", characters="1", hsk="1", everyday_rank="1", zipf="5", check="")]
+    a, b, rows = pairs.join(en, zh, {"en": {"key": ["钥匙"]}, "zh": {"门": ["door"]}})
+    assert [(r["word"], r["mandarin"]) for r in a] == [("key", "钥匙"), ("door", "门")]
+    assert [(r["word"], r["english"]) for r in b][1] == ("钥匙", "key") and {r["checked"] for r in rows} == {"dictionary"}
+    again = pairs.join(a, b, {"en": {"key": ["钥匙"]}, "zh": {"门": ["door"]}})
+    assert len(again[0]) == 2 and len(again[1]) == 2  # a second run does not add them twice
