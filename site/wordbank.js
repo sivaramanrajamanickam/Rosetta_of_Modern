@@ -55,6 +55,8 @@ globalThis.WORDBANK = async (page, { el, api, para, form, field }) => {
     for (const a of add) for (const side of [EN, ZH]) { const w = parts(side, a.en, a.zh)[0]; if (listed(side, w) && !partners(side, w, next).length) throw new Error(`“${w}” would have no partner. Give it the right one first.`); }
     take((await api('/api/words/mine', 'POST', { changes: add })).list); editing = null; paint(); msg.textContent = note;
   }
+  /* The next match to check gets the focus, so that many can be confirmed with the Enter key. */
+  async function confirm(p) { const at = [...list.querySelectorAll('.right')].indexOf(document.activeElement); await save([{ ...p, say: 'right' }], `Confirmed: ${p.en} = ${p.zh}`); if (at >= 0) list.querySelectorAll('.right')[at]?.focus(); }
   const act = run => async () => { try { await run(); } catch (e) { msg.textContent = e.message; } };
   /* A pair that only the corrections hold is taken out of them. A pair of the lists is marked as wrong. */
   const drop = p => ({ ...p, say: base.has(id(p.en, p.zh)) ? 'wrong' : 'clear' });
@@ -93,7 +95,7 @@ globalThis.WORDBANK = async (page, { el, api, para, form, field }) => {
     const mates = partners(side, word), body = el('div', {}, ...mates.flatMap(m => {
       const p = pairOf(side, word, m), key = id(p.en, p.zh), check = toCheck(p.en, p.zh), x = wordOf(other, m), c = said(p.en, p.zh);
       return [el('div', { className: 'partner' + (check ? ' check' : '') }, ...(other === ZH ? [zhText(m), el('span', { textContent: x.pinyin })] : [el('span', { className: 'means', textContent: m })]), el('span', { className: 'status', textContent: statusOf(p.en, p.zh) }),
-        el('span', { className: 'acts' }, check ? button('Right', act(() => save([{ ...p, say: 'right' }], `Confirmed: ${p.en} = ${p.zh}`).then(() => list.querySelector('.check .right')?.focus({ preventScroll: false }))), 'go right') : null, c ? button('Undo', act(() => undo(c))) : null, button('Change', open(m, `${word}|${m}`)))),
+        el('span', { className: 'acts' }, check ? button('Right', act(() => confirm(p)), 'go right') : null, c ? button('Undo', act(() => undo(c))) : null, button('Change', open(m, `${word}|${m}`)))),
       ...(editing === `${word}|${m}` ? [editor(side, word, m)] : [])];
     }), mates.length ? null : el('p', { className: 'words-note', textContent: 'No partner now, so this word leaves the list.' }), editing === `${word}|` ? editor(side, word) : button('Add a partner', open(null, `${word}|`), 'more'));
     return el('div', { className: 'wordrow' }, el('div', {}, side === ZH ? zhText(word, 'headword') : el('span', { className: 'headword', textContent: word }), side === ZH && r.pinyin ? el('div', { textContent: r.pinyin }) : null, el('small', { textContent: facts })), body);
