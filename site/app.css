@@ -130,3 +130,5 @@ ruby{ruby-position:over}rt{font-size:max(13px,.46em);user-select:none;opacity:.9
 .scroll{overflow-x:auto}details summary{cursor:pointer;padding:10px 0;font-weight:700}
 .prompt{white-space:pre-wrap;font-size:16px}.flag{display:block;padding:8px 0;border-bottom:1px solid #ccc;color:inherit}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* syllabus lists on the teacher's page */
+details li { margin: .4em 0; } details li [lang] { font-size: 1.35em; }

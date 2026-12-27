@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 CREATE TABLE source (id TEXT PRIMARY KEY, title TEXT NOT NULL, version TEXT, licence TEXT NOT NULL, address TEXT, used_for TEXT NOT NULL);
-CREATE TABLE standard (form INTEGER, code TEXT, text TEXT NOT NULL, skill TEXT NOT NULL, page INTEGER, document TEXT NOT NULL, PRIMARY KEY (form, code));
+CREATE TABLE standard (language TEXT NOT NULL, form INTEGER, code TEXT, text TEXT NOT NULL, skill TEXT NOT NULL, page INTEGER, document TEXT NOT NULL, PRIMARY KEY (language, form, code));
 CREATE TABLE lexeme (id TEXT PRIMARY KEY, lang TEXT NOT NULL CHECK (lang IN ('en','zh','ms')), base TEXT NOT NULL, pinyin TEXT, pos TEXT,
   level TEXT, form INTEGER, everyday_rank INTEGER, zipf REAL, origin TEXT, UNIQUE (lang, base));
 -- which word means which, in both directions; a word can have several partners

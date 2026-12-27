@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from mnle import build, comic, coverage, generate, next_chapter, pairs, schedule, story, textbooks
+from mnle import build, comic, coverage, curriculum, generate, next_chapter, pairs, schedule, story, textbooks
 from mnle.english import find_lexeme, lemma, tokenize
 from mnle.mandarin import annotate, segment
 from mnle.markup import MarkupError, parse_chapter, parse_line
@@ -146,7 +146,20 @@ def test_name_translated_differently():
 
 def test_curriculum_codes_must_be_real():
     ch = dict(CH1, standards=["3.3.1", "9.9.9"])
-    assert build.curriculum_errors(ch, 1) == ["standard 9.9.9 is not in the Form 1 document"]
+    assert curriculum.errors(ch, 1) == ["standard 9.9.9 is not in the Form 1 document"]
+    # 5.3.1 exists in Form 2, but the new Form 1 document has no part 5
+    zh = dict(CH1, standards_zh=["3.1.1", "5.3.1"])
+    assert curriculum.errors(zh, 1) == ["Mandarin standard 5.3.1 is not in the Form 1 document"] and not curriculum.errors(dict(zh, standards=[]), 2)
+
+
+def test_plan_offers_only_unused_sayings():
+    every = curriculum.sayings(1, "")
+    assert len(every) == 20 and curriculum.sayings(2, "") == []
+    left = curriculum.sayings(1, "爸爸说：“己所不欲，勿施于人。”")
+    assert len(left) == 19 and all("己所不欲" not in s["zh"] for s in left)
+    s = next_chapter.Story()
+    prompt = next_chapter.plan_prompt(s, "an idea")
+    assert "Tourism" in prompt and s.syllabus["sayings"][0]["zh"] in prompt
 
 
 # ---- generator ----

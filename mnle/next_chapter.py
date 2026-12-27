@@ -17,7 +17,7 @@ import re
 
 from wordfreq import zipf_frequency
 
-from . import coverage, schedule, story
+from . import coverage, curriculum, schedule, story
 from .build import ROOT, build, process
 from .generate import best_of, line_text
 from .markup import parse_line
@@ -49,6 +49,7 @@ class Story:
         self.partner = {w["word"]: w["mandarin"] for w in words}
         self.boosted = schedule.boost(self.scores)
         self.pool = planned + schedule.fresh_words(words, schedule.list_coverage(words, self.segments), self.targets, self.bible["form"])
+        self.syllabus = curriculum.summary(self.bible, "".join(x.zh for x in self.segments))
         self.folder = ROOT / "build" / "drafts" / f"ch{self.next:02d}"
 
     def before(self, lines=12):
@@ -62,7 +63,7 @@ def write_brief(site):
     state = {"facts": s.state["facts"], "knows": {w: sorted(k) for w, k in s.state["knows"].items()}, "objects": sorted(s.state["objects"]), "clock": list(s.state["clock"])}
     brief = {"chapter": s.next, "plan_prompt": plan_prompt(s, "{{idea}}", rules="{{rules}}"), "write_prompt": (story.CONTENT / "prompts" / "write.txt").read_text(encoding="utf-8"),
              "rules": json.loads((story.CONTENT / "rules.json").read_text(encoding="utf-8"))["rules"], "bible": s.bible, "characters": {w: s.characters[w] for w in s.bible["characters"]},
-             "state": state, "before": s.before(), "boosted": s.boosted, "new_words": s.pool, "new_words_to_choose": schedule.room(s.scores), "meaning": meaning, "scenes": SCENES}
+             "state": state, "before": s.before(), "boosted": s.boosted, "new_words": s.pool, "new_words_to_choose": schedule.room(s.scores), "meaning": meaning, "scenes": SCENES, "syllabus": s.syllabus}
     (site / "chapters" / "next.json").write_text(json.dumps(brief, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -72,6 +73,13 @@ def merged(bible, plan):
     for part in ("places", "objects", "knowledge"):
         b[part] = {**plan.get(part, {}), **b[part]}
     return b
+
+
+def sayings_note(s):
+    if not s.syllabus["sayings"]:
+        return ""
+    return ("Famous sayings that the Mandarin syllabus teaches in this form and the story has not used. At most one, and only if a person has a real reason to say it. Then name the saying and the speaker in 'events': "
+            + " ".join(f"{x['zh']} ({x['meaning']})" for x in s.syllabus["sayings"]) + "\n")
 
 
 def plan_prompt(s, idea, rules=None):
@@ -101,7 +109,8 @@ Open questions:
 {open_threads}
 Words that pupils have not met often enough. Give every one of them to the scene where it fits best: {', '.join(s.boosted)}
 New words. Choose {schedule.room(s.scores)} that fit the idea, with one of the Mandarin meanings that are shown: {', '.join(f'{w} ({s.partner[w]})' if s.partner.get(w) else w for w in s.pool)}
-{rules or story.rules('plan')}
+Themes of the English syllabus: {'; '.join(s.syllabus['themes']['en'])}. Themes of the Mandarin syllabus: {'; '.join(s.syllabus['themes']['zh'])}. Let the chapter touch one or two of them through what happens. Nobody gives a lesson about a theme.
+{sayings_note(s)}{rules or story.rules('plan')}
 {SCENES[0]} to {SCENES[1]} scenes. Each scene is caused by an earlier one and changes something. People act on what they want and know. No coincidences, no sudden new people. Real feelings and some humour. End with a question that makes pupils want the next chapter. Fit for school.
 Reply with JSON only:
 {{"title": {{"en": "", "zh": ""}}, "grammar": ["Past simple"],
@@ -214,7 +223,7 @@ def accept(s, plan, text):
         if t["id"] in plan["threads"]["answered"]:
             t["resolved"] = sid
     bible["threads"] += [{**t, "opened": sid} for t in plan["threads"]["opened"]]
-    chapter = {"no": s.next, "title": plan["title"], "status": "draft", "grammar": plan["grammar"], "standards": [], "file": new_file.name, "idea": plan["idea"], "scenes": plan["scenes"]}
+    chapter = {"no": s.next, "title": plan["title"], "status": "draft", "grammar": plan["grammar"], "standards": [], "standards_zh": curriculum.STORY, "file": new_file.name, "idea": plan["idea"], "scenes": plan["scenes"]}
     bible["chapters"] = sorted([c for c in bible["chapters"] if c["no"] != s.next] + [chapter], key=lambda c: c["no"])
     new_file.write_text(f"# Chapter {s.next}. Written by the generator from the teacher's idea. The format is explained at the top of ch01.txt.\n{text}\n", encoding="utf-8")
     try:

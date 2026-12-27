@@ -218,6 +218,11 @@
     "3.3.1",
     "3.3.2"
    ],
+   "standards_zh": [
+    "1.1.1",
+    "3.1.1",
+    "3.1.2"
+   ],
    "file": "ch01.txt",
    "scenes": [
     {
@@ -457,6 +462,11 @@
     "2.2.2",
     "3.2.1",
     "3.3.2"
+   ],
+   "standards_zh": [
+    "1.1.1",
+    "3.1.1",
+    "3.1.2"
    ],
    "file": "ch02.txt",
    "scenes": [
@@ -714,6 +724,11 @@
     "Past simple"
    ],
    "standards": [],
+   "standards_zh": [
+    "1.1.1",
+    "3.1.1",
+    "3.1.2"
+   ],
    "file": "ch03.txt",
    "idea": "Mei Ling's notebook is missing and the club searches for it like detectives. The clues point to Pak Din. He was at the door, and he took the notebook to protect Jun Wei, not to hurt him. He gives it back to Jun Wei alone and says: a true thing must come from your own mouth. Jun Wei has to decide whether to tell the club. Plot chosen by Claude. Pak Din's reason: in 1987 he stayed silent himself.",
    "scenes": [

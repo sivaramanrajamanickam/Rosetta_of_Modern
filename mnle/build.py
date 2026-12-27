@@ -11,7 +11,7 @@ from pathlib import Path
 
 from wordfreq import zipf_frequency
 
-from . import comic, coverage, schedule, story
+from . import comic, coverage, curriculum, schedule, story
 from .english import tokenize
 from .mandarin import DATA, annotate
 from .markup import parse_chapter
@@ -62,16 +62,11 @@ def check_alignment(seg, info):
     return errors
 
 
-def curriculum_errors(chapter, form):
-    known = {s["code"] for s in json.loads((DATA / "curriculum.json").read_text(encoding="utf-8"))[str(form)]["standards"]}
-    return [f"standard {c} is not in the Form {form} document" for c in chapter["standards"] if c not in known]
-
-
 def process(chapter, bible, characters, targets, state):
     cid = f"ch{chapter['no']:02d}"
     segments = parse_chapter((story.CONTENT / chapter["file"]).read_text(encoding="utf-8"), cid)
     errors, notes, state = story.check_chapter(chapter, segments, bible, characters, state)
-    errors += curriculum_errors(chapter, bible["form"])
+    errors += curriculum.errors(chapter, bible["form"])
     pictures, wrong = comic.load(chapter, segments, characters)
     errors += wrong
     info = {}
@@ -130,8 +125,9 @@ def package(chapter, r, bible, characters, targets, ver):
 
 def load_lexicon(db, targets):
     db.executemany("INSERT INTO source VALUES (:id,:title,:version,:licence,:address,:used_for)", json.loads((DATA / "sources.json").read_text(encoding="utf-8")))
-    for form, c in json.loads((DATA / "curriculum.json").read_text(encoding="utf-8")).items():
-        db.executemany("INSERT INTO standard VALUES (?,?,?,?,?,?)", [(int(form), s["code"], s["text"], s["skill"], s["page"], c["document"]) for s in c["standards"]])
+    for lang in curriculum.FILES:
+        for form, c in curriculum.load(lang).items():
+            db.executemany("INSERT INTO standard VALUES (?,?,?,?,?,?,?)", [(lang, int(form), s["code"], s["text"], s["skill"], s["page"], c["document"]) for s in c["standards"]])
     with open(DATA / "words-en.csv", encoding="utf-8") as f:
         db.executemany("INSERT INTO lexeme VALUES ('en:'||:word,'en',:word,NULL,:pos,:cefr,NULLIF(:form,''),NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
     with open(DATA / "words-zh.csv", encoding="utf-8") as f:

@@ -78,7 +78,7 @@ export async function saveRule(env, req, st, a) {
 /* What the teacher's page shows about the next chapter. */
 export async function nextJob(env, req, st) {
   const B = await brief(env, req), d = await st.get(`draft/${B.chapter}`);
-  return { chapter: B.chapter, rules: await rulesOf(st, B), new_words_to_choose: B.new_words_to_choose, write_prompt: B.write_prompt, usage: (await st.get('usage')) || { requests: 0, tokens: 0 },
+  return { chapter: B.chapter, rules: await rulesOf(st, B), new_words_to_choose: B.new_words_to_choose, syllabus: B.syllabus, write_prompt: B.write_prompt, usage: (await st.get('usage')) || { requests: 0, tokens: 0 },
     draft: d && { title: d.plan.title?.en || '', scenes: d.plan.scenes.length, written: Object.keys(d.scenes).length } };
 }
 
