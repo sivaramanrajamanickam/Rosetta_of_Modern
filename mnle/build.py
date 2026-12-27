@@ -11,7 +11,7 @@ from pathlib import Path
 
 from wordfreq import zipf_frequency
 
-from . import comic, coverage, curriculum, schedule, story
+from . import comic, coverage, curriculum, practice, schedule, story
 from .english import tokenize
 from .mandarin import DATA, annotate
 from .markup import parse_chapter
@@ -69,6 +69,8 @@ def process(chapter, bible, characters, targets, state):
     errors += curriculum.errors(chapter, bible["form"])
     pictures, wrong = comic.load(chapter, segments, characters)
     errors += wrong
+    quiz, wrong, quiz_text = practice.load(cid, segments, targets)
+    errors += wrong
     info = {}
     for s in segments:
         info[s.id] = analyse(s)
@@ -77,14 +79,14 @@ def process(chapter, bible, characters, targets, state):
     errors += [f"target word '{w}' is not in the story" for w in counts["missing"] if chapter["no"] == next(t["chapter"] for t in targets if t["word"] == w)]
     pinyin = [f"{s.id}: {w}" for s in segments for w in info[s.id]["warnings"]]
     translation = coverage.translation_notes(targets, segments, found)
-    return dict(id=cid, pictures=pictures, segments=segments, info=info, errors=errors, counts=counts, found=found, state=state,
+    return dict(id=cid, quiz=quiz, quiz_text=quiz_text, pictures=pictures, segments=segments, info=info, errors=errors, counts=counts, found=found, state=state,
                 flags={"style": notes, "pinyin": pinyin, "translation": translation})
 
 
 def store(db, chapter, r, characters):
     db.executemany("INSERT OR IGNORE INTO character VALUES (?,?,?,?)",
                    [(k, c["name"], c["zh"], json.dumps(c, ensure_ascii=False)) for k, c in characters.items()])
-    ver = version(*(s.en + s.zh for s in r["segments"]))
+    ver = version(*(s.en + s.zh for s in r["segments"]), r["quiz_text"])  # new questions need a new approval too
     db.execute("INSERT INTO chapter VALUES (?,?,?,?,?,?)", (r["id"], chapter["no"], chapter["title"]["en"], chapter["title"]["zh"], chapter["status"], ver))
     for sc in chapter["scenes"]:
         db.execute("INSERT INTO scene VALUES (?,?,?,?,?,?,?,?,?,?)", (f"{r['id']}-{sc['id']}", r["id"], sc["title"]["en"], sc["title"]["zh"], sc["day"], sc["time"],
@@ -120,7 +122,7 @@ def package(chapter, r, bible, characters, targets, ver):
             "offsets": "Unicode code points, start included, end not included",
             "cast": {c: {"name": characters[c]["name"], "zh": characters[c]["zh"], "colour": characters[c]["look"]["accent"]} for c in cast},
             "scenes": [{"id": x["id"], "title": x["title"], "place": bible["places"][x["place"]], "time": x["time"], "alt": (x.get("picture") or {}).get("alt", ""), "beats": r["pictures"][x["id"]]} for x in chapter["scenes"]],
-            "lines": lines}
+            "lines": lines, "practice": {**r["quiz"], "words": practice.words(targets, r["found"], r["segments"], r["info"])}}
 
 
 def load_lexicon(db, targets):

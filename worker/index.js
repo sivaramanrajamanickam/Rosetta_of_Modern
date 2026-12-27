@@ -1,8 +1,9 @@
 /* The hosted app. One Worker serves the reader, keeps the approvals and the AI key (D1) and checks who is asking.
-   Teacher: signed cookie after the password. Pupils: approved chapters only, no sign-in, nothing they do is sent here.
+   Teacher: signed cookie after the password. Pupils: approved chapters only, no sign-in. Their practice stays on their device, unless they make a practice code (progress.js).
    The key is stored the way English Quest Studio does it: locked with the teacher password and never sent back. */
 import { mcp, nextJob, saveRule } from './mcp.js';
 import { corrections, saveCorrections } from './words.js';
+import { progress, forget, classView } from './progress.js';
 const PROVIDERS = {
   gemini: { label: 'Gemini', model: 'gemini-3.8-flash', test: (p, base) => [`${base || 'https://generativelanguage.googleapis.com'}/v1beta/models/${p.model}`, { 'x-goog-api-key': p.key }] },
   claude: { label: 'Claude API', model: 'claude-sonnet-5-6', test: (p, base) => [`${base || 'https://api.anthropic.com'}/v1/models/${p.model}`, { 'x-api-key': p.key, 'anthropic-version': '2023-06-01' }] }
@@ -13,7 +14,7 @@ const un64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')),
 export class Fault extends Error { constructor(status, message) { super(message); this.status = status; } }
 const SAFE = {
   'x-content-type-options': 'nosniff', 'referrer-policy': 'same-origin', 'x-frame-options': 'DENY',
-  'content-security-policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+  'content-security-policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 };
 const json = (d, status = 200, h = {}) => new Response(JSON.stringify(d), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SAFE, ...h } });
 const same = (a, b) => { a = enc.encode(a); b = enc.encode(b); let x = a.length ^ b.length; for (let i = 0; i < a.length; i++) x |= a[i] ^ b[i % (b.length || 1)]; return x === 0; };
@@ -29,9 +30,9 @@ const store = env => ({
   async list(from) { return (await env.DB.prepare('SELECT data, at FROM docs WHERE path >= ?1 AND path < ?2').bind(from, from + '\uffff').all()).results.map(r => ({ data: JSON.parse(r.data), at: r.at })); },
   del(p) { return env.DB.prepare('DELETE FROM docs WHERE path = ?').bind(p).run(); }
 });
-async function body(req) {
+export async function body(req, most = 5000) {
   if (!/^application\/json/.test(req.headers.get('content-type') || '')) throw new Fault(415, 'Send JSON.');
-  const s = await req.text(); if (s.length > 5000) throw new Fault(413, 'This is too large.');
+  const s = await req.text(); if (s.length > most) throw new Fault(413, 'This is too large.');
   try { return JSON.parse(s) || {}; } catch { throw new Fault(400, 'The request was not readable.'); }
 }
 
@@ -100,6 +101,8 @@ async function route(req, env) {
   if (p.startsWith('/mcp/')) return mcp(req, env, S, p.slice(5));
   if (M !== 'GET' && req.headers.get('origin') !== u.origin) throw new Fault(403, 'Open the app itself to do this.');
   if (p === '/api/login' && M === 'POST') return login(req, env, S);
+  if (p === '/api/progress' && M === 'POST') return json(await progress(env, S, req, await body(req, 600000)));
+  if (p === '/api/progress' && M === 'DELETE') return json(await forget(env, S, req, await body(req)));
   const T = await isTeacher(req, env);
   if (p === '/api/library' && M === 'GET') return json(await library(env, req, S, T));
   if (p === '/api/me' && M === 'GET') return json({ teacher: T, claude: T && !!await S.get('meta/mcp') });
@@ -118,6 +121,7 @@ async function route(req, env) {
   /* A private address for Claude. Only its fingerprint is kept, so it is shown once. */
   if (p === '/api/claude' && M === 'POST') { const t = b64(crypto.getRandomValues(new Uint8Array(32))); await S.set('meta/mcp', { hash: await sha(t) }); return json({ url: `${u.origin}/mcp/${t}` }); }
   if (p === '/api/claude' && M === 'DELETE') { await S.del('meta/mcp'); return json({ ok: true }); }
+  if (p === '/api/class' && M === 'GET') return json(await classView(env));
   if (p === '/api/next' && M === 'GET') return json(await nextJob(env, req, S));
   if (p === '/api/rules' && M === 'POST') return json(await saveRule(env, req, S, await body(req)));
   /* The Word bank: the lists as they were built, and the teacher's corrections, which the page puts on top. */

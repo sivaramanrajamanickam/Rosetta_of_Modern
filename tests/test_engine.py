@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from mnle import build, comic, coverage, curriculum, generate, next_chapter, pairs, schedule, story, textbooks
+from mnle import build, comic, coverage, curriculum, generate, next_chapter, pairs, practice, schedule, story, textbooks
 from mnle.english import find_lexeme, lemma, tokenize
 from mnle.mandarin import annotate, segment
 from mnle.markup import MarkupError, parse_chapter, parse_line
@@ -390,3 +390,22 @@ def test_every_name_the_checks_allow_has_a_drawing():
     js = (story.CONTENT.parent / "site" / "comic.js").read_text(encoding="utf-8")
     things, shown = js[js.index("const THINGS"):js.index("const BEHIND")], js[js.index("const SHOWN"):js.index("/* ---------- faces")]
     assert not [x for x in comic.THINGS if not re.search(rf"\b{x}\b", things)] and not [x for x in comic.SHOWN if not re.search(rf"\b{x}\b", shown)]
+
+
+def test_practice_words_carry_the_meaning_and_pinyin_of_their_line():
+    pack = json.loads((build.ROOT / "site/chapters/ch02.json").read_text(encoding="utf-8"))
+    lines = {x["id"]: x for x in pack["lines"]}
+    assert len(pack["practice"]["ask"]) >= 3 and pack["practice"]["write"]
+    for w in pack["practice"]["words"]:
+        assert len(w["zh"]) == len(w["py"]) and all(w["py"])
+        for sid, i in w["lines"]:
+            assert all(p in lines[sid]["zh"] for p in w["zh"][i].split("…")), (w["word"], sid)
+
+
+def test_a_broken_question_stops_the_build(tmp_path, monkeypatch):
+    segments = parse_chapter((story.CONTENT / "ch01.txt").read_text(encoding="utf-8"), "ch01")
+    (tmp_path / "ch01.quiz.txt").write_text("ask|sc09-999|Who?|A|B|C|D\nask|sc01-010|Who?|A|A|B|C\nwrite|budget|Write.\nsing|x|y\n", encoding="utf-8")
+    monkeypatch.setattr(story, "CONTENT", tmp_path)
+    errors = practice.load("ch01", segments, [{"word": "budget", "chapter": 2}])[1]
+    assert len(errors) == 4 and "no line ch01-sc09-999" in errors[0]
+    assert practice.load("ch07", segments, [])[1] == []  # a chapter without questions still has word tasks

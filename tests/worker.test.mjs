@@ -8,8 +8,8 @@ const HOME = 'https://app.test', PASS = 'a-long-password';
 function world() {
   const rows = new Map(), when = new Map(), one = (sql, a) => ({
     bind: (...x) => one(sql, x),
-    first: async () => rows.has(a[0]) ? { data: rows.get(a[0]) } : null,
-    all: async () => ({ results: [...rows].filter(([k]) => k >= a[0] && k < a[1]).map(([k, data]) => ({ data, at: when.get(k) })) }),
+    all: async () => ({ results: [...rows].filter(([k]) => a.length > 1 ? k >= a[0] && k < a[1] : k.startsWith('pupil/')).map(([k, data]) => ({ data, at: when.get(k) })) }),
+    first: async () => /COUNT/.test(sql) ? { n: [...rows.keys()].filter(k => k.startsWith('pupil/')).length } : rows.has(a[0]) ? { data: rows.get(a[0]) } : null,
     run: async () => { if (/^INSERT/.test(sql)) { rows.set(a[0], a[1]); when.set(a[0], a[2]); } if (/^DELETE/.test(sql)) rows.delete(a[0]); return {}; }
   });
   const env = { TEACHER_PASSWORD: PASS, DB: { prepare: s => one(s, []) }, ASSETS: { fetch: async r => { try { return new Response(await readFile(new URL('../site' + new URL(r.url).pathname, import.meta.url))); } catch { return new Response('', { status: 404 }); } } } };
@@ -137,4 +137,21 @@ test('the teacher corrects a pair, and the next chapter is planned and written w
   // wrong input is refused, and undo takes a correction away
   for (const x of [{ say: 'add', en: 'a/b', zh: '好' }, { say: 'add', en: 'good', zh: 'hao' }, { say: 'approve', en: 'good', zh: '好' }, null]) assert.equal((await save(x)).status, 400);
   assert.equal((await save({ say: 'clear', en: word, zh: old }, { say: 'clear', en: word, zh: '测试词' })).d.list.length, 2);
+});
+test('a practice code keeps progress without a name, joins two devices and shows the teacher only the class', async () => {
+  const w = world(), card = (at, ok) => [2.3, 2.1, 20003, 20001, at, 4, ok, ok ? 1 : 0], data = (at, ok) => ({ v: 1, words: { borrow: { c: ['ch01'], r: card(at, ok) } }, chapters: { ch01: { right: [ok], total: 89, at } } });
+  const made = await w.call('/api/progress', 'POST', { data: { ...data(5, 1), name: 'Ali' } }); assert.match(made.d.code, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  assert.ok(!JSON.stringify([...w.rows]).includes('Ali') && !JSON.stringify([...w.rows]).includes(made.d.code));
+  const older = await w.call('/api/progress', 'POST', { code: made.d.code.toLowerCase(), data: data(3, 0) }); assert.equal(older.d.data.words.borrow.r[4], 5); assert.deepEqual(older.d.data.chapters.ch01.right, [0, 1]);
+  const newer = await w.call('/api/progress', 'POST', { code: made.d.code.replace('-', ''), data: data(9, 0) }); assert.equal(newer.d.data.words.borrow.r[4], 9);
+  assert.equal((await w.call('/api/progress', 'POST', { code: 'AAAA-2222', data: data(1, 1) })).status, 404);
+  for (const bad of [null, {}, { words: { 'My name is Ali 012-3456789': { c: [] } }, chapters: {} }, { words: { borrow: { c: [], r: ['Ali'] } }, chapters: {} }]) assert.equal((await w.call('/api/progress', 'POST', { data: bad })).status, 400);
+  assert.equal((await w.call('/api/progress', 'POST', { data: data(1, 1) }, { origin: 'https://bad.test' })).status, 403);
+  assert.equal((await w.call('/api/class')).status, 401); await w.signIn();
+  const c = (await w.call('/api/class')).d; assert.deepEqual([c.pupils, c.words[0].word, c.words[0].answers, c.words[0].weak], [1, 'borrow', 4, 1]); assert.ok(!JSON.stringify(c).includes('pupil/'));
+  assert.equal((await w.call('/api/progress', 'DELETE', { code: made.d.code })).status, 200); assert.equal((await w.call('/api/class')).d.pupils, 0);
+});
+test('guessing practice codes is stopped', async () => {
+  const w = world(), data = { words: {}, chapters: {} }; for (let i = 0; i < 100; i++) await w.call('/api/progress', 'POST', { code: 'AAAA-2222', data });
+  assert.equal((await w.call('/api/progress', 'POST', { code: 'AAAA-2222', data })).status, 429);
 });

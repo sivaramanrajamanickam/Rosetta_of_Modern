@@ -1,0 +1,9 @@
+# The format is explained at the top of ch01.quiz.txt.
+ask|sc02-180,sc02-190|What does the drop of oil tell Mei Ling?|The person who looks after the lock was at the door.|Somebody had a drink there.|The door is new.|The box is open.
+ask|sc03-170|Which one is a fact, not a guess?|There was oil by the door.|Pak Din is a thief.|Everybody knows who took the notebook.|The principal has the notebook.
+ask|sc04-180|Why did Pak Din take the notebook?|He wanted to protect Jun Wei.|He wanted to sell it.|He was angry with Mei Ling.|He thought that it was his.
+ask|sc04-220,sc04-240|What did Pak Din do in 1987?|He knew something important but said nothing.|He broke the lock of the box.|He told the principal everything.|He lost the only key.
+ask|sc05-190,sc05-200|How do the friends learn the truth?|Jun Wei closes the notebook and tells them.|They read it in the notebook.|Pak Din tells them.|The principal tells them.
+ask|sc05-290,sc05-310|Why does Aiman walk away?|He is hurt, because Jun Wei hid the truth from him.|He is late for football.|He wants to find Pak Din.|He needs more money.
+say|sc03-210,sc05-200,sc05-230
+write|important,fault,chance|Should Aiman forgive Jun Wei? Write three sentences. Say what you think and why.
