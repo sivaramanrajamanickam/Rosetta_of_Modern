@@ -1,10 +1,11 @@
 import copy
 import json
+import re
 import shutil
 
 import pytest
 
-from mnle import build, coverage, generate, next_chapter, pairs, schedule, story
+from mnle import build, comic, coverage, generate, next_chapter, pairs, schedule, story
 from mnle.english import find_lexeme, lemma, tokenize
 from mnle.mandarin import annotate, segment
 from mnle.markup import MarkupError, parse_chapter, parse_line
@@ -314,3 +315,21 @@ def test_a_missing_partner_is_added_to_the_other_list():
     assert [(r["word"], r["english"]) for r in b][1] == ("钥匙", "key") and {r["checked"] for r in rows} == {"dictionary"}
     again = pairs.join(a, b, {"en": {"key": ["钥匙"]}, "zh": {"门": ["door"]}})
     assert len(again[0]) == 2 and len(again[1]) == 2  # a second run does not add them twice
+
+
+# ---- pictures ----
+def test_picture_script_is_checked_and_a_chapter_without_one_still_gets_pictures():
+    scenes = [{"id": "sc01", "place": "room_9", "time": "17:30", "cast": ["jun", "mei"]}]
+    lines = {"sc01": ["010", "020"]}
+    beats, errors = comic.read("== sc01 room9 day\n010|wide|jun 400 idle sad|box\n020|close|jun . . happy", scenes, lines, CAST)
+    assert errors == [] and beats["sc01"][1]["cast"] == [{"id": "jun", "x": 400, "flip": False, "pose": "idle", "expr": "happy"}] and beats["sc01"][1]["things"] == ["box"]
+    _, errors = comic.read("== sc01 moon day\n010|wide|jun 400 dance sad|rocket\n030|show ghost|mei . idle sad", scenes, lines, CAST)
+    assert len(errors) == 6
+    plain, errors = comic.read("", scenes, lines, CAST)
+    assert errors == [] and plain["sc01"][0]["place"] == "room9" and [c["id"] for c in plain["sc01"][0]["cast"]] == ["jun", "mei"]
+
+
+def test_every_name_the_checks_allow_has_a_drawing():
+    js = (story.CONTENT.parent / "site" / "comic.js").read_text(encoding="utf-8")
+    things, shown = js[js.index("const THINGS"):js.index("const BEHIND")], js[js.index("const SHOWN"):js.index("/* ---------- faces")]
+    assert not [x for x in comic.THINGS if not re.search(rf"\b{x}\b", things)] and not [x for x in comic.SHOWN if not re.search(rf"\b{x}\b", shown)]

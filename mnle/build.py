@@ -11,7 +11,7 @@ from pathlib import Path
 
 from wordfreq import zipf_frequency
 
-from . import coverage, schedule, story
+from . import comic, coverage, schedule, story
 from .english import tokenize
 from .mandarin import DATA, annotate
 from .markup import parse_chapter
@@ -72,6 +72,8 @@ def process(chapter, bible, characters, targets, state):
     segments = parse_chapter((story.CONTENT / chapter["file"]).read_text(encoding="utf-8"), cid)
     errors, notes, state = story.check_chapter(chapter, segments, bible, characters, state)
     errors += curriculum_errors(chapter, bible["form"])
+    pictures, wrong = comic.load(chapter, segments, characters)
+    errors += wrong
     info = {}
     for s in segments:
         info[s.id] = analyse(s)
@@ -80,7 +82,7 @@ def process(chapter, bible, characters, targets, state):
     errors += [f"target word '{w}' is not in the story" for w in counts["missing"] if chapter["no"] == next(t["chapter"] for t in targets if t["word"] == w)]
     pinyin = [f"{s.id}: {w}" for s in segments for w in info[s.id]["warnings"]]
     translation = coverage.translation_notes(targets, segments, found)
-    return dict(id=cid, segments=segments, info=info, errors=errors, counts=counts, found=found, state=state,
+    return dict(id=cid, pictures=pictures, segments=segments, info=info, errors=errors, counts=counts, found=found, state=state,
                 flags={"style": notes, "pinyin": pinyin, "translation": translation})
 
 
@@ -122,7 +124,7 @@ def package(chapter, r, bible, characters, targets, ver):
     return {"format": 1, "id": r["id"], "no": chapter["no"], "version": ver, "status": chapter["status"], "form": bible["form"], "book": bible["title"], "title": chapter["title"],
             "offsets": "Unicode code points, start included, end not included",
             "cast": {c: {"name": characters[c]["name"], "zh": characters[c]["zh"], "colour": characters[c]["look"]["accent"]} for c in cast},
-            "scenes": [{"id": x["id"], "title": x["title"], "place": bible["places"][x["place"]], "time": x["time"], "picture": x.get("picture")} for x in chapter["scenes"]],
+            "scenes": [{"id": x["id"], "title": x["title"], "place": bible["places"][x["place"]], "time": x["time"], "alt": (x.get("picture") or {}).get("alt", ""), "beats": r["pictures"][x["id"]]} for x in chapter["scenes"]],
             "lines": lines}
 
 

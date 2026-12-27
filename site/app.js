@@ -5,24 +5,41 @@ const PREVIEW = globalThis.PREVIEW || null; // set in the single-file preview: n
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
 const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('rm.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rm.' + k, JSON.stringify(v)); } catch { /* reading still works */ } } };
 const api = async (path, method = 'GET', data) => {
+  if (PREVIEW) { if (method === 'GET' && path in PREVIEW.answers) return PREVIEW.answers[path]; throw new Error('This is a preview. You can change this in the app itself.'); }
   const r = await fetch(path, { method, headers: data ? { 'content-type': 'application/json' } : {}, body: data ? JSON.stringify(data) : undefined });
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'The server did not answer. Try again.'); return d;
 };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9zM16 8.5v7a4 4 0 0 0 0-7z"/></svg>';
-let chapter = null, teacher = false, library = PREVIEW && PREVIEW.library;
+let chapter = null, teacher = !!PREVIEW, library = PREVIEW && PREVIEW.library;
 
 /* ---------- voice: the device's own, until recorded audio with real timings exists ---------- */
-function say(parts, line) {
-  if (!('speechSynthesis' in globalThis)) return;
-  speechSynthesis.cancel(); document.querySelectorAll('.line.on').forEach(n => n.classList.remove('on'));
-  if (line) line.classList.add('on');
-  parts.forEach(([text, lang], i) => {
-    const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = lang === 'en-GB' ? .85 : .9;
-    const v = speechSynthesis.getVoices().find(x => x.lang.replace('_', '-') === lang); if (v) u.voice = v;
-    if (line && i === parts.length - 1) u.onend = () => line.classList.remove('on');
-    speechSynthesis.speak(u);
-  });
+/* The word lights up only when the device itself reports which word it is saying. Nothing is guessed. */
+const clean = () => { document.querySelectorAll('.line.on').forEach(n => n.classList.remove('on')); };
+const voice = lang => speechSynthesis.getVoices().find(x => x.lang.replace('_', '-') === lang) || speechSynthesis.getVoices().find(x => x.lang.slice(0, 2) === lang.slice(0, 2) && !/HK|TW/.test(x.lang));
+let turn = 0;
+function say(parts, box, line, done) {
+  if (!('speechSynthesis' in globalThis)) return void hint('This browser cannot read aloud. Try Chrome or Safari.');
+  const mine = ++turn; speechSynthesis.cancel(); clean(); if (box) box.classList.add('on');
+  const v = line && (BQ.PEOPLE[line.who] || {}).voice || {}, slow = opts.slow ? .75 : 1; let left = parts.length;
+  if (speechSynthesis.getVoices().length && parts.some(p => p[1] === 'zh-CN') && !voice('zh-CN')) hint('This device has no Mandarin voice. Add Chinese in its text-to-speech settings.');
+  const end = () => { if (mine !== turn || --left) return; clean(); if (line) unlight(); if (done) done(); };
+  for (const [text, lang] of parts) {
+    const u = new SpeechSynthesisUtterance(text), k = lang === 'zh-CN' ? 'zh' : 'en'; u.lang = lang; u.rate = .88 * slow; u.pitch = line && line.kind !== 'narration' ? v.pitch || 1 : 1; const x = voice(lang); if (x) u.voice = x;
+    if (line) u.onboundary = e => { if (mine !== turn || e.name === 'sentence') return; const at = Array.from(text.slice(0, e.charIndex)).length, g = line.groups.find(g => g[k].some(([a, b]) => at >= a && at < b)); unlight(); if (g) box.querySelectorAll(`[data-g="${g.id}"]`).forEach(n => n.classList.add('hit')); };
+    u.onend = end; u.onerror = end; speechSynthesis.speak(u);
+  }
 }
+const spoken = line => root.classList.contains('no-zh') || root.classList.contains('test') ? [[line.en, 'en-GB']] : [[line.en, 'en-GB'], [line.zh, 'zh-CN']];
+const unlight = () => document.querySelectorAll('.g.hit').forEach(n => n.classList.remove('hit'));
+const hint = t => $('phrase').replaceChildren(el('i', { textContent: t }));
+let playing = false; const label = (sign, t) => $('play').replaceChildren(sign, el('span', { textContent: t }));
+function stop() { playing = false; turn++; globalThis.speechSynthesis?.cancel(); clean(); label('▶', ' Read to me'); }
+function readOn(i) {
+  const line = chapter && chapter.lines[i]; if (!line || !('speechSynthesis' in globalThis)) return stop();
+  playing = true; label('■', ' Stop'); const box = $(line.id); if (opts.class) show(box.closest('.panel')); else box.scrollIntoView({ block: 'center' });
+  mem.set('at', { chapter: chapter.id, line: line.id }); say(spoken(line), box, line, () => { if (playing) readOn(i + 1); });
+}
+const inView = () => { if (opts.class) return document.querySelector('.panel.now .line'); return [...document.querySelectorAll('.line')].find(n => n.getBoundingClientRect().top > 60); };
 
 /* ---------- one line ---------- */
 /* Offsets are code points, so the text is cut as an array of characters, not as a JavaScript string. */
@@ -45,7 +62,7 @@ const part = (line, g, lang) => { const c = Array.from(line[lang]); return g[lan
 const pinyinOf = (line, g) => line.tokens.zh.filter(t => t[2] === g.id).map(t => t[3]).join(' ');
 
 function pick(line, id, node) {
-  document.querySelectorAll('.g.hit').forEach(n => n.classList.remove('hit'));
+  unlight();
   const box = $(line.id), g = line.groups.find(x => x.id === id); if (!g) return;
   box.querySelectorAll(`[data-g="${id}"]`).forEach(n => n.classList.add('hit'));
   const inside = w => w.spans.some(([a, b]) => g.en.some(([x, y]) => a < y && b > x)), hidden = root.classList.contains('test') && !box.querySelector('.zh').classList.contains('seen');
@@ -55,50 +72,95 @@ function pick(line, id, node) {
   mem.set('at', { chapter: chapter.id, line: line.id });
 }
 
-function drawLine(line, before) {
+function drawLine(line) {
   const who = chapter.cast[line.who], box = el('div', { className: `line ${line.kind}`, id: line.id });
-  if (line.kind === 'speech' && !(before && before.who === line.who && before.kind === 'speech' && before.scene === line.scene)) box.append(el('div', { className: 'who' }, who.name, ' ', el('span', { lang: 'zh-Hans', textContent: who.zh })));
   const zh = text(line, 'zh'), btn = el('button', { type: 'button', className: 'say', innerHTML: PLAY }); btn.setAttribute('aria-label', 'Listen to this line');
-  btn.onclick = () => { say(root.classList.contains('no-zh') || root.classList.contains('test') ? [[line.en, 'en-GB']] : [[line.en, 'en-GB'], [line.zh, 'zh-CN']], box); mem.set('at', { chapter: chapter.id, line: line.id }); };
-  box.append(el('div', { className: 'pair' }, el('div', { className: 'both' }, text(line, 'en'), zh), btn));
+  btn.onclick = () => { stop(); say(spoken(line), box, line); mem.set('at', { chapter: chapter.id, line: line.id }); };
+  box.append(el('div', { className: 'both' }, line.kind === 'speech' ? el('div', { className: 'who' }, who.name, ' ', el('span', { lang: 'zh-Hans', textContent: who.zh })) : null, text(line, 'en'), zh), btn);
   box.addEventListener('click', e => { if (e.target.closest('.zh')) zh.classList.add('seen'); const g = e.target.closest('.g'); if (g) pick(line, +g.dataset.g); });
   box.addEventListener('keydown', e => { const g = e.target.closest?.('.g'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(line, +g.dataset.g); } });
   return box;
 }
 
+/* ---------- comic panels: drawn when they come near the screen, and again when their size changes ---------- */
+const plans = new WeakMap();
+function paint(box) {
+  const p = plans.get(box); if (!p || !box.clientWidth || root.classList.contains('text')) return;
+  const w = box.clientWidth, h = Math.max(box.clientHeight, box.scrollHeight), words = box.firstChild.nextSibling, free = Math.min(h - 120, words.offsetHeight + 8), key = [w, h, free].join(); if (p.key === key) return; p.key = key;
+  const d = COMIC.draw(p, w, h, free), img = box.firstChild; img.src = d.src; img.style.height = h + 'px';
+  words.querySelectorAll('.line').forEach((n, i) => { const x = d.heads[p.lines[i].who]; if (p.lines[i].kind === 'narration') return; const wide = n.offsetWidth, room = words.clientWidth - 28 - wide, mid = x == null ? w / 2 : x, left = Math.max(0, Math.min(room, mid - 14 - wide / 2)); n.style.position = 'relative'; n.style.left = left + 'px'; n.style.setProperty('--tail', Math.max(30, Math.min(wide - 34, mid - 14 - left)) + 'px'); });
+}
+const sizes = new ResizeObserver(all => { for (const e of all) if (plans.get(e.target).near) paint(e.target); });
+const near = new IntersectionObserver(all => { for (const e of all) { const p = plans.get(e.target); p.near = e.isIntersecting; if (p.near) paint(e.target); else if (p.key) { p.key = ''; e.target.firstChild.removeAttribute('src'); } } }, { rootMargin: '900px 0px' });
+function drawPanel(p, alt) {
+  const box = el('div', { className: `panel ${p.full ? 'full' : p.span || ''}` }), img = el('img', { alt });
+  box.append(img, el('div', { className: 'words' }, ...p.lines.map(drawLine)), el('div', { className: 'room' })); plans.set(box, p); near.observe(box); sizes.observe(box); sizes.observe(box.children[1]); plans.set(box.children[1], { near: false }); return box;
+}
+const all = () => [...document.querySelectorAll('.panel')];
+function show(box) { if (!box) return; document.querySelector('.panel.now')?.classList.remove('now'); box.classList.add('now'); box.scrollTop = 0; paint(box); const i = all().indexOf(box); $('back').disabled = !i; $('next').disabled = i === all().length - 1; mem.set('at', { chapter: chapter.id, line: box.querySelector('.line').id }); }
+const step = d => { stop(); const a = all(); show(a[a.findIndex(x => x.classList.contains('now')) + d]); };
+
 async function openChapter(id) {
-  chapter = PREVIEW ? PREVIEW.chapters[id] : await api(`chapters/${id}.json`);
-  const head = el('div', { className: 'title' }, el('h1', { textContent: chapter.title.en }, el('span', { lang: 'zh-Hans', textContent: chapter.title.zh })), el('p', { textContent: `Chapter ${chapter.no}. Tap any phrase to see it in both languages.` }));
-  if (chapter.status === 'draft') head.append(el('div', { className: 'draft', textContent: 'Draft: waiting for the teacher to approve it' }));
-  const jumps = el('nav', { className: 'jumps' }); jumps.setAttribute('aria-label', 'Scenes');
-  const saved = mem.get('at'); if (saved && saved.chapter === chapter.id && chapter.lines.some(l => l.id === saved.line)) jumps.append(el('a', { href: '#' + saved.line, textContent: 'Continue reading' }));
-  chapter.scenes.forEach((s, i) => jumps.append(el('a', { href: `#${chapter.id}-${s.id}`, textContent: `${i + 1}. ${s.title.en}` }))); head.append(jumps);
-  const list = library.chapters, at = list.findIndex(c => c.id === id), go = (c, label) => { const b = el('button', { type: 'button', textContent: `${label}: ${c.title.en}` }); b.onclick = async () => { await openChapter(c.id); scrollTo({ top: 0, behavior: 'instant' }); }; return b; };
-  const others = () => { const n = el('nav', { className: 'jumps chapters' }); n.setAttribute('aria-label', 'Chapters'); if (list[at - 1]) n.append(go(list[at - 1], `Chapter ${list[at - 1].no}`)); if (list[at + 1]) n.append(go(list[at + 1], `Next, Chapter ${list[at + 1].no}`)); return n.children.length ? [n] : []; };
-  head.append(...others());
-  const scenes = chapter.scenes.map(s => {
-    const box = el('section', { className: 'scene', id: `${chapter.id}-${s.id}` });
-    if (s.picture) box.append(el('img', { src: PREVIEW ? PREVIEW.pictures[s.picture.file] : s.picture.file, alt: s.picture.alt, width: 1600, height: 900 }));
-    box.append(el('header', {}, el('h2', {}, s.title.en, el('span', { lang: 'zh-Hans', textContent: s.title.zh })), el('p', { textContent: `${s.place}, ${s.time}` })));
-    chapter.lines.forEach((l, i) => { if (l.scene === s.id) box.append(drawLine(l, chapter.lines[i - 1])); });
-    return box;
+  stop(); chapter = PREVIEW ? PREVIEW.chapters[id] : await api(`chapters/${id}.json`);
+  const head = el('div', { className: 'title' }, el('h1', { textContent: chapter.title.en }, el('span', { lang: 'zh-Hans', textContent: chapter.title.zh })), el('p', { textContent: `Chapter ${chapter.no}, in ${chapter.scenes.length} parts. Words with the same colour mean the same. Tap one to see and hear it.` }));
+  const jumps = el('nav', { className: 'jumps' }); jumps.setAttribute('aria-label', 'Parts');
+  const saved = mem.get('at'); if (saved && saved.chapter === chapter.id && chapter.lines.some(l => l.id === saved.line)) jumps.append(el('a', { className: 'btn go', href: '#' + saved.line, textContent: 'Continue reading' }));
+  chapter.scenes.forEach((s, i) => jumps.append(el('a', { className: 'btn', href: `#${chapter.id}-${s.id}`, textContent: `${i + 1}. ${s.title.en}` }))); head.append(jumps);
+  const list = library.chapters, at = list.findIndex(c => c.id === id), others = el('nav', { className: 'jumps chapters' }); others.setAttribute('aria-label', 'Chapters');
+  for (const [c, label] of [[list[at - 1], 'Back to'], [list[at + 1], 'Next,']]) if (c) others.append(el('a', { className: 'btn' + (label === 'Next,' ? ' go' : ''), href: '#' + c.id, textContent: `${label} Chapter ${c.no}: ${c.title.en}` }));
+  const scenes = chapter.scenes.map((s, i) => {
+    const lines = chapter.lines.filter(l => l.scene === s.id), hear = el('button', { type: 'button', textContent: 'Read this part to me' }); hear.onclick = () => readOn(chapter.lines.indexOf(lines[0]));
+    return el('section', { className: 'scene', id: `${chapter.id}-${s.id}` }, el('header', {}, el('h2', {}, `Part ${i + 1}: ${s.title.en}`, el('span', { lang: 'zh-Hans', textContent: s.title.zh })), el('p', { textContent: `${s.place}, ${s.time}` }), hear), el('div', { className: 'page' }, ...COMIC.panels(s, lines).map((p, n) => drawPanel(p, n ? '' : s.alt))));
   });
-  main.replaceChildren(head, ...scenes, ...others()); $('bar').hidden = false; $('phrase').replaceChildren(el('i', { textContent: 'Tap a phrase in the story.' }));
+  main.replaceChildren(el('div', { className: 'reader' }, head, ...scenes, others)); $('bar').hidden = false; hint('Tap a coloured word.'); ribbon(); if (opts.class) show(all()[0]);
+}
+/* The teacher reads exactly what a pupil will see, with one extra strip on top. */
+function ribbon() {
+  const r = $('ribbon'), c = chapter && library.chapters.find(x => x.id === chapter.id); r.hidden = !teacher || !c; if (r.hidden) return;
+  const yes = el('button', { type: 'button', textContent: c.approved ? 'Take it back from pupils' : 'Approve for pupils' });
+  yes.onclick = async () => { try { await api('/api/approve', 'POST', { id: c.id, version: chapter.version, on: !c.approved }); library = await api('/api/library'); ribbon(); } catch (e) { r.replaceChildren(e.message); } };
+  r.replaceChildren(c.approved ? 'Pupils can read this chapter. This is what they see.' : 'Draft. Only you can see it. Pupils will see exactly this.', yes, el('a', { className: 'btn', href: '#teacher', textContent: 'Teacher’s desk' }));
+}
+
+/* ---------- home ---------- */
+const crowd = (...c) => c.map(([id, x, pose, expr, flip]) => ({ id, x, pose, expr, flip: !!flip }));
+const COVER = [
+  [{ place: 'room9', light: 'morning', cast: crowd(['kavi', 330, 'hips', 'think'], ['jun', 650, 'hold', 'surprised'], ['mei', 960, 'point', 'happy', 1], ['aiman', 1270, 'cheer', 'laugh', 1]), things: [] }, 900, 480, 'wide'],
+  [{ place: 'keyshop', light: 'day', cast: crowd(['jun', 470, 'idle', 'worried'], ['goh', 900, 'think', 'happy', 1]), things: [] }, 560, 260, 'group'], [{}, 380, 260, 'show key']];
+/* the fullest picture of a chapter stands for it */
+const best = scenes => scenes.flatMap(s => s.beats).reduce((a, b) => b.cast.length * 2 + b.things.length > a.cast.length * 2 + a.things.length ? b : a);
+const thumb = (c, w = 640, h = 360) => { const s = PREVIEW?.chapters[c.id]?.scenes || c.scenes; const b = c.cover || (s && best(s)); return b ? COMIC.still(b, w, h, 'wide') : COMIC.still(COVER[0][0], w, h, 'wide'); };
+function home() {
+  stop(); chapter = null; ribbon(); $('bar').hidden = true; const list = library.chapters, at = mem.get('at'), now = at && list.find(c => c.id === at.chapter), first = now || list[0];
+  const pic = ([beat, w, h, shot], c, alt) => el('div', { className: c }, el('img', { src: COMIC.still(beat, w, h, shot), alt }));
+  main.replaceChildren(el('div', { className: 'home' }, el('div', { className: 'cover' },
+    el('div', { className: 'name' }, el('h1', { textContent: library.book.en }), el('h2', { lang: 'zh-Hans', textContent: library.book.zh }), el('p', { textContent: first ? 'Four friends, one locked box and a secret from 1987. Read it in English and Mandarin.' : 'Four friends, one locked box and a secret from 1987. Your teacher will open Chapter 1 soon.' }),
+      first ? el('div', { className: 'row' }, el('a', { className: 'btn go', href: '#' + (now ? at.line : first.id), textContent: now ? 'Continue reading' : 'Start reading' })) : null),
+    pic(COVER[0], 'c1', 'Kavitha, Jun Wei, Mei Ling and Aiman in Room 9'), pic(COVER[1], 'c2', 'Jun Wei looks at an old locksmith in front of a wall of keys'), pic(COVER[2], 'c3', 'An old key with the number 1987')),
+    ...(list.length ? [el('h2', { className: 'head', textContent: 'Chapters' }), el('div', { className: 'cards' }, ...list.map(c => el('a', { className: 'card', href: '#' + c.id }, el('img', { src: thumb(c), alt: '' }), el('div', {}, el('small', { textContent: `Chapter ${c.no}${teacher && !c.approved ? ', draft' : ''}` }), el('h3', {}, c.title.en, el('span', { lang: 'zh-Hans', textContent: c.title.zh }))))))] : []),
+    el('h2', { className: 'head', textContent: 'The people' }), el('div', { className: 'crew' }, ...['jun', 'mei', 'aiman', 'kavi', 'salmah', 'din'].map(k => { const c = BQ.PEOPLE[k]; return el('figure', {}, el('img', { src: COMIC.face(k, { jun: 'worried', aiman: 'laugh', kavi: 'think', din: 'neutral' }[k] || 'happy'), alt: '' }), el('b', { textContent: c.name }), el('span', { lang: 'zh-Hans', textContent: c.zh }), c.role); }))));
 }
 
 /* ---------- reading tools ---------- */
-const SIZES = [17, 20, 24, 28, 34, 42], opts = Object.assign({ zh: true, py: true, colour: true, test: false, side: false, class: false, size: 1 }, mem.get('opts', {})); opts.class = false;
+const SIZES = [16, 18, 20, 23, 27, 32, 38], ZSIZES = [22, 26, 30, 35, 41, 48, 58], TOGGLES = ['comic', 'zh', 'py', 'colour', 'test', 'slow', 'class'];
+const opts = Object.assign({ comic: true, zh: true, py: true, colour: true, test: false, slow: false, size: 2, zsize: 2 }, mem.get('look', {})); opts.class = false;
 function apply() {
-  const set = (c, on) => root.classList.toggle(c, on);
-  set('no-zh', !opts.zh); set('no-py', !opts.py); set('colours', opts.colour); set('test', opts.test); set('side', opts.side); set('class', opts.class);
-  for (const k of ['zh', 'py', 'colour', 'test', 'side', 'class']) $('t-' + k).setAttribute('aria-pressed', String(opts[k]));
-  root.style.setProperty('--size', SIZES[Math.min(SIZES.length - 1, opts.size + (opts.class ? 3 : 0))] + 'px'); mem.set('opts', opts);
+  const set = (c, on) => root.classList.toggle(c, on), at = (list, n) => list[Math.min(list.length - 1, n + (opts.class ? 2 : 0))] + 'px';
+  set('text', !opts.comic && !opts.class); set('no-zh', !opts.zh); set('no-py', !opts.py); set('colours', opts.colour); set('test', opts.test); set('class', opts.class);
+  for (const k of TOGGLES) $('t-' + k).setAttribute('aria-pressed', String(opts[k]));
+  root.style.setProperty('--size', at(SIZES, opts.size)); root.style.setProperty('--zsize', at(ZSIZES, opts.zsize)); mem.set('look', opts); root.style.setProperty('--bar', $('bar').offsetHeight + 'px');
+  requestAnimationFrame(() => all().forEach(b => { if (plans.get(b).near) paint(b); }));
 }
-for (const k of ['zh', 'py', 'colour', 'test', 'side', 'class']) $('t-' + k).onclick = () => {
-  opts[k] = !opts[k]; if (k === 'test') { document.querySelectorAll('.zh.seen').forEach(n => n.classList.remove('seen')); if (opts.test) opts.zh = true; }
-  if (k === 'class') { if (opts.class) root.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); } apply();
+for (const k of TOGGLES) $('t-' + k).onclick = () => {
+  const here = inView(); opts[k] = !opts[k]; if (k === 'test') { document.querySelectorAll('.zh.seen').forEach(n => n.classList.remove('seen')); if (opts.test) opts.zh = true; }
+  if (k === 'class') { stop(); $('tools').hidden = true; $('t-more').setAttribute('aria-expanded', 'false'); if (opts.class) root.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); }
+  apply(); if (k === 'class' && opts.class) show((here || document.querySelector('.line')).closest('.panel')); else if (here && k !== 'slow') here.scrollIntoView({ block: 'center', behavior: 'instant' });
 };
-$('t-small').onclick = () => { opts.size = Math.max(0, opts.size - 1); apply(); }; $('t-big').onclick = () => { opts.size = Math.min(SIZES.length - 1, opts.size + 1); apply(); };
+for (const [id, k, d, list] of [['small', 'size', -1, SIZES], ['big', 'size', 1, SIZES], ['zsmall', 'zsize', -1, ZSIZES], ['zbig', 'zsize', 1, ZSIZES]]) $('t-' + id).onclick = () => { opts[k] = Math.max(0, Math.min(list.length - 1, opts[k] + d)); apply(); };
+$('t-more').onclick = () => { const t = $('tools'); t.hidden = !t.hidden; $('t-more').setAttribute('aria-expanded', String(!t.hidden)); root.style.setProperty('--bar', $('bar').offsetHeight + 'px'); };
+$('play').onclick = () => { if (playing) return stop(); const n = inView(); readOn(Math.max(0, chapter.lines.findIndex(l => n && l.id === n.id))); };
+$('back').onclick = () => step(-1); $('next').onclick = () => step(1);
+addEventListener('keydown', e => { if (!opts.class || e.target.matches('input,textarea,select')) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); step(-1); } if (e.key === 'Escape') $('t-class').click(); });
 
 /* ---------- the teacher's desk ---------- */
 const form = (fields, button, run) => {
@@ -106,28 +168,50 @@ const form = (fields, button, run) => {
   f.onsubmit = async e => { e.preventDefault(); msg.textContent = 'One moment…'; try { msg.textContent = await run(Object.fromEntries(new FormData(f)), f) || ''; } catch (x) { msg.textContent = x.message; } }; return f;
 };
 const field = (label, input) => { input.id = 'f-' + input.name; return el('div', {}, el('label', { htmlFor: input.id, textContent: label }), input); };
-/* Every taught word with its strength, weakest first. The marked ones are given to the next chapter. */
-function words(r) {
-  const boost = new Set(r.boost), table = el('table', { className: 'strength' }, el('thead', {}, el('tr', {}, ...['Word', 'Strength', 'Times read', 'Chapters'].map(t => el('th', { textContent: t, scope: 'col' })))),
-    el('tbody', {}, ...r.scores.map(w => el('tr', { className: boost.has(w.word) ? 'boost' : '' }, el('td', {}, w.word, ' ', el('span', { lang: 'zh-Hans', textContent: w.zh.replace('…', '') })), el('td', {}, el('meter', { min: 0, max: 100, value: w.strength }), ` ${w.strength}`), el('td', { textContent: w.times }), el('td', { textContent: w.chapters })))));
-  return [el('p', { textContent: `${r.boost.length} weak words go into the plan of the next chapter first. The story has used ${r.list.met} of the ${r.list.size} words on the big list so far.` }),
-    el('details', {}, el('summary', { textContent: `Strength of all ${r.scores.length} taught words` }), el('p', { textContent: 'Strength counts how often a word was read, in how many chapters and how recently. It does not say what a pupil remembers.' }), table)];
-}
-async function desk() {
-  $('bar').hidden = true; if (globalThis.speechSynthesis) speechSynthesis.cancel();
-  if (!teacher) return void main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher sign-in' }), form([field('Password', el('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password' }))], 'Sign in', async d => { await api('/api/login', 'POST', d); teacher = true; library = await api('/api/library'); desk(); })));
-  const page = el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher’s desk' }));
+const section = (title, ...kids) => el('section', {}, el('h2', { textContent: title }), ...kids), para = (t, c = 'lead') => el('p', { className: c, textContent: t });
+const chip = w => el('span', {}, w.word || w, ...(w.zh ? [' ', el('span', { lang: 'zh-Hans', textContent: w.zh.split('/')[0] })] : []));
+
+/* Chapters: what pupils will see, the numbers and the lines to look at. */
+async function deskChapters(page) {
   library = await api('/api/library');
-  for (const c of library.chapters) {
-    const r = await api(`/chapters/${c.id}.report.json`), n = r.counts, msg = el('p', { className: 'msg' }), box = el('section'), flags = Object.entries(r.flags).flatMap(([k, v]) => v.map(x => `${k}: ${x}`));
-    const read = el('button', { type: 'button', textContent: 'Read it' }), yes = el('button', { type: 'button', className: c.approved ? '' : 'go', textContent: c.approved ? 'Take it back from pupils' : 'Approve for pupils' });
-    read.onclick = async () => { await openChapter(c.id); location.hash = 'read'; };
+  if (!library.chapters.length) page.append(para('No chapter is built yet.'));
+  for (const c of [...library.chapters].reverse()) {
+    const [r, full] = await Promise.all([api(`/chapters/${c.id}.report.json`), api(`/chapters/${c.id}.json`)]), n = r.counts, msg = el('p', { className: 'msg' }), flags = Object.values(r.flags).flat();
+    const yes = el('button', { type: 'button', textContent: c.approved ? 'Take it back from pupils' : 'Approve for pupils' }); msg.setAttribute('role', 'status');
     yes.onclick = async () => { try { await api('/api/approve', 'POST', { id: c.id, version: r.version, on: !c.approved }); await desk(); } catch (e) { msg.textContent = e.message; } };
-    box.append(el('h2', { textContent: `Chapter ${c.no}: ${c.title.en}` }), el('p', { textContent: c.approved ? 'Approved. Pupils can read it.' : 'Draft. Only you can read it.' }),
-      el('div', { className: 'nums' }, ...[[n.running_words, 'English words in the text'], [`${n.targets_appearing} of ${n.targets_due}`, 'target words appear'], [n.seen_once.length, 'target words seen only once'], [flags.length, 'lines flagged by the checks']].map(([a, b]) => el('div', {}, el('b', { textContent: a }), b))),
-      el('p', { textContent: 'The checks do not replace your reading of the Mandarin and the story. A word that appears is not yet a word that is learned. ' }), ...(c === library.chapters.at(-1) ? words(r) : []), ...flags.map(x => el('p', { textContent: x })), el('div', { className: 'row' }, read, yes), msg);
-    page.append(box);
+    page.append(el('div', { className: 'chap' }, el('img', { src: thumb({ ...c, scenes: full.scenes }), alt: '' }), el('div', {}, el('span', { className: 'state' + (c.approved ? ' ok' : ''), textContent: c.approved ? 'Pupils can read it' : 'Draft, only you can read it' }), el('h2', {}, `Chapter ${c.no}: ${c.title.en} `, el('span', { lang: 'zh-Hans', textContent: c.title.zh })),
+      el('div', { className: 'nums' }, ...[[full.scenes.length, 'parts'], [full.lines.length, 'lines'], [n.running_words, 'English words'], [`${n.targets_appearing} of ${n.targets_due}`, 'target words used'], [flags.length, 'lines to check']].map(([a, b]) => el('div', {}, el('b', { textContent: a }), b))),
+      el('div', { className: 'row' }, el('a', { className: 'btn go', href: '#' + c.id, textContent: 'See it as a pupil' }), yes), msg,
+      flags.length ? el('details', {}, el('summary', { textContent: 'Lines to check' }), ...flags.map(x => el('a', { className: 'flag', href: '#' + x.split(': ')[0], textContent: x }))) : null)));
   }
+  page.append(para('The checks do not replace your reading of the Mandarin and the story.', 'words-note'));
+}
+/* Words: how the strength is counted and which words the next chapter must bring back. */
+async function deskWords(page) {
+  const last = library.chapters.at(-1); if (!last) return void page.append(para('No chapter is built yet.')); const [r, n] = await Promise.all([api(`/chapters/${last.id}.report.json`), api('/api/next')]), boost = new Set(r.boost), of = Object.fromEntries(r.scores.map(w => [w.word, w])), strong = r.scores.filter(w => w.strength >= 90).length;
+  page.append(section('How the word plan works', para('Every taught word has a strength from 0 to 100, counted by code from the finished text. Being read 6 times gives up to 50 points, appearing in 3 chapters gives up to 30, and being recent gives up to 20. A word fades when it stays away too long.'),
+    para('The weakest words go into the next chapter first. New words are added only when there is room. Claude plans the story around this list, and Gemini gets each scene’s words with the rules. After writing, the code counts again.'),
+    el('div', { className: 'nums' }, ...[[r.scores.length, 'words taught so far'], [strong, 'strong words, 90 or more'], [r.boost.length, 'weak words come back next'], [n.new_words_to_choose, `new words fit into Chapter ${n.chapter}`], [`${r.list.met} of ${r.list.size}`, 'words of the big list met']].map(([a, b]) => el('div', {}, el('b', { textContent: a }), b)))),
+  section(`Must come back in Chapter ${n.chapter}`, el('div', { className: 'chips' }, ...r.boost.map(w => chip(of[w] || w)))),
+  section('All taught words', para('Weakest first. Strength says how well the story has practised a word, not what a pupil remembers.'), el('div', { className: 'scroll' }, el('table', { className: 'strength' }, el('thead', {}, el('tr', {}, ...['Word', 'Mandarin', 'Strength', 'Times read', 'Chapters'].map(t => el('th', { textContent: t, scope: 'col' })))),
+    el('tbody', {}, ...r.scores.map(w => el('tr', { className: boost.has(w.word) ? 'boost' : '' }, el('td', { textContent: w.word }), el('td', { lang: 'zh-Hans', textContent: w.zh }), el('td', {}, el('meter', { min: 0, max: 100, low: 50, high: 89, optimum: 100, value: w.strength }), ` ${w.strength}`), el('td', { textContent: w.times }), el('td', { textContent: w.chapters }))))))));
+}
+/* Rules: what Gemini is told with every job. Claude adds to them; the teacher can too. */
+async function deskRules(page) {
+  const n = await api('/api/next'), WHO = { plan: 'For planning', write: 'For writing', both: 'For planning and writing' }, msg = el('p', { className: 'msg' }); msg.setAttribute('role', 'status');
+  const save = async d => { await api('/api/rules', 'POST', d); await desk(); };
+  const edit = (r = { id: '', for: 'write', rule: '', why: '' }) => { const pick = el('select', { name: 'for' }, ...Object.entries(WHO).map(([value, textContent]) => el('option', { value, textContent }))); pick.value = r.for;
+    return form([field('Rule', el('textarea', { name: 'rule', required: true, maxLength: 600, value: r.rule })), field('Why', el('input', { name: 'why', maxLength: 300, value: r.why })), field('When', pick)], 'Save the rule', d => save({ ...d, id: r.id || 'teacher-' + Date.now().toString(36) })); };
+  const add = el('button', { type: 'button', className: 'go', textContent: 'Add a rule' }), place = el('div'); add.onclick = () => { place.replaceChildren(edit()); place.querySelector('textarea').focus(); };
+  page.append(section('Rules for Gemini', para('Gemini gets these rules with every scene it writes. When a mistake comes back, Claude turns it into a new rule. You can add or change them too.'), el('div', { className: 'row' }, add), place, msg,
+    ...n.rules.map(r => { const box = el('div', { className: 'rule' }), ch = el('button', { type: 'button', textContent: 'Change' }), rm = el('button', { type: 'button', textContent: 'Remove' }); let sure = false;
+      ch.onclick = () => box.replaceChildren(edit(r)); rm.onclick = async () => { if (!sure) { sure = true; rm.textContent = 'Remove it?'; return; } try { await save({ id: r.id, rule: '' }); } catch (e) { msg.textContent = e.message; } };
+      box.append(el('div', {}, r.rule, el('small', {}, el('b', { textContent: WHO[r.for] }), r.why ? `. ${r.why}` : '')), el('div', { className: 'row' }, ch, rm)); return box; })),
+  section('Who does what', para('Claude chooses the plot, plans the scenes, reads what Gemini writes and corrects it. Gemini writes the scenes. Code counts the words and checks names, pinyin, times and facts. You approve a chapter before pupils see it.')),
+  section(`Chapter ${n.chapter}`, para(n.draft ? `Planned: ${n.draft.title}. ${n.draft.written} of ${n.draft.scenes} scenes are written.` : 'Not planned yet.'), para(`Used on your key so far: ${n.usage.requests} requests, ${n.usage.tokens.toLocaleString('en')} tokens.`)),
+  el('details', {}, el('summary', { textContent: 'The full instructions Gemini gets for a scene' }), el('p', { className: 'lead prompt', textContent: n.write_prompt })));
+}
+async function deskSettings(page) {
   const key = el('section'), drawKey = p => {
     const pick = el('select', { name: 'name' }, el('option', { value: 'gemini', textContent: 'Gemini' }), el('option', { value: 'claude', textContent: 'Claude API' })); if (p) pick.value = p.name;
     const msg = el('p', { className: 'msg' }), test = el('button', { type: 'button', textContent: 'Test the key' }), off = el('button', { type: 'button', textContent: 'Remove the key' }); msg.setAttribute('role', 'status');
@@ -147,23 +231,32 @@ async function desk() {
       el('p', { textContent: on ? 'Claude has an address. A new one stops the old one.' : 'Claude is not connected.' }), el('div', { className: 'row' }, make, ...(on ? [off] : [])), msg);
   };
   drawLink((await api('/api/me')).claude);
-  const out = el('button', { type: 'button', textContent: 'Sign out' }); out.onclick = async () => { await api('/api/logout', 'POST', {}); teacher = false; library = await api('/api/library'); location.hash = 'read'; route(); };
-  page.append(key, link, el('section', {}, out)); main.replaceChildren(page);
+  const out = el('button', { type: 'button', textContent: 'Sign out' }); out.onclick = async () => { await api('/api/logout', 'POST', {}); teacher = false; library = await api('/api/library'); location.hash = 'home'; };
+  page.append(key, link, el('section', {}, out));
+}
+const TABS = [['Chapters', deskChapters], ['Words', deskWords], ['Rules for Gemini', deskRules], ['Settings', deskSettings]]; let tab = 0;
+async function desk() {
+  stop(); chapter = null; $('ribbon').hidden = true; $('bar').hidden = true;
+  if (!teacher) return void main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher sign-in' }), form([field('Password', el('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password' }))], 'Sign in', async d => { await api('/api/login', 'POST', d); teacher = true; library = await api('/api/library'); desk(); })));
+  const body = el('div'), tabs = el('nav', { className: 'tabs' }); tabs.setAttribute('aria-label', 'Teacher’s desk');
+  TABS.forEach(([name], i) => { const b = el('button', { type: 'button', textContent: name }); b.setAttribute('aria-pressed', String(i === tab)); b.onclick = () => { tab = i; desk(); }; tabs.append(b); });
+  try { await TABS[tab][1](body); } catch (e) { body.append(para(e.message)); }
+  main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher’s desk' }), tabs, body));
 }
 
 /* ---------- start ---------- */
 async function route() {
+  const at = location.hash.slice(1), id = /^ch\d+/.exec(at)?.[0];
   try {
-    if (!PREVIEW && location.hash === '#teacher') return await desk();
-    if (main.querySelector('.scene')) return;
-    const wanted = /^ch\d+/.exec(location.hash.slice(1))?.[0] || mem.get('at', {}).chapter, first = library.chapters.find(c => c.id === wanted) || library.chapters[0]; if (!first) { $('bar').hidden = true; return void main.replaceChildren(el('p', { className: 'note', textContent: 'No chapter is ready yet. Your teacher will open the first one soon.' })); }
-    await openChapter(first.id);
-    const at = location.hash.slice(1); if (/^ch\d/.test(at)) $(at)?.scrollIntoView();
+    if (at === 'teacher') { await desk(); return scrollTo({ top: 0, behavior: 'instant' }); }
+    if (!id || !library.chapters.some(c => c.id === id)) { home(); return scrollTo({ top: 0, behavior: 'instant' }); }
+    if (!chapter || chapter.id !== id) await openChapter(id);
+    const n = at === id ? null : $(at); if (opts.class) show(n?.closest('.panel') || n?.querySelector('.panel') || all()[0]); else if (n) n.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
   } catch (e) { main.replaceChildren(el('p', { className: 'note', textContent: e.message })); }
 }
 (async () => {
-  apply(); globalThis.speechSynthesis?.getVoices();
-  if (!PREVIEW) { $('teacherlink').hidden = false; $('teacherlink').onclick = () => { if (location.hash === '#teacher') route(); else location.hash = 'teacher'; }; try { teacher = (await api('/api/me')).teacher; library = await api('/api/library'); $('book').textContent = library.book.en; $('bookzh').textContent = library.book.zh; } catch (e) { return void main.replaceChildren(el('p', { className: 'note', textContent: e.message })); } }
-  addEventListener('hashchange', () => { if (location.hash === '#read' && !main.querySelector('.scene')) return route(); if (location.hash === '#teacher' || !main.querySelector('.scene')) route(); }); route();
+  apply(); globalThis.speechSynthesis?.getVoices(); $('teacherlink').hidden = false;
+  if (!PREVIEW) try { teacher = (await api('/api/me')).teacher; library = await api('/api/library'); } catch (e) { return void main.replaceChildren(el('p', { className: 'note', textContent: e.message })); }
+  $('book').textContent = library.book.en; $('bookzh').textContent = library.book.zh; addEventListener('hashchange', route); route();
 })();
 }

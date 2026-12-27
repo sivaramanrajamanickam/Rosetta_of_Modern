@@ -2,7 +2,7 @@
 
 One continuous school story that teaches English with Mandarin and pinyin support, for Malaysian Forms 1 to 5. The product is the engine that plans, checks and teaches the story, not only the story.
 
-It is separate from English Quest Studio. It shares no code at run time, no database and no password with it. It borrows three things: the characters, the look of the pictures, and the way the AI key is locked.
+It is separate from English Quest Studio. It shares nothing at run time, no database and no password with it. It borrows three things: the characters, the look of the pictures, and the way the AI key is locked.
 
 ## What works now
 
@@ -15,11 +15,13 @@ It is separate from English Quest Studio. It shares no code at run time, no data
 - **Connector**: on the teacher's page, **Connect Claude** makes a private address. With it Claude can do all of this inside the app. It cannot approve a chapter for pupils.
 - **Checks written in code**: vocabulary counts, sentence length, pinyin against a dictionary, fixed Mandarin names, and story facts (who holds what, who knows what, time, who is present).
 - **Scene generator**: asks Gemini for several versions of a planned scene, rejects broken ones, asks once for corrections and ranks the rest. Its drafts never enter the story by themselves.
-- **App**: reader for phone, laptop and class screen; teacher sign-in, approval and AI key page.
+- **Comic**: every line is a comic panel in the studio's style, drawn by the app itself from `chNN.comic.txt` (who, where, which face, how close). No picture files and no AI cost. A chapter without a picture script still gets panels.
+- **App**: home page, comic or text view, matched words in one colour across English, Mandarin and pinyin, separate text sizes for English and Chinese, reading aloud line by line, self-test, and a class screen with one panel at a time.
+- **Teacher's desk**: see a chapter exactly as a pupil does, approve it, the word plan with every strength, the rules for Gemini, the AI key and the Claude connection.
 
 ## Not built yet
 
-- Recorded audio with highlighted words. **The Listen buttons use the device's own voice for now**, so nothing is highlighted word by word.
+- Recorded voices. **The app reads with the device's own voice for now.** A word lights up while it is read only if that voice reports its position.
 - Editing a chapter in the browser, starting the next chapter from the browser (it runs on a computer for now), pupil quizzes and spaced repetition, offline use, Malay.
 - The comparison of a genetic algorithm with simpler search (Milestone 3).
 
@@ -45,7 +47,7 @@ venv/bin/python -m mnle.next_chapter revise             # writes scenes again wi
 venv/bin/python -m mnle.next_chapter accept             # adds the draft to the story
 ```
 
-Read the outline before `write`, and the scenes before `accept`. `accept` checks everything again and takes the chapter back out if one check fails. A person still has to read the plot and the Mandarin. The new chapter has no pictures until you add them in `tools/draw_scenes.cjs`.
+Read the outline before `write`, and the scenes before `accept`. `accept` checks everything again and takes the chapter back out if one check fails. A person still has to read the plot and the Mandarin. The new chapter gets simple panels at once. For better ones, write `content/chNN.comic.txt` (the format is at the top of `ch01.comic.txt`). New places and objects are drawn in `site/comic.js`. `node tools/take_art.cjs <studio folder>` copies the characters again after a change in the studio.
 
 Write new versions of one scene (this uses your Gemini credit):
 
@@ -65,7 +67,7 @@ GEMINI_API_KEY=... venv/bin/python -m mnle.generate content/plans/example-ch02-s
 
 | Folder | Holds |
 |---|---|
-| `content/` | The story: `bible.json`, `characters.json`, `ch01.txt`, `ch02.txt`, `ch03.txt`, `targets.csv`, the writing rules and the prompts |
+| `content/` | The story: `bible.json`, `characters.json`, the chapters `chNN.txt`, their pictures `chNN.comic.txt`, `targets.csv`, the writing rules and the prompts |
 | `data/` | Word lists, standards, dictionary, reviewed readings, `sources.json` |
 | `mnle/` | The engine (Python) |
 | `site/`, `worker/` | The app and its server |

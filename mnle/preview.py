@@ -1,5 +1,4 @@
 """Puts the reader and the chapters in a single HTML file that opens without a server. Run: python -m mnle.preview [ch01 ch02]"""
-import base64
 import json
 import re
 import sys
@@ -13,13 +12,18 @@ def main(cids):
     index = read("index.json")
     index["chapters"] = [c for c in index["chapters"] if not cids or c["id"] in cids]
     chapters = {c["id"]: read(f"{c['id']}.json") for c in index["chapters"]}
-    pictures = {s["picture"]["file"]: "data:image/svg+xml;base64," + base64.b64encode((site / s["picture"]["file"]).read_bytes()).decode()
-                for c in chapters.values() for s in c["scenes"] if s.get("picture")}
-    data = json.dumps({"library": index, "chapters": chapters, "pictures": pictures}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    nxt = read("next.json")
+    index["chapters"] = [{**c, "approved": False, "version": chapters[c["id"]]["version"]} for c in index["chapters"]]
+    # the teacher's page works here too, but it can only be looked at
+    answers = {"/api/library": index, "/api/provider": {"provider": None}, "/api/me": {"teacher": True, "claude": False},
+               "/api/next": {"chapter": nxt["chapter"], "rules": nxt["rules"], "new_words_to_choose": nxt["new_words_to_choose"], "write_prompt": nxt["write_prompt"], "usage": {"requests": 0, "tokens": 0}, "draft": None},
+               **{f"/chapters/{k}.json": v for k, v in chapters.items()}, **{f"/chapters/{k}.report.json": read(f"{k}.report.json") for k in chapters}}
+    data = json.dumps({"library": index, "chapters": chapters, "answers": answers}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = (site / "index.html").read_text(encoding="utf-8")
-    css, js = (site / "app.css").read_text(encoding="utf-8"), (site / "app.js").read_text(encoding="utf-8")
+    css = (site / "app.css").read_text(encoding="utf-8")
+    js = {name: (site / f"{name}.js").read_text(encoding="utf-8") for name in ("studio-art", "comic", "app")}
     html = re.sub(r'<link rel="stylesheet" href="app\.css">', lambda _: f"<style>\n{css}</style>", html)
-    html = re.sub(r'<script src="app\.js"></script>', lambda _: f"<script>globalThis.PREVIEW={data}</script>\n<script>\n{js}</script>", html)
+    html = re.sub(r'<script src="([a-z-]+)\.js"></script>', lambda m: (f"<script>globalThis.PREVIEW={data}</script>\n" if m[1] == "studio-art" else "") + f"<script>\n{js[m[1]]}</script>", html)
     out = ROOT / "build" / "preview.html"
     out.write_text(html, encoding="utf-8")
     print(out)

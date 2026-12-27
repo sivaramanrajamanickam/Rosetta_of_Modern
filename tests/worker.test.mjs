@@ -104,3 +104,12 @@ test('a missing or short password stops the app and says which it is', async () 
   const w = world(); w.env.TEACHER_PASSWORD = 'short'; let r = await w.call('/api/library'); assert.equal(r.status, 503); assert.match(r.d.error, /too short/);
   delete w.env.TEACHER_PASSWORD; r = await w.call('/api/library'); assert.equal(r.status, 503); assert.match(r.d.error, /must add the secret/);
 });
+test('the teacher can teach Gemini a rule, and pupils cannot see or change the rules', async () => {
+  const w = world(), rule = { id: 'teacher-1', for: 'write', rule: 'Use the names of Malaysian food.', why: 'Pupils know it.' };
+  assert.equal((await w.call('/api/next')).status, 401); assert.equal((await w.call('/api/rules', 'POST', rule)).status, 401);
+  await w.signIn(); const before = (await w.call('/api/next')).d; assert.ok(before.rules.some(r => r.id === 'strength') && before.write_prompt.includes('{{rules}}'));
+  assert.equal((await w.call('/api/rules', 'POST', rule)).status, 200);
+  assert.deepEqual((await w.call('/api/next')).d.rules.at(-1), rule);
+  assert.equal((await w.call('/api/rules', 'POST', { id: 'teacher-1', rule: '' })).status, 200);
+  assert.equal((await w.call('/api/next')).d.rules.length, before.rules.length);
+});

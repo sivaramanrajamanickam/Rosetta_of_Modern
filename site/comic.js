@@ -1,0 +1,115 @@
+/* Turns the beats of a chapter into comic panels. The people and most places come from studio-art.js; this file holds
+   the places and objects of this story, the camera, and the rules that give a line its face when the script gives none.
+   Pictures hold no story text: words stay on the page, where they can be coloured, tapped and resized. */
+globalThis.COMIC = (() => {
+const A = BQ.art, { R, C, T, INK } = A, FLOOR = 868;
+const line = `stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`, G = (x, t = '') => `<g ${line} ${t}>${x}</g>`;
+const word = (x, y, s, t, f = INK, e = '') => T(x, y, s, f, t, `text-anchor="middle" font-weight="800" ${e}`), many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const boards = (y, a, b) => R(0, y, 1600, 900 - y, a) + many(4, i => R(0, y + [0, 40, 100, 180][i], 1600, 4, b)) + many(9, i => `<path d="M${800 + (i - 4) * 180} ${y}L${800 + (i - 4) * 420} 900" stroke="${b}" stroke-width="4"/>`);
+
+/* ---------- places of this story ---------- */
+const crate = (x, y, w, h, c) => R(x, y - h, w, h, c, 4, line) + `<path d="M${x + 8} ${y - h / 2}h${w - 16}" stroke="${INK}" stroke-width="3" opacity=".35"/>`;
+A.BG.room9 = ['Room 9', () => R(0, 0, 1600, 640, '#f0dfba') + R(0, 470, 1600, 170, '#b5793f') + R(0, 462, 1600, 14, '#8a5528') + many(20, i => R(i * 84, 484, 4, 156, '#99632f'))
+  + G(R(120, 130, 330, 250, '#a9e1f5', 4) + `<path d="M285 130v250M120 255h330" stroke="#fff" stroke-width="12"/><path d="M104 384h362" stroke-width="12"/>`) + `<path d="M130 390L20 900H620L440 390Z" fill="#fff6cf" opacity=".28"/>`
+  + G(R(560, 170, 400, 20, '#8a5528') + R(560, 330, 400, 20, '#8a5528')) + crate(580, 170, 90, 70, '#d8a566') + crate(690, 170, 120, 54, '#c18a4a') + many(7, i => R(840 + i * 16, 100 + i % 3 * 8, 14, 70 - i % 3 * 8, ['#c7402d', '#2f6fd0', '#f5b81f', '#3d8a54'][i % 4], 2, `stroke="${INK}" stroke-width="3"`)) + many(9, i => R(580 + i * 18, 262 + i % 4 * 6, 15, 68 - i % 4 * 6, ['#3d8a54', '#f5b81f', '#7b4bb3', '#c7402d', '#2f6fd0'][i % 5], 2, `stroke="${INK}" stroke-width="3"`)) + crate(800, 330, 140, 64, '#d8a566')
+  + G(R(1080, 90, 280, 550, '#7d4a26', 4) + R(1106, 118, 100, 190, '#97602f', 3) + R(1234, 118, 100, 190, '#97602f', 3) + R(1106, 340, 100, 260, '#97602f', 3) + R(1234, 340, 100, 260, '#97602f', 3) + C(1332, 372, 12, 12, '#f5b81f')) + G(C(1220, 212, 56, 56, '#f5b81f')) + word(1220, 236, 70, '9') + boards(640, '#c98d52', '#a8703b')];
+const shop = (x, w, c, top, sign) => R(x, 190, w, 450, c) + R(x, 180, w, 18, '#fff') + many(3, i => G(R(x + 26 + i * (w - 40) / 3, 230, (w - 40) / 3 - 14, 130, top, 60)) + `<path d="M${x + 26 + i * (w - 40) / 3 + ((w - 40) / 3 - 14) / 2} 232v126" stroke="${INK}" stroke-width="4"/>`) + R(x, 390, w, 52, '#fff8e8', 0, line) + word(x + w / 2, 428, 34, sign) + R(x + 24, 460, w - 48, 180, '#5b4636') + R(x + 40, 480, w - 80, 120, '#ffe9ad') + `<path d="M${x} 442h${w}l20 44h-${w + 40}z" fill="${top}" stroke="${INK}" stroke-width="4"/>`;
+A.BG.street = ['Shop street', () => R(0, 0, 1600, 640, '#9fdcf4') + C(300, 90, 110, 36, '#fff') + C(1180, 70, 140, 40, '#fff') + shop(-20, 400, '#e9795d', '#17a2ab', 'KEDAI KERTAS') + shop(380, 400, '#f6c75a', '#3d8a54', 'ALAT TULIS') + shop(780, 400, '#7cc4a6', '#c7402d', 'KUNCI 钥匙') + shop(1180, 440, '#f2a7ad', '#2f6fd0', 'KOPITIAM') + R(0, 640, 1600, 70, '#d9d2c5') + R(0, 706, 1600, 194, '#77808c') + many(6, i => R(60 + i * 280, 800, 150, 14, '#fff'))];
+A.BG.bus = ['Bus stop', () => R(0, 0, 1600, 640, '#9fdcf4') + C(260, 120, 130, 40, '#fff') + C(1400, 90, 120, 36, '#fff') + many(5, i => C(i * 400, 560, 260, 120, i % 2 ? '#4bb36c' : '#3da15d')) + R(0, 560, 1600, 80, '#6cc067')
+  + G(R(330, 170, 940, 46, '#c7402d', 6) + R(370, 216, 26, 430, '#5f6d7a') + R(1204, 216, 26, 430, '#5f6d7a') + R(396, 250, 808, 250, '#d7f1f4', 0, 'opacity=".75"') + R(430, 540, 740, 30, '#a8683a', 6) + R(480, 570, 22, 76, '#5f6d7a') + R(1098, 570, 22, 76, '#5f6d7a')) + word(800, 206, 34, 'HENTIAN BAS', '#fff') + G(R(1370, 250, 18, 396, '#5f6d7a') + R(1310, 190, 140, 110, '#2f6fd0', 12)) + word(1380, 264, 54, 'BAS', '#fff') + R(0, 640, 1600, 90, '#d5d0c6') + R(0, 724, 1600, 176, '#77808c') + many(6, i => R(40 + i * 290, 810, 150, 14, '#f5b81f'))];
+A.BG.home = ['Jun Wei’s room', () => R(0, 0, 1600, 640, '#8fb7cf') + R(0, 560, 1600, 80, '#6b94ae') + G(R(980, 110, 360, 280, '#20305e', 4) + C(1240, 190, 34, 34, '#fff3c4') + `<path d="M1160 110v280M980 250h360" stroke="#fff" stroke-width="12"/>`) + G(R(180, 180, 380, 20, '#a8683a')) + many(8, i => R(210 + i * 26, 108 + i % 3 * 8, 22, 72 - i % 3 * 8, ['#c7402d', '#f5b81f', '#fff', '#3d8a54'][i % 4], 2, `stroke="${INK}" stroke-width="3"`)) + G('<path d="M430 160l60-16 70-30-20 36 20 10-70 6-40 20z" fill="#fff"/>') + G(R(420, 560, 760, 34, '#c4844c', 6) + R(460, 594, 26, 180, '#a8683a') + R(1114, 594, 26, 180, '#a8683a') + '<path d="M1050 560v-90l60-50" fill="none" stroke-width="10"/><path d="M1070 440l70-60 40 60z" fill="#f5b81f"/>') + '<path d="M1090 450L880 560h330z" fill="#fff3a8" opacity=".5"/>' + boards(640, '#b98a5e', '#9a6e45')];
+
+/* ---------- objects: [drawing, middle x, middle y] in a scene ---------- */
+const keyShape = (c, t = '') => G(`<circle cy="-60" r="46" fill="${c}"/><circle cy="-60" r="18" fill="#fff"/><path d="M-13 -16h26v130h36v24h-36v18h26v24h-52z" fill="${c}"/>${t}`);
+const smallKey = (x, y, c) => `<g transform="translate(${x} ${y}) scale(.42)">${keyShape(c)}</g>`;
+const wall = G(R(420, 90, 900, 370, '#8f623d', 10) + '<path d="M440 110h860M440 230h860M440 350h860" stroke-width="8"/>') + [0, 1, 2].map(r => many(12, i => smallKey(472 + i * 72, 156 + r * 120, ['#f5b81f', '#c9ced6', '#d98d4b'][(i + r) % 3]))).join('');
+const fan = G('<path d="M800 868v-250" stroke-width="16"/><ellipse cx="800" cy="868" rx="80" ry="16" fill="#8d99a6"/><circle cx="800" cy="560" r="86" fill="#eef4f7"/><g fill="#17a2ab"><path d="M800 560q-70-20-50-62q40-20 50 62z"/><path d="M800 560q70-20 62 28q-20 36-62-28z"/><path d="M800 560q-20 70-62 44q-14-40 62-44z"/></g><circle cx="800" cy="560" r="16" fill="#ffd02e"/>');
+const box = G('<rect x="900" y="742" width="210" height="122" rx="6" fill="#a8683a"/><path d="M892 742h226l-16-46H908z" fill="#c4844c"/><path d="M900 800h210"/><rect x="980" y="764" width="48" height="50" rx="6" fill="#e6b93f"/><path d="M990 764v-14q14-20 28 0v14" fill="none"/><circle cx="1004" cy="786" r="6" fill="#2a2140"/>') + word(1004, 852, 32, '1987');
+const table = G(R(620, 640, 480, 30, '#c4844c', 6) + R(650, 670, 24, 196, '#a8683a') + R(1046, 670, 24, 196, '#a8683a'));
+const map = G('<path d="M0 0l50 16 50-16 50 16v96l-50-16-50 16-50-16z" fill="#fff7df"/><path d="M50 16v96M100 0v96" stroke-width="3"/><path d="M16 70q40-40 70 0t50-30" fill="none" stroke="#e5304f" stroke-dasharray="10 8"/>', 'transform="translate(780 330) rotate(-14)"');
+const envelope = G('<path d="M0 0h170v104H0z" fill="#fff"/><path d="M0 0l85 60 85-60" fill="#f3efe4"/><path d="M34 0v-30h96V0" fill="#e07a8a"/><circle cx="82" cy="-14" r="8" fill="#fff" stroke-width="3"/>', 'transform="translate(735 762) rotate(-5)"') + word(820, 852, 30, 'RM200', INK, 'transform="rotate(-5 820 852)"');
+const book = x => G(`<rect x="${x}" y="480" width="84" height="106" rx="6" fill="#2f6fd0" transform="rotate(-6 ${x + 42} 533)"/><path d="M${x + 16} 482l11 102" stroke="#fff" stroke-width="4"/>`);
+const THINGS = {
+  map, fan, box, envelope, table, keywall: wall, book: book(738), book2: book(752), book3: book(600),
+  boards: G([0, 1, 2].map(i => R(860 + i * 26, 560 - i * 16, 190, 300, ['#fff', '#ffe9ad', '#d7f1f4'][i], 4)).reverse().join('')),
+  counter: G(R(860, 690, 620, 210, '#b9814f') + R(840, 664, 660, 34, '#d9a468', 6)) + smallKey(960, 646, '#f5b81f'),
+  ball: G('<circle cx="800" cy="826" r="42" fill="#fff"/><path d="M800 806l19 14-7 22h-24l-7-22z" fill="#2a2140" stroke="none"/><path d="M800 806v-22M819 820l21-7M812 842l13 18M788 842l-13 18M781 820l-21-7" stroke-width="4"/>'),
+  oil: G('<ellipse cx="820" cy="862" rx="46" ry="13" fill="#c98a00"/><path d="M806 858q12-6 24-2" stroke="#fff" fill="none"/>'),
+  can: G('<path d="M1204 588h70v62h-70z" fill="#c9503c"/><path d="M1204 588l22-22h26l22 22z" fill="#d98d4b"/><path d="M1228 566l-40-34" stroke-width="7"/>'),
+  board: G(R(380, 90, 840, 300, '#2f5d50', 8) + '<path d="M800 120v240" stroke="#fff"/>') + word(590, 180, 58, 'FACT', '#fff') + word(1010, 180, 58, 'GUESS', '#fff')
+};
+A.BG.keyshop = ['Key shop', () => R(0, 0, 1600, 640, '#d9a66b') + R(0, 500, 1600, 140, '#8f5a30') + `<g transform="translate(-260 0) scale(1.3 1.02)">${wall}</g>` + boards(640, '#a9774c', '#8a5c36')];
+const BEHIND = new Set(['keywall', 'board', 'table']); // seen behind the people
+/* one object, large, around 0 0 and about 300 high */
+const at = (k, x, y, s) => `<g transform="scale(${s}) translate(${-x} ${-y})">${THINGS[k]}</g>`, note = (c, n) => G(R(-170, -84, 340, 168, c, 10) + C(70, 0, 50, 58, '#fff', 'opacity=".55"')) + word(-80, 26, 74, n);
+const lockBig = G('<path d="M-70 -30v-60q0-70 70-70t70 70v60" fill="none" stroke="#2a2140" stroke-width="46"/><path d="M-70 -30v-60q0-70 70-70t70 70v60" fill="none" stroke="#c9ced6" stroke-width="32"/>' + R(-120, -40, 240, 190, '#f5b81f', 20) + C(0, 34, 24, 24, INK) + '<path d="M0 40l-16 60h32z" fill="#2a2140"/>') + '<path d="M-94 -8q8-16 30-16" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>';
+const page = (c, rows) => G(R(-150, -165, 300, 330, c, 8) + many(6, i => `<path d="M-120 ${-110 + i * 46}h${rows[i % rows.length]}" stroke-width="6" opacity=".6"/>`));
+const SHOWN = {
+  map: at('map', 840, 370, 2.1), fan: at('fan', 800, 640, 1), box: at('box', 1005, 780, 1.7), envelope: at('envelope', 820, 800, 1.7), ball: at('ball', 800, 826, 3.2), oil: at('oil', 820, 862, 3), can: at('can', 1234, 595, 2.2), keywall: at('keywall', 870, 275, .85), lock: lockBig,
+  table: at('table', 860, 720, 1) + `<path d="M-60 -90h120" stroke="${INK}" stroke-width="5" stroke-dasharray="14 12"/><path d="M-60 -90v-70h120v70" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="14 12"/>`,
+  coin: G(C(0, 0, 130, 130, '#c9ced6') + C(0, 0, 104, 104, '#e4e8ec')) + word(0, 26, 82, '20'),
+  notebook: G(R(-130, -165, 260, 330, '#2f6fd0', 12, 'transform="rotate(-6)"') + '<path d="M-96 -156l34 326" stroke="#fff" stroke-width="8"/>' + R(-34, -90, 130, 70, '#fff', 6, 'transform="rotate(-6)"')),
+  key: `<g transform="rotate(28) scale(.98)">${keyShape('#d98d4b')}</g>` + G(R(10, -140, 170, 76, '#fff7df', 10, 'transform="rotate(8)"')) + word(98, -82, 50, '1987', '#c7402d', 'transform="rotate(8)"'),
+  shinykey: `<g transform="rotate(28)">${keyShape('#f5b81f')}</g>`,
+  keyring: G(C(0, -90, 84, 84, 'none', 'stroke="#2a2140" stroke-width="26"') + C(0, -90, 84, 84, 'none', 'stroke="#c9ced6" stroke-width="14"')) + [-64, -32, 0, 34, 66].map((a, i) => `<g transform="translate(${a * 1.1} ${10 - Math.abs(a) * .5}) rotate(${-a * .55}) scale(${i === 3 ? .5 : .82})">${`<g transform="translate(0 90)">${keyShape(i === 3 ? '#d98d4b' : ['#f5b81f', '#c9ced6'][i % 2])}</g>`}</g>`).join(''),
+  budget: page('#fffbe6', [90, 130, 110]) + word(80, -92, 40, '90', '#c7402d') + word(80, 0, 40, '50', '#c7402d') + word(80, 92, 40, '30', '#c7402d'),
+  receipt: G('<path d="M-100 -165h200v320l-25-18-25 18-25-18-25 18-25-18-25 18-25-18-25 18z" fill="#fff"/><path d="M-70 -110h140M-70 -60h90M-70 -10h110"/>') + word(0, 90, 58, 'RM75', '#c7402d'),
+  four: [[-60, -60, -12], [-20, -20, -5], [20, 20, 3], [60, 60, 9]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${note('#e07a8a', '10')}</g>`).join(''),
+  five: `<g transform="rotate(-7) scale(1.1)">${note('#7cc48e', '5')}</g>`, page: page('#fffbe6', [220, 190, 230, 150]),
+  pen: `<g transform="rotate(38)">${G(R(-20, -170, 40, 250, '#4f6fc4', 8) + '<path d="M-20 80h40l-20 60z" fill="#fff7df"/>' + R(-20, -170, 40, 44, '#17131f', 8))}</g>`,
+  door: G(R(-130, -170, 260, 340, '#ffe9ad') + '<path d="M-130 -170l170 40v330l-170 -30z" fill="#7d4a26"/>' + C(14, 40, 11, 11, '#f5b81f')) + G(C(-46, -40, 34, 36, '#f5b81f')) + word(-46, -20, 50, '9')
+};
+
+/* ---------- faces for lines the script leaves open ---------- */
+const FEEL = [[/\b(sorry|apologi[sz]e|my fault)\b/, 'sad', 'sorry'], [/\b(ha ha|funny|joke)\b/, 'laugh'], [/\b(well done|amazing|perfect|we are rich)\b/, 'laugh', 'cheer'], [/\b(stop|wrong|how dare)\b.*!/, 'angry', 'point'], [/\b(oh no|gone|disappeared|help)\b/, 'surprised'], [/\b(afraid|scared|worried|trouble)\b/, 'worried'], [/^(hello|good morning|welcome|goodbye)\b/, 'happy', 'wave'], [/\b(thank|great|good idea|glad)\b/, 'happy']];
+function feel(l, c) { const t = l.en.toLowerCase(), f = FEEL.find(x => x[0].test(t)); return f ? { expr: f[1], pose: f[2] || c.pose } : l.kind === 'thought' ? { expr: c.expr === 'neutral' ? 'think' : c.expr, pose: c.pose } : /!$/.test(t) && c.expr === 'neutral' ? { expr: 'happy', pose: c.pose } : c; }
+
+/* ---------- from lines to panels ---------- */
+/* A panel holds one line, or two that belong together: a caption with the words that follow it, or a short question with its short answer. */
+function panels(scene, lines) {
+  const out = [], beats = scene.beats, size = l => l.en.split(' ').length, no = l => l.id.slice(-3); let b = beats[0], last = null;
+  for (const l of lines) {
+    const own = beats.find(x => x.line === no(l)), prev = last && last.lines.at(-1), n = last ? last.lines.length : 0; if (own) b = own;
+    const joins = n === 1 && !(own && /^(show|wide)/.test(own.shot)) && !last.shot.startsWith('show') && !(own && own.sound)
+      && ((prev.kind === 'narration' && l.kind !== 'narration' && size(prev) <= 14) || (prev.kind === 'speech' && l.kind === 'speech' && size(prev) <= 7 && size(l) <= 7));
+    if (joins && l.kind !== 'narration') { last.lines.push(l); last.beat = b; if (own && own.shot) last.shot = own.shot; if (prev.who !== l.who && prev.kind === 'speech') last.shot = 'two'; continue; }
+    last = { lines: [l], beat: b, shot: own ? own.shot : '', sound: own ? own.sound : '', fresh: own ? own.set : [] }; out.push(last);
+  }
+  out.forEach((p, i) => { if (!p.shot) p.shot = p.lines.at(-1).kind === 'narration' ? (i % 3 ? 'two' : 'wide') : p.lines.at(-1).kind === 'thought' || i % 2 ? 'close' : 'two'; p.full = p.shot === 'wide' || p.shot === 'group'; });
+  /* Two small panels share a row. A small one left alone takes the whole row. */
+  let open = null; out.forEach((p, i) => { if (p.full) { if (open) open.full = true; open = null; } else if (open) { const w = i % 4 < 2; open.span = w ? 'a' : 'b'; p.span = w ? 'b' : 'a'; open = null; } else open = p; }); if (open) open.full = true;
+  return out;
+}
+
+/* ---------- the camera ---------- */
+const TINT = { morning: ['#ffd27a', .14], evening: ['#ff7a3c', .22], night: ['#131a4f', .5] }, TOP = { classroom: '#d6f3ee', corridor: '#fdf3da', store: '#7f7fa1', room9: '#f0dfba', home: '#8fb7cf', keyshop: '#d9a66b' };
+const tall = id => { const b = (BQ.PEOPLE[id] || { look: {} }).look.build; return b === 'young' ? 530 : 575; };
+const data = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+function sfx(t, x, y, k) { return `<g transform="translate(${x} ${y}) rotate(-8) scale(${k})">${T(0, 0, 92, '#ffd02e', t, `text-anchor="middle" font-weight="900" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round"`)}</g>`; }
+/* w and h: size of the panel on the page. free: how much of its top belongs to the words. Returns the picture and where each speaker's head is, in page units. */
+function draw(p, w, h, free) {
+  const art = h - free;
+  if (p.shot.startsWith('show ')) {
+    const k = Math.min(art / 400, w / 440), W = w / k, H = h / k, cy = H - art / k / 2;
+    const rays = many(26, i => { const a = i * Math.PI / 13; return i % 2 ? '' : `<path d="M${W / 2} ${cy}L${W / 2 + Math.cos(a) * 2400} ${cy + Math.sin(a) * 2400}L${W / 2 + Math.cos(a + .24) * 2400} ${cy + Math.sin(a + .24) * 2400}Z" fill="#fff" opacity=".38"/>`; }), hue = ['#8fd6cc', '#ffcf5c', '#f3a183', '#9fc3ee'][p.lines[0].id.charCodeAt(p.lines[0].id.length - 2) % 4];
+    return { src: data(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${w}" height="${h}">${R(0, 0, W, H, hue)}${rays}<g transform="translate(${W / 2} ${cy})">${SHOWN[p.shot.slice(5)]}</g>${p.sound ? sfx(p.sound, W / 2, H - 30, Math.min(1, W / (p.sound.length * 74))) : ''}</svg>`), heads: {} };
+  }
+  const b = p.beat, talk = p.lines.filter(l => l.kind !== 'narration'), cast = b.cast.map(c => { const l = talk.findLast(x => x.who === c.id); return l && !p.fresh.includes(c.id) ? { ...c, ...feel(l, c) } : c; }), named = c => p.lines.some(l => l.kind === 'narration' && l.en.includes(BQ.PEOPLE[c.id].name.split(' ').slice(...(c.id === 'jun' ? [1] : [0, 1])).join(' ')));
+  let on = p.full && p.shot !== 'close' && p.shot !== 'two' ? cast : cast.filter(c => talk.some(l => l.who === c.id));
+  if (!on.length) on = cast.filter(c => p.fresh.includes(c.id)); if (!on.length) on = cast.filter(named); if (!on.length) on = p.shot === 'close' ? cast.filter(c => c.id === 'jun').concat(cast).slice(0, 1) : cast;
+  if (p.shot === 'two' && on.length === 1 && cast.length > 1) { const near = cast.filter(c => c !== on[0]).sort((x, y) => Math.abs(x.x - on[0].x) - Math.abs(y.x - on[0].x))[0]; if (Math.abs(near.x - on[0].x) < 760) on = [on[0], near]; }
+  if (!on.length) on = [{ x: 800, id: '' }];
+  const xs = on.map(c => c.x), high = Math.max(...on.map(c => tall(c.id))), close = p.shot === 'close' && on.length === 1, y0 = FLOOR - high - 14, y1 = close ? y0 + 350 : p.shot === 'wide' ? 900 : on.length > 1 ? 800 : y0 + 430, pad = close ? 150 : 175;
+  let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad; if (p.shot === 'wide' && x1 - x0 < 1000) { const m = (x0 + x1) / 2; x0 = m - 500; x1 = m + 500; }
+  let k = Math.min(w / (x1 - x0), art / (y1 - y0)); k = Math.max(k, w / 1600); const W = w / k, H = h / k, X = Math.max(0, Math.min(1600 - W, (x0 + x1) / 2 - W / 2)), low = Math.min(900, y0 + art / k), Y = low - H;
+  const back = b.things.filter(t => BEHIND.has(t)).map(t => THINGS[t]).join(''), front = b.things.filter(t => !BEHIND.has(t)).map(t => THINGS[t]).join(''), base = A.BG[b.place] || A.BG.classroom;
+  A.BG.now = ['', () => base[1]() + back];
+  const tint = TINT[b.light], roof = Y < 0 ? R(0, Y - 5, 1600, 6 - Y, TOP[b.place] || '#9fdcf4') + (tint ? R(0, Y - 5, 1600, 5 - Y, tint[0], 0, `opacity="${tint[1]}"`) : '') : '';
+  const inner = A.scene({ bg: 'now', time: b.light, cast, props: [], fx: '' }, BQ.PEOPLE) + roof + front + (p.sound ? sfx(p.sound, X + W * .5, Math.min(low - 40 / k, low - 30), Math.min(1.6, W / (p.sound.length * 74))) : '');
+  return { src: data(A.svg(inner, `${X} ${Y} ${W} ${H}`, `width="${w}" height="${h}"`)), heads: Object.fromEntries(cast.map(c => [c.id, (c.x - X) * k])) };
+}
+/* A picture without words, for the cover and the chapter cards. */
+const still = (beat, w, h, shot = 'group') => draw({ shot, full: shot !== 'close' && shot !== 'two', beat: { things: [], light: 'day', ...beat }, fresh: [], lines: [{ id: 'x-000', kind: 'narration', en: '', who: '' }], sound: '' }, w, h, 0).src;
+const face = (id, expr = 'happy') => { const L = BQ.PEOPLE[id]; return L ? data(A.face(L.look, expr).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" ')) : ''; };
+return { panels, draw, still, face };
+})();

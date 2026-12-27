@@ -70,15 +70,24 @@ function scenePrompt(x, d, B, rules) {
 }
 const sceneOf = (d, id) => { const x = d.plan.scenes.find(s => s.id === id); if (!x) throw new Fault(404, 'That scene is not in the plan.'); return x; };
 
+/* Used by Claude's tool and by the teacher's page. */
+export async function saveRule(env, req, st, a) {
+    if (!/^[a-z][a-z0-9-]{1,30}$/.test(a.id)) throw new Fault(400, 'Use a short id with small letters.'); const list = [...await rulesOf(st, await brief(env, req))], i = list.findIndex(r => r.id === a.id), rule = String(a.rule || '').trim().slice(0, 600);
+    if (!rule) { if (i < 0) throw new Fault(404, 'That rule was not found.'); list.splice(i, 1); } else { const r = { id: a.id, for: ['plan', 'write', 'both'].includes(a.for) ? a.for : (list[i] || { for: 'write' }).for, rule, why: String(a.why || '').slice(0, 300) }; if (i < 0) list.push(r); else list[i] = r; }
+    if (list.length > 40) throw new Fault(409, 'There are already 40 rules. Join or remove some first.'); await st.set('rules', { list }); return { saved: true, rules: list.length }; }
+/* What the teacher's page shows about the next chapter. */
+export async function nextJob(env, req, st) {
+  const B = await brief(env, req), d = await st.get(`draft/${B.chapter}`);
+  return { chapter: B.chapter, rules: await rulesOf(st, B), new_words_to_choose: B.new_words_to_choose, write_prompt: B.write_prompt, usage: (await st.get('usage')) || { requests: 0, tokens: 0 },
+    draft: d && { title: d.plan.title?.en || '', scenes: d.plan.scenes.length, written: Object.keys(d.scenes).length } };
+}
+
 const TOOLS = [
   tool('next_chapter', 'Start here. Everything the next chapter must agree with: the story so far, who knows what, open questions, the weak words that must come back, the new words to choose from, and the shape of a plan. You choose the plot; the teacher left that to you.', {}, [], async (env, req, st) => { const B = await brief(env, req); return fill(B.plan_prompt, { idea: '(you choose it)', rules: forWhom(await rulesOf(st, B), 'plan') }); }, true),
   tool('word_strength', 'The strength of every taught word from 0 to 100, weakest first, counted by code from the text.', {}, [], async (env, req) => { const B = await brief(env, req), r = await env.ASSETS.fetch(new Request(new URL(`/chapters/ch${String(B.chapter - 1).padStart(2, '0')}.report.json`, req.url))), d = await r.json(); return { goes_into_next_chapter: d.boost, words: d.scores }; }, true),
   tool('read_chapter', 'Read a finished chapter, for example ch02, in English and Mandarin.', { chapter: S }, ['chapter'], async (env, req, st, a) => { const c = /^ch\d{2}$/.test(a.chapter) && await chapter(env, req, a.chapter); if (!c) throw new Fault(404, 'That chapter was not found.'); return { title: c.title, lines: c.lines.map(l => `${l.id}|${l.who} (${l.kind})|${l.en}|${l.zh}`) }; }, true),
   tool('read_rules', 'Read the rules that Gemini gets with every job, and the reason for each.', {}, [], async (env, req, st) => rulesOf(st, await brief(env, req)), true),
-  tool('save_rule', 'Teach Gemini: add a rule, or change one by its id. Do this when a mistake comes back. for: plan, write or both. Leave rule empty to remove it.', { id: S, for: { type: 'string', enum: ['plan', 'write', 'both'] }, rule: S, why: S }, ['id'], async (env, req, st, a) => {
-    if (!/^[a-z][a-z0-9-]{1,30}$/.test(a.id)) throw new Fault(400, 'Use a short id with small letters.'); const list = [...await rulesOf(st, await brief(env, req))], i = list.findIndex(r => r.id === a.id), rule = String(a.rule || '').trim().slice(0, 600);
-    if (!rule) { if (i < 0) throw new Fault(404, 'That rule was not found.'); list.splice(i, 1); } else { const r = { id: a.id, for: ['plan', 'write', 'both'].includes(a.for) ? a.for : (list[i] || { for: 'write' }).for, rule, why: String(a.why || '').slice(0, 300) }; if (i < 0) list.push(r); else list[i] = r; }
-    if (list.length > 40) throw new Fault(409, 'There are already 40 rules. Join or remove some first.'); await st.set('rules', { list }); return { saved: true, rules: list.length }; }),
+  tool('save_rule', 'Teach Gemini: add a rule, or change one by its id. Do this when a mistake comes back. for: plan, write or both. Leave rule empty to remove it.', { id: S, for: { type: 'string', enum: ['plan', 'write', 'both'] }, rule: S, why: S }, ['id'], saveRule),
   tool('save_plan', 'Save your plan of the next chapter, in the shape that next_chapter shows. Code checks it against the story and refuses it when it breaks a fact. A new plan replaces the old one and its scenes.', { plan: O }, ['plan'], async (env, req, st, a) => {
     const B = await brief(env, req), plan = a.plan; let bad; try { bad = planFaults(plan, B); } catch { throw new Fault(400, 'The plan has the wrong shape. Read next_chapter.'); } if (bad.length) throw new Fault(400, 'Not saved:\n' + bad.join('\n'));
     placeWords(plan, B); await st.set(`draft/${B.chapter}`, { plan: { chapter: B.chapter, idea: 'Chosen by Claude', next_ideas: [], ...plan }, scenes: {} }); return { saved: true, words: Object.fromEntries(plan.scenes.map(x => [x.id, x.words])) }; }),

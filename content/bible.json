@@ -227,7 +227,6 @@
       "zh": "迷路"
      },
      "picture": {
-      "file": "art/ch01-sc01.svg",
       "alt": "Jun Wei stands in the corridor, worried. Aiman runs towards him and the map flies through the air."
      },
      "day": 1,
@@ -257,7 +256,6 @@
       "zh": "风扇"
      },
      "picture": {
-      "file": "art/ch01-sc02.svg",
       "alt": "Jun Wei points at an old standing fan. Puan Salmah watches with a smile."
      },
      "day": 1,
@@ -290,7 +288,6 @@
       "zh": "好消息和坏消息"
      },
      "picture": {
-      "file": "art/ch01-sc03.svg",
       "alt": "Jun Wei meets Mei Ling, Kavitha and Aiman in Room 9. Kavitha looks angry and Aiman laughs."
      },
      "day": 1,
@@ -343,7 +340,6 @@
       "zh": "桌子下面的箱子"
      },
      "picture": {
-      "file": "art/ch01-sc04.svg",
       "alt": "Mei Ling thinks, Jun Wei looks surprised and Pak Din looks sad. A locked wooden box says 1987."
      },
      "day": 1,
@@ -405,7 +401,6 @@
       "zh": "三个句子"
      },
      "picture": {
-      "file": "art/ch01-sc05.svg",
       "alt": "In the evening light, Mei Ling holds out a blue notebook. Jun Wei waves."
      },
      "day": 1,
@@ -472,7 +467,6 @@
       "zh": "沉重的秘密"
      },
      "picture": {
-      "file": "art/ch02-sc01.svg",
       "alt": "Early morning in the corridor. Jun Wei gives the blue notebook back to Mei Ling and looks worried."
      },
      "day": 2,
@@ -510,7 +504,6 @@
       "zh": "两百令吉"
      },
      "picture": {
-      "file": "art/ch02-sc02.svg",
       "alt": "Puan Salmah puts a white envelope on the table. Aiman cheers, Kavitha thinks and Jun Wei looks worried."
      },
      "day": 2,
@@ -571,7 +564,6 @@
       "zh": "沉默的代价"
      },
      "picture": {
-      "file": "art/ch02-sc03.svg",
       "alt": "In a shop full of keys, Uncle Goh sits under the wall. Aiman pays and Jun Wei says nothing."
      },
      "day": 2,
@@ -617,7 +609,6 @@
       "zh": "它自己的钥匙"
      },
      "picture": {
-      "file": "art/ch02-sc04.svg",
       "alt": "Uncle Goh looks at the box from 1987. Mei Ling thinks, and Pak Din watches sadly."
      },
      "day": 3,
@@ -675,7 +666,6 @@
       "zh": "最后一页"
      },
      "picture": {
-      "file": "art/ch02-sc05.svg",
       "alt": "On the football field in the evening, Aiman smiles and waves beside a ball. Jun Wei looks sad."
      },
      "day": 3,
@@ -782,7 +772,6 @@
       "at the end of"
      ],
      "picture": {
-      "file": "art/ch03-sc01.svg",
       "alt": "Room 9 in the morning. Mei Ling looks worried, Jun Wei looks down and Aiman searches."
      }
     },
@@ -849,7 +838,6 @@
       "at least"
      ],
      "picture": {
-      "file": "art/ch03-sc02.svg",
       "alt": "In the corridor, Mei Ling points at a drop of oil on the floor. Pak Din comes with a small oil can."
      }
     },
@@ -907,7 +895,6 @@
       "move first"
      ],
      "picture": {
-      "file": "art/ch03-sc03.svg",
       "alt": "In the classroom, Puan Salmah has written FACT and GUESS. Aiman is angry."
      }
     },
@@ -963,7 +950,6 @@
       "say nothing"
      ],
      "picture": {
-      "file": "art/ch03-sc04.svg",
       "alt": "Pak Din holds out the blue notebook to Jun Wei beside the box from 1987."
      }
     },
@@ -1023,7 +1009,6 @@
       "lie"
      ],
      "picture": {
-      "file": "art/ch03-sc05.svg",
       "alt": "Jun Wei holds the notebook and shakes. Aiman turns away. Mei Ling and Kavitha are shocked."
      }
     }

@@ -1,7 +1,7 @@
 /* The hosted app. One Worker serves the reader, keeps the approvals and the AI key (D1) and checks who is asking.
    Teacher: signed cookie after the password. Pupils: approved chapters only, no sign-in, nothing they do is sent here.
    The key is stored the way English Quest Studio does it: locked with the teacher password and never sent back. */
-import { mcp } from './mcp.js';
+import { mcp, nextJob, saveRule } from './mcp.js';
 const PROVIDERS = {
   gemini: { label: 'Gemini', model: 'gemini-3.8-flash', test: (p, base) => [`${base || 'https://generativelanguage.googleapis.com'}/v1beta/models/${p.model}`, { 'x-goog-api-key': p.key }] },
   claude: { label: 'Claude API', model: 'claude-sonnet-5-6', test: (p, base) => [`${base || 'https://api.anthropic.com'}/v1/models/${p.model}`, { 'x-api-key': p.key, 'anthropic-version': '2023-06-01' }] }
@@ -80,7 +80,7 @@ export async function chapter(env, req, id) { const r = await asset(env, req, `/
 const approved = async (S, c) => { const a = await S.get('approved/' + c.id); return !!a && a.version === c.version; };
 async function library(env, req, S, teacher) {
   const idx = await (await asset(env, req, '/chapters/index.json')).json(), out = [];
-  for (const x of idx.chapters) { const c = await chapter(env, req, x.id); if (!c) continue; const ok = await approved(S, c); if (ok || teacher) out.push({ ...x, version: c.version, approved: ok }); }
+  for (const x of idx.chapters) { const c = await chapter(env, req, x.id); if (!c) continue; const ok = await approved(S, c); if (ok || teacher) out.push({ ...x, version: c.version, approved: ok, cover: c.scenes.flatMap(s => s.beats).reduce((a, b) => b.cast.length * 2 + b.things.length > a.cast.length * 2 + a.things.length ? b : a) }); }
   return { book: idx.book, chapters: out };
 }
 
@@ -116,6 +116,8 @@ async function route(req, env) {
   /* A private address for Claude. Only its fingerprint is kept, so it is shown once. */
   if (p === '/api/claude' && M === 'POST') { const t = b64(crypto.getRandomValues(new Uint8Array(32))); await S.set('meta/mcp', { hash: await sha(t) }); return json({ url: `${u.origin}/mcp/${t}` }); }
   if (p === '/api/claude' && M === 'DELETE') { await S.del('meta/mcp'); return json({ ok: true }); }
+  if (p === '/api/next' && M === 'GET') return json(await nextJob(env, req, S));
+  if (p === '/api/rules' && M === 'POST') return json(await saveRule(env, req, S, await body(req)));
   if (p === '/api/approve' && M === 'POST') {
     const b = await body(req), c = /^ch\d{2}$/.test(b.id) && await chapter(env, req, b.id); if (!c) throw new Fault(404, 'That chapter was not found.');
     if (!b.on) { await S.del('approved/' + c.id); return json({ approved: false }); }
