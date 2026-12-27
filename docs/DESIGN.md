@@ -1,0 +1,84 @@
+# Design
+
+## Parts
+
+```
+content/ + data/  ->  mnle (Python): parse, check, count, annotate  ->  build/engine.db + site/chapters/*.json
+                       ^                                                       |
+                       mnle.generate (drafts for a person)                     v
+                                                          worker (Cloudflare): approval, key, pupils' access
+                                                                               |
+                                                                               v
+                                                                         site (reader)
+```
+
+Content is made, checked, approved and delivered in separate steps. Each one can change without the others.
+
+## Main decisions
+
+| Decision | Reason |
+|---|---|
+| Python makes and checks content, a small Cloudflare Worker delivers it | The Mandarin tools are in Python. The Worker is free, updates from GitHub and is already familiar from the studio. |
+| Plain JavaScript in place of Next.js | The reader is one page. There is no build step to maintain. |
+| Chapters are text files with marked phrases | A teacher or an AI can edit one line, and GitHub keeps every version. |
+| SQLite is rebuilt on every build | The files are the original. The database is for questions and reports, so the two cannot disagree. |
+| Approval belongs to one exact version | When any word changes, the chapter closes for pupils until it is approved again. |
+| No genetic algorithm yet | With one chapter there is nothing to combine. Milestone 3 compares it with greedy choice and local search. |
+
+## The chapter format
+
+`010|mei|[Turn]1 [it]2 [off]1 now.|现在把[它]2[关掉]1。`
+
+- `mei` speaks, `jun*` tells the story, `jun~` thinks.
+- `[text]1` in both languages is one meaning group. A number used twice is a split phrase. Text without a number has no partner, such as 了.
+- A line keeps its id (`ch01-sc02-010`) when other lines are added. Offsets are Unicode code points, start included, end not included.
+
+## Database
+
+`mnle/schema.sql`: source, standard, lexeme, target, character, chapter, scene, segment, token, alignment, exposure, flag. `segment.ms` is ready for Malay.
+
+Later tables: `audio` (segment version, voice, file, word timings) in Milestone 2; `candidate` and `score` in Milestone 3; `learner` (nickname only), `review` and `card` (FSRS values for each skill) in Milestone 4.
+
+The Worker has its own small table for approvals and the locked key.
+
+## What the checks can and cannot do
+
+| Check | Kind |
+|---|---|
+| Groups in both languages, text and offsets, a syllable for each character | Stops the build |
+| Facts needed by a scene, knowledge, time, who is present, objects before they are introduced, fixed names, catchphrase, unsuitable words, standard codes | Stops the build |
+| Target word missing from its chapter | Stops the build |
+| Pinyin that the dictionary cannot settle, unexpected translation of a target word, long sentence | Listed for a person |
+| Natural Mandarin, true feelings, a contradiction in plain words | **Only a person finds these** |
+
+An example of the last row: in a trial, Gemini put the 1987 box in the storeroom, although it is in Room 9. Every automatic check passed.
+
+## Word lists
+
+- **English, 3,500**: every CEFR A1 and A2 word, then B1 and B2 words by everyday frequency, and the words named in the units of the weekly plan. British spelling.
+- **Mandarin, 5,000**: the most frequent words of film subtitles, news, books and the web that are in the dictionary, and all HSK 1 to 4 words, because news hides home words such as 桌子.
+- The form of a word is our suggestion: A1 and the common half of A2 are Form 1, the rest of A2 is Form 2, B1 is Forms 3 and 4, B2 is Form 5. Syllabus words take the form that teaches them.
+- **There is no official SPM word list**, and nothing here claims to be one.
+- The Bahasa Cina curriculum documents for Forms 1 to 5 could not be opened from the build machine, so the Mandarin list does not follow them yet.
+
+Is 3,000 enough? Nation (2006) found that the first 3,000 word families and proper names cover about 96% of conversation, and 4,000 cover about 95% of newspapers. A family is wider than a word: *use, useful, user* are one family. So 3,000 is right for daily talk, and reading for Form 5 needs more.
+
+## Curriculum
+
+Form 1 follows the Kurikulum Persekolahan 2027, not KSSM: its themes are health and well-being, peace and justice, financial literacy and road safety. Forms 2 to 5 follow KSSM. The standards and their page numbers were copied from the studio, which read them from the official PDFs.
+
+## Scoring drafts
+
+Hard checks come first. A scene with one error gets no score. Coverage (20), repetition (15) and sentence level (15) are counted by code and scaled to 0 to 1. Coherence, translation, natural language and curriculum fit are named as **not scored** until there is a tested way to judge them.
+
+## Plan
+
+1. **Done**: data model, word lists, story bible, checks, generator, Chapter 1, reader, teacher page.
+2. Recorded audio by sentence with real word timings; highlighting while it plays.
+3. More chapters, repetition across chapters, search comparison.
+4. Quizzes, spaced repetition, editing in the browser, offline chapters.
+5. 300, 1,000, then 3,000 target words. Then Malay.
+
+## Tests
+
+Engine: `tests/test_engine.py`. Server: `tests/worker.test.mjs`. Browser at 360 and 1366 pixels: `tests/browser_check.py` (needs `playwright` and Chrome).

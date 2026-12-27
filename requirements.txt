@@ -1,0 +1,5 @@
+jieba==0.42.1
+pypinyin==0.56.0
+wordfreq==3.1.1
+simplemma==2.0.0
+pytest==9.1.1

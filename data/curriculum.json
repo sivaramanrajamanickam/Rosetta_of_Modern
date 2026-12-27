@@ -1,0 +1,1178 @@
+{
+ "1": {
+  "document": "Dokumen Kurikulum Bahasa Inggeris Tingkatan 1 (Kurikulum Persekolahan 2027)",
+  "cefr": "A2 Revised",
+  "themes": [
+   "Good health and well-being",
+   "Peace and justice",
+   "Financial literacy",
+   "Road safety"
+  ],
+  "grammar": [
+   "Present simple",
+   "Present continuous",
+   "Past simple",
+   "Past continuous",
+   "Future simple",
+   "Modals",
+   "Prepositions (on, in, at, beside, in front of, behind)",
+   "Sequence connectors (firstly, secondly, next, after that)",
+   "Comparative and superlative adjectives",
+   "Imperatives"
+  ],
+  "standards": [
+   {
+    "code": "1.1.1",
+    "text": "Extract important information from short broadcasts, provided people talk clearly.",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.2",
+    "text": "Understand straightforward announcements, provided the delivery is slow and clear.",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.3",
+    "text": "Recognise when people agree and disagree in a conversation conducted slowly and clearly.",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.2.1",
+    "text": "Deduce the meaning of unknown words they hear using clues provided by other known words and context.",
+    "skill": "Listening",
+    "page": 38
+   },
+   {
+    "code": "2.1.1",
+    "text": "Describe people, places and possessions in simple terms.",
+    "skill": "Speaking",
+    "page": 43
+   },
+   {
+    "code": "2.1.2",
+    "text": "Explain what they like or dislike about something.",
+    "skill": "Speaking",
+    "page": 43
+   },
+   {
+    "code": "2.2.1",
+    "text": "Express how they feel in simple terms, and express thanks.",
+    "skill": "Speaking",
+    "page": 43
+   },
+   {
+    "code": "2.2.2",
+    "text": "Agree and disagree with others using everyday polite forms.",
+    "skill": "Speaking",
+    "page": 43
+   },
+   {
+    "code": "2.3.1",
+    "text": "Give a short, rehearsed presentation on a familiar topic, and answer straightforward follow-up questions with some help.",
+    "skill": "Speaking",
+    "page": 43
+   },
+   {
+    "code": "2.4.1",
+    "text": "Ask for clarification about key words or phrases, using stock phrases.",
+    "skill": "Speaking",
+    "page": 44
+   },
+   {
+    "code": "2.4.2",
+    "text": "Initiate, maintain and close simple, face-to-face conversation.",
+    "skill": "Speaking",
+    "page": 44
+   },
+   {
+    "code": "3.1.1",
+    "text": "Find specific, predictable information in simple everyday material.",
+    "skill": "Reading",
+    "page": 49
+   },
+   {
+    "code": "3.1.2",
+    "text": "Understand the main points in short news items on subjects of personal interest.",
+    "skill": "Reading",
+    "page": 49
+   },
+   {
+    "code": "3.1.3",
+    "text": "Understand basic types of standard routine letters and emails on familiar topics.",
+    "skill": "Reading",
+    "page": 49
+   },
+   {
+    "code": "3.2.1",
+    "text": "Deduce the meaning of unknown words from clues provided by other known words and context.",
+    "skill": "Reading",
+    "page": 49
+   },
+   {
+    "code": "3.2.2",
+    "text": "Use print and digital resources to check meaning.",
+    "skill": "Reading",
+    "page": 49
+   },
+   {
+    "code": "3.3.1",
+    "text": "Understand short narratives and descriptions of someone’s life composed in simple language.",
+    "skill": "Reading",
+    "page": 50
+   },
+   {
+    "code": "3.3.2",
+    "text": "Read and enjoy simple fiction/non-fiction print and digital texts of interest.",
+    "skill": "Reading",
+    "page": 50
+   },
+   {
+    "code": "4.1.1",
+    "text": "Use capital letters, full stops, question marks, commas in lists and speech marks in sentences, with reasonable accuracy.",
+    "skill": "Writing",
+    "page": 55
+   },
+   {
+    "code": "4.1.2",
+    "text": "Use relevant words to produce simple texts on familiar topics.",
+    "skill": "Writing",
+    "page": 55
+   },
+   {
+    "code": "4.1.3",
+    "text": "Produce a series of simple phrases and sentences using simple connectors like 'and', 'because' or 'but'.",
+    "skill": "Writing",
+    "page": 55
+   },
+   {
+    "code": "4.2.1",
+    "text": "Write a simple story.",
+    "skill": "Writing",
+    "page": 55
+   },
+   {
+    "code": "4.2.2",
+    "text": "Produce simple texts on familiar subjects of interest, linking sentences with connectors like 'and', 'because' or 'then'.",
+    "skill": "Writing",
+    "page": 55
+   },
+   {
+    "code": "4.2.3",
+    "text": "Compose very simple personal letters expressing thanks and apology.",
+    "skill": "Writing",
+    "page": 55
+   },
+   {
+    "code": "4.3.1",
+    "text": "Recall an appropriate set of phrases from their repertoire to write sentences.",
+    "skill": "Writing",
+    "page": 56
+   },
+   {
+    "code": "LiA 1",
+    "text": "Describe people, places and things from short, simple narratives.",
+    "skill": "Literature in Action",
+    "page": 60
+   },
+   {
+    "code": "LiA 2",
+    "text": "Describe a character’s actions or feelings and explain the reasons for them.",
+    "skill": "Literature in Action",
+    "page": 60
+   },
+   {
+    "code": "LiA 3",
+    "text": "Understand what is happening in a story and form an impression of what the characters are like.",
+    "skill": "Literature in Action",
+    "page": 60
+   },
+   {
+    "code": "LiA 4",
+    "text": "Understand and respond to short, simple narratives.",
+    "skill": "Literature in Action",
+    "page": 60
+   },
+   {
+    "code": "LiA 5",
+    "text": "Explain why a part or aspect of a text interests them.",
+    "skill": "Literature in Action",
+    "page": 60
+   }
+  ]
+ },
+ "2": {
+  "document": "DSKP KSSM Bahasa Inggeris Tingkatan 2 (2017)",
+  "cefr": "A2",
+  "themes": [
+   "People and Culture",
+   "Health and Environment",
+   "Science and Technology",
+   "Consumerism and Financial Awareness"
+  ],
+  "grammar": [
+   "be going to",
+   "Time expression + will, when + will",
+   "would like + infinitive",
+   "Present perfect",
+   "Present perfect + for and since",
+   "Tense review",
+   "should / shouldn’t",
+   "must / mustn’t"
+  ],
+  "standards": [
+   {
+    "code": "1.1.1",
+    "text": "Understand independently the main ideas in simple longer texts on a range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.2",
+    "text": "Understand independently specific information and details in simple longer texts on a range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.3",
+    "text": "Recognise with support attitudes or opinions in simple longer texts on a range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.4",
+    "text": "Understand with little or no support longer sequences of classroom instructions",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.5",
+    "text": "Understand with little or no support more complex questions",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.6",
+    "text": "Understand with little or no support longer simple narratives on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.2.1",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other known words and by context on a range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.3.1",
+    "text": "No learning standard (will be taught in subsequent years)",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "2.1.1",
+    "text": "Ask about and explain key information from simple texts",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.2",
+    "text": "Ask for and respond appropriately to simple suggestions",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.3",
+    "text": "Express opinion about future plans or events",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.4",
+    "text": "Express opinions about simple spoken or written advice given to themselves or others",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.5",
+    "text": "Express opinions or feelings about character and personality",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.2.1",
+    "text": "No learning standard (will be taught in subsequent years)",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.3.1",
+    "text": "Keep interaction going in short exchanges by checking understanding of what a speaker is saying",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.4.1",
+    "text": "Communicate opinions or feelings about a story, event or experience",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "3.1.1",
+    "text": "Understand the main points in simple longer texts on a range of familiar topics",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "3.1.2",
+    "text": "Understand specific details and information in simple longer texts on a range of familiar topics",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "3.1.3",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other known words and by context on a range of familiar topics",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "3.1.4",
+    "text": "Use independently familiar print and digital resources to check meaning",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "3.1.5",
+    "text": "Recognise with support the attitude or opinion of the writer in simple longer texts",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "3.1.6",
+    "text": "No learning standard (will be taught in subsequent years)",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "3.2.1",
+    "text": "Read and enjoy fiction / non-fiction and other suitable print and digital texts of interest",
+    "skill": "Reading",
+    "page": 47
+   },
+   {
+    "code": "4.1.1",
+    "text": "Explain simple content from what they have read",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.1.2",
+    "text": "Make and respond to simple requests and suggestions",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.1.3",
+    "text": "Summarise the main points of a simple story, text or plot",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.1.4",
+    "text": "Express opinions and common feelings such as happiness sadness, surprise, and interest",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.1.5",
+    "text": "Organise, and sequence ideas within short texts on familiar topics",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.2.1",
+    "text": "Punctuate written work with moderate accuracy",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.2.2",
+    "text": "Spell written work with moderate accuracy",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.2.3",
+    "text": "Produce a plan or draft of two paragraphs or more and modify this appropriately either in response to feedback or independently",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "4.2.4",
+    "text": "No learning standard (will be taught in subsequent years)",
+    "skill": "Writing",
+    "page": 53
+   },
+   {
+    "code": "5.1.1",
+    "text": "Explain in simple language connections between characters, places or events in texts and their own lives",
+    "skill": "Literature in Action",
+    "page": 57
+   },
+   {
+    "code": "5.1.2",
+    "text": "Identify and describe in simple language the key characters and themes in a text",
+    "skill": "Literature in Action",
+    "page": 57
+   },
+   {
+    "code": "5.2.1",
+    "text": "No learning standard (will be taught in subsequent years)",
+    "skill": "Literature in Action",
+    "page": 57
+   },
+   {
+    "code": "5.3.1",
+    "text": "Respond imaginatively and intelligibly through creating board games, puzzles and quizzes Other imaginative responses as appropriate.",
+    "skill": "Literature in Action",
+    "page": 57
+   }
+  ]
+ },
+ "3": {
+  "document": "DSKP KSSM Bahasa Inggeris Tingkatan 3 (2018)",
+  "cefr": "B1 Low",
+  "themes": [
+   "People and Culture",
+   "Health and Environment",
+   "Science and Technology",
+   "Consumerism and Financial Awareness"
+  ],
+  "grammar": [
+   "Present perfect simple (just, already, yet)",
+   "Present perfect simple (for, since)",
+   "Present perfect simple vs. past simple",
+   "Articles",
+   "Adverbs of manner and comparison",
+   "Indefinite pronouns",
+   "Present perfect continuous",
+   "Present perfect continuous vs. present perfect simple",
+   "Future forms",
+   "The passive",
+   "Modals for prediction and possibility (might, may, will, probably)",
+   "Question tags"
+  ],
+  "standards": [
+   {
+    "code": "1.1.1",
+    "text": "Understand independently the main ideas in simple longer texts on an increased range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.2",
+    "text": "Understand independently specific information and details in longer texts on an increased range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.3",
+    "text": "Recognise with little or no support attitudes or opinions in longer texts on an increased range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.4",
+    "text": "Understand independently longer sequences of classroom instructions",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.5",
+    "text": "Understand independently more complex questions",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.6",
+    "text": "Understand independently longer simple narratives on a range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.2.1",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other words and by context on an increased range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.3.1",
+    "text": "Recognise with support typical features at word, sentence and text levels of a small number of spoken genres",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "2.1.1",
+    "text": "Paraphrase short simple texts",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.2",
+    "text": "Ask about and explain simple processes",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.3",
+    "text": "Describe future plans and ambitions",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.4",
+    "text": "Explain own point of view",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.5",
+    "text": "Express and respond to common feelings such as happiness, sadness, surprise and interest",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.2.1",
+    "text": "Use formal and informal registers appropriately in some familiar contexts",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.3.1",
+    "text": "Keep interaction going in longer exchanges by asking a speaker to slow down, speak up or to repeat what they have said",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.4.1",
+    "text": "Summarise the main points of a story",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "3.1.1",
+    "text": "Understand the main points in longer texts on an increased range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.2",
+    "text": "Understand specific details and information in longer texts on an increased range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.3",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other words and by context on an increased range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.4",
+    "text": "Use independently familiar print and digital resources to check meaning and extend understanding",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.5",
+    "text": "Recognise with support the attitude or opinion of the writer in simple longer texts on an increased range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.6",
+    "text": "Recognise with support typical features at word, sentence and text levels of a range of genres",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.2.1",
+    "text": "Read, enjoy and give a personal response to fiction or non-fiction and other suitable print and digital texts of interest",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "4.1.1",
+    "text": "Explain simple content from what they have read or heard",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.2",
+    "text": "Explain simple processes",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.3",
+    "text": "Summarise the main points and explain key details in of a story, text or plot",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.4",
+    "text": "Express and respond to opinions and common feelings such as happiness, sadness, surprise, and interest",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.5",
+    "text": "Organise, sequence and develop ideas within short texts on familiar topics",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.1",
+    "text": "Punctuate written work with moderate accuracy",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.2",
+    "text": "Spell written work with moderate accuracy",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.3",
+    "text": "Produce a plan or draft of two paragraphs or more and modify this appropriately independently",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.4",
+    "text": "Begin to use formal and informal registers appropriate to the target audience in familiar situations",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "5.1.1",
+    "text": "Explain why a part or aspect of a text interests them",
+    "skill": "Literature in Action",
+    "page": 53
+   },
+   {
+    "code": "5.1.2",
+    "text": "Explain briefly the development of plot, characters and themes in a text",
+    "skill": "Literature in Action",
+    "page": 53
+   },
+   {
+    "code": "5.2.1",
+    "text": "Identify key stylistic features of a text and explain briefly why the author uses them",
+    "skill": "Literature in Action",
+    "page": 53
+   },
+   {
+    "code": "5.3.1",
+    "text": "Respond imaginatively and intelligibly through creating power points, visuals, posters, blogs and webpages Other imaginative responses as appropriate",
+    "skill": "Literature in Action",
+    "page": 53
+   }
+  ]
+ },
+ "4": {
+  "document": "DSKP KSSM Bahasa Inggeris Tingkatan 4 (2018)",
+  "cefr": "B1 Mid",
+  "themes": [
+   "People and Culture",
+   "Health and Environment",
+   "Science and Technology",
+   "Consumerism and Financial Awareness"
+  ],
+  "grammar": [
+   "Intensifiers (too, so, such)",
+   "Used to and would",
+   "Would for imaginary situations",
+   "Be able to / can / manage to",
+   "I wish + past simple",
+   "Zero, first and second conditional",
+   "Neither … nor / Either … or",
+   "Reflexive pronouns",
+   "Reported speech (requests, reporting verbs)",
+   "Contrast connectors (although, however, despite)",
+   "Cause and effect connectors"
+  ],
+  "standards": [
+   {
+    "code": "1.1.1",
+    "text": "Understand independently the main ideas in extended texts on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.2",
+    "text": "Understand independently specific information and details in extended texts on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.3",
+    "text": "Recognise independently attitudes or opinions in extended texts on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.4",
+    "text": "No learning standard",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.5",
+    "text": "Understand independently more complex questions on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.6",
+    "text": "Understand independently longer simple narratives on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.2.1",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other words and by context on a wide range of familiar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.3.1",
+    "text": "Recognise with support typical features at word, sentence and text levels of a range of spoken genres",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "2.1.1",
+    "text": "Explain simple content on familiar topics from what they read and hear",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.2",
+    "text": "Ask about and explain causes and consequences of actions, events , simple processes",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.3",
+    "text": "Explain advantages and disadvantages of plans and ambitions",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.4",
+    "text": "Explain and justify own point of view",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.5",
+    "text": "Express and respond to feelings such as amusement, anger and regret",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.2.1",
+    "text": "Use formal and informal registers appropriately in most familiar contexts",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.3.1",
+    "text": "Confirm understanding in discourse-level exchanges by repeating back what a speaker has said",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.3.2",
+    "text": "No learning standard",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.4.1",
+    "text": "Summarise the main points of a story, text or plot",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "3.1.1",
+    "text": "Understand the main points in extended texts on a wide range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.2",
+    "text": "Understand specific details and information in extended texts on a wide range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.3",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other words and by context on a wide range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.4",
+    "text": "Use independently familiar and some unfamiliar print and digital resources to check meaning and extend understanding",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.5",
+    "text": "Recognise with little or no support the attitude or opinion of the writer in extended texts on a wide range of familiar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.6",
+    "text": "Recognise with support typical features at word, sentence and text levels of an increased range of genres",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.2.1",
+    "text": "Read a variety of suitable print and digital texts to investigate and analyse national issues",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "4.1.1",
+    "text": "Explain information from (i) diagrams, (ii) charts (iii) tables (iv) graphs or other visuals",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.2",
+    "text": "Explain causes and consequences of (i) actions (ii) events or (iii) simple processes",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.3",
+    "text": "Explain the main points of an idea or argument",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.4",
+    "text": "Express and respond to opinions and common feelings such as amusement, anger and regret",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.1.5",
+    "text": "Organise, sequence and develop ideas within a text of several paragraphs on familiar topics",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.1",
+    "text": "Punctuate written work on a range of text types with reasonable accuracy",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.2",
+    "text": "Spell written work on a range of text types with reasonable accuracy",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.3",
+    "text": "Produce an extended plan or draft and modify this appropriately in response to feedback or independently",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "4.2.4",
+    "text": "Use formal and informal registers appropriate to the target audience in most familiar situations",
+    "skill": "Writing",
+    "page": 49
+   },
+   {
+    "code": "5.1.1",
+    "text": "Explain briefly the feelings and opinions a text provokes in them",
+    "skill": "Literature in Action",
+    "page": 53
+   },
+   {
+    "code": "5.1.2",
+    "text": "Explain in detail the development of plot, characters and themes in a text",
+    "skill": "Literature in Action",
+    "page": 53
+   },
+   {
+    "code": "5.2.1",
+    "text": "Evaluate and explain briefly stylistic features an author uses to show character, events or place",
+    "skill": "Literature in Action",
+    "page": 53
+   },
+   {
+    "code": "5.3.1",
+    "text": "Respond imaginatively and intelligibly through creating writing scripts and creating props for a short play Other imaginative responses as appropriate",
+    "skill": "Literature in Action",
+    "page": 53
+   }
+  ]
+ },
+ "5": {
+  "document": "DSKP KSSM Bahasa Inggeris Tingkatan 5 (2020)",
+  "cefr": "B1 High",
+  "themes": [
+   "People and Culture",
+   "Health and Environment",
+   "Science and Technology",
+   "Consumerism and Financial Awareness"
+  ],
+  "grammar": [
+   "Future simple (shall), future perfect",
+   "Third conditional and mixed conditionals",
+   "Gerunds and infinitives (make, let)",
+   "Reported speech: commands and questions",
+   "Modals for deduction, advice and criticism",
+   "The passive: impersonal and personal structures",
+   "Causative forms (have, got)",
+   "Contrast connectors (although, however, on the other hand)",
+   "Relative clauses (defining and non-defining)"
+  ],
+  "standards": [
+   {
+    "code": "1.1.1",
+    "text": "Understand independently the main ideas in extended texts on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.2",
+    "text": "Understand independently specific information and details in extended texts on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.3",
+    "text": "Recognise independently attitudes or opinions in extended texts on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.4",
+    "text": "No learning standard",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.5",
+    "text": "No learning standard",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.1.6",
+    "text": "Understand independently longer more complex narratives on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.2.1",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other words and by context on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "1.3.1",
+    "text": "Recognise with little or no support typical features at word, sentence and text levels of a range of spoken genres",
+    "skill": "Listening",
+    "page": 37
+   },
+   {
+    "code": "2.1.1",
+    "text": "Explain information on familiar topics from diagrams, charts, tables, graphs or other visuals",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.2",
+    "text": "Ask about and explain advantages and disadvantages of ideas, plans, arrangements",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.3",
+    "text": "Explain and justify plans and ambitions",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.4",
+    "text": "Explain and justify the point of view of classmates or others",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.1.5",
+    "text": "Explain and justify own feelings or those of others",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.2.1",
+    "text": "Use formal and informal registers appropriately in most familiar and some unfamiliar contexts",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.3.1",
+    "text": "Keep interaction going in discourse-level exchanges by paraphrasing and rephrasing appropriately",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.3.2",
+    "text": "No learning standard",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "2.4.1",
+    "text": "Explain the main points of an idea or argument",
+    "skill": "Speaking",
+    "page": 41
+   },
+   {
+    "code": "3.1.1",
+    "text": "Understand the main points in extended texts on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.2",
+    "text": "Understand specific details and information in extended texts on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.3",
+    "text": "Guess the meaning of unfamiliar words from clues provided by other words and by context on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.4",
+    "text": "Use independently a range of familiar print and digital resources and some unfamiliar resources to check meaning and extend understanding",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.5",
+    "text": "Recognise independently the attitude or opinion of the writer in extended texts on a wide range of familiar topics and some unfamiliar topics",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.1.6",
+    "text": "Recognise with little or no support typical features at word, sentence and text levels of a wide range of genres",
+    "skill": "Reading",
+    "page": 45
+   },
+   {
+    "code": "3.2.1",
+    "text": "Read a variety of suitable print and digital texts to investigate and analyse global issues",
+    "skill": "Reading",
+    "page": 46
+   },
+   {
+    "code": "4.1.1",
+    "text": "Explain and evaluate (i) visual (ii) read (iii) heard information",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.1.2",
+    "text": "Explain advantages and disadvantages of (i) ideas (ii) plans or (iii) arrangements",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.1.3",
+    "text": "Explain the main points for and against an idea or argument",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.1.4",
+    "text": "Express and respond to real or imagined opinions and feelings",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.1.5",
+    "text": "Organise, sequence and develop ideas within a text of several paragraphs on familiar topics and some unfamiliar topics",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.2.1",
+    "text": "Punctuate written work on a range of text types with reasonable accuracy",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.2.2",
+    "text": "Spell written work on a range of text types with reasonable accuracy",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.2.3",
+    "text": "Produce a plan or draft and modify this appropriately independently",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "4.2.4",
+    "text": "Use formal and informal registers appropriate to the target audience in most familiar and some unfamiliar situations",
+    "skill": "Writing",
+    "page": 50
+   },
+   {
+    "code": "5.1.1",
+    "text": "Explain in detail the feelings and opinions a text provokes in them",
+    "skill": "Literature in Action",
+    "page": 54
+   },
+   {
+    "code": "5.1.2",
+    "text": "Compare and contrast the way in which different literary extracts treat the same theme",
+    "skill": "Literature in Action",
+    "page": 54
+   },
+   {
+    "code": "5.2.1",
+    "text": "Evaluate and explain in detail stylistic features an author uses to show character, events or place",
+    "skill": "Literature in Action",
+    "page": 54
+   },
+   {
+    "code": "5.3.1",
+    "text": "Respond imaginatively and intelligibly through live performance of stage plays Other imaginative responses as appropriate",
+    "skill": "Literature in Action",
+    "page": 54
+   }
+  ]
+ }
+}

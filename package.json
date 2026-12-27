@@ -1,0 +1,11 @@
+{
+  "name": "rosetta-of-modern",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/worker.test.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.45.0" }
+}

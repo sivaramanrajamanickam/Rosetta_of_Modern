@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Key to Room 9</title>
+<meta name="claude:search" content="A bilingual story reader for school pupils learning English with Mandarin support. Tap a phrase and the same meaning lights up in English, Chinese characters and pinyin. Illustrated school scenes, text size and language switches, a class screen view and a self-test mode.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230d7a84%27/%3E%3Cpath d=%27M12 9a5 5 0 1 0 0 10 5 5 0 0 0 4.6-3H26v-4h-9.4A5 5 0 0 0 12 9z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#read"><b id="book">The Key to Room 9</b><span id="bookzh" lang="zh-Hans">九号教室的钥匙</span></a>
+  <button id="teacherlink" type="button" hidden>Teacher</button>
+</header>
+<main id="main"><p class="wait">Opening the story…</p></main>
+<div id="bar" class="bar" hidden>
+  <div id="phrase" class="phrase" aria-live="polite"></div>
+  <div class="tools" role="toolbar" aria-label="Reading tools">
+    <button id="t-zh" type="button" aria-pressed="true">中文</button>
+    <button id="t-py" type="button" aria-pressed="true">Pinyin</button>
+    <button id="t-colour" type="button" aria-pressed="true">Colours</button>
+    <button id="t-test" type="button" aria-pressed="false">Test me</button>
+    <button id="t-side" type="button" aria-pressed="false" class="wide">Side by side</button>
+    <button id="t-small" type="button" aria-label="Smaller text">A−</button>
+    <button id="t-big" type="button" aria-label="Larger text">A+</button>
+    <button id="t-class" type="button" aria-pressed="false" class="wide">Class screen</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

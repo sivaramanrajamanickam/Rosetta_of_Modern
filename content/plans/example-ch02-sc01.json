@@ -1,0 +1,11 @@
+{
+ "chapter": 2,
+ "scene": {
+  "id": "sc01", "day": 2, "time": "07:20", "place": "corridor", "cast": ["jun", "mei"],
+  "purpose": "Jun Wei keeps his promise. Money becomes the next problem.",
+  "events": "Jun Wei returns the blue notebook early in the morning and reads his three sentences to Mei Ling. She tells him that the club has only two hundred ringgit, so they must plan a budget. He wants to tell her about the number on the small key, but he is not sure that he should.",
+  "needs": {"blue_notebook.holder": "jun"}, "introduces": [], "sets": {"blue_notebook.holder": "mei"},
+  "learns": {}, "uses": {"jun": ["k_key_1987"], "mei": ["k_box"]},
+  "words": ["budget", "spend", "cost", "enough", "return", "borrow", "promise"]
+ }
+}

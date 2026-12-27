@@ -1,0 +1,59 @@
+{
+ "title": {"en": "The Key to Room 9", "zh": "九号教室的钥匙"},
+ "premise": "The Quest Club has three weeks to organise an exhibition about two neighbouring schools. If it is not good enough, the club loses Room 9. A locked box from 1987 may hold the best story in the exhibition, and the caretaker does not want it opened.",
+ "narrator": "jun",
+ "form": 1,
+ "limits": {"max_words_per_sentence": 14, "catchphrase_uses_per_chapter": 1, "forbidden": ["kill", "blood", "gun", "knife", "beer", "cigarette", "boyfriend", "girlfriend", "stupid", "idiot"]},
+ "characters": ["jun", "aiman", "mei", "kavi", "salmah", "din"],
+ "fixed_names": {
+  "Jun Wei": "俊伟", "Aiman": "艾曼", "Mei Ling": "美玲", "Kavitha": "卡薇塔", "Puan Salmah": "莎玛老师", "Pak Din": "丁伯伯",
+  "Quest Club": "探索社", "Room 9": "九号教室", "St Aidan's": "圣艾登", "St Clare's": "圣克莱尔", "Class 1 Amanah": "中一诚信班", "1987": "一九八七"
+ },
+ "places": {
+  "corridor": "Main corridor, St Aidan's", "class_1a": "Class 1 Amanah, upstairs", "room_9": "Room 9, the end of the oldest corridor",
+  "bus_stop": "Bus stop outside the two schools", "jun_home": "Jun Wei's home"
+ },
+ "objects": {
+  "map": {"en": ["map"], "owner": "jun"},
+  "fan": {"en": ["fan"], "owner": "class_1a"},
+  "coin": {"en": ["coin"], "owner": "jun"},
+  "blue_notebook": {"en": ["notebook"], "owner": "mei"},
+  "box_1987": {"en": ["box"], "owner": "unknown"},
+  "keys": {"en": ["key", "keys"], "owner": "din"}
+ },
+ "knowledge": {
+  "k_club_danger": "Room 9 becomes a storeroom unless the exhibition is good",
+  "k_box": "There is a locked box from 1987 under the table in Room 9",
+  "k_small_key": "Pak Din hid one small old key with his hand",
+  "k_key_1987": "That small key has 1987 on it"
+ },
+ "threads": [
+  {"id": "t_room", "question": "Will the club keep Room 9?", "opened": "sc03", "resolve_in": 5},
+  {"id": "t_box", "question": "What is in the box and whose is it?", "opened": "sc04", "resolve_in": 5},
+  {"id": "t_pakdin", "question": "Why did Pak Din hide the key?", "opened": "sc05", "resolve_in": 4},
+  {"id": "t_notebook", "question": "Will Jun Wei return the notebook as he promised?", "opened": "sc05", "resolve_in": 3},
+  {"id": "t_thanks", "question": "Will Jun Wei thank Aiman?", "opened": "sc01", "resolve_in": 4}
+ ],
+ "chapters": [
+  {"no": 1, "title": {"en": "A New Team", "zh": "新的团队"}, "status": "draft", "grammar": ["Past simple", "Past continuous", "Imperatives"], "standards": ["2.4.2", "3.2.1", "3.3.1", "3.3.2"], "file": "ch01.txt",
+   "scenes": [
+    {"id": "sc01", "title": {"en": "Lost", "zh": "迷路"}, "picture": {"file": "art/ch01-sc01.svg", "alt": "Jun Wei stands in the corridor, worried. Aiman runs towards him and the map flies through the air."}, "day": 1, "time": "07:35", "place": "corridor", "cast": ["jun", "aiman"], "purpose": "Show Jun Wei's fear of speaking and Aiman's kindness.",
+     "needs": {}, "introduces": ["map"], "sets": {"jun.can_speak": "single words", "map.holder": "jun", "jun.thanked_aiman": "no"}, "learns": {}, "uses": {}},
+    {"id": "sc02", "title": {"en": "The Fan", "zh": "风扇"}, "picture": {"file": "art/ch01-sc02.svg", "alt": "Jun Wei points at an old standing fan. Puan Salmah watches with a smile."}, "day": 1, "time": "07:55", "place": "class_1a", "cast": ["jun", "salmah"], "purpose": "Jun Wei fails with words and succeeds with his hands.",
+     "needs": {"jun.can_speak": "single words"}, "introduces": ["fan", "coin"], "sets": {"fan.state": "repaired", "coin.holder": "jun", "jun.invited_to_room_9": "yes"}, "learns": {}, "uses": {}},
+    {"id": "sc03", "title": {"en": "Good News and Bad News", "zh": "好消息和坏消息"}, "picture": {"file": "art/ch01-sc03.svg", "alt": "Jun Wei meets Mei Ling, Kavitha and Aiman in Room 9. Kavitha looks angry and Aiman laughs."}, "day": 1, "time": "14:30", "place": "room_9", "cast": ["jun", "aiman", "mei", "kavi", "salmah"], "purpose": "Meet the team and learn what they can lose.",
+     "needs": {"jun.invited_to_room_9": "yes", "coin.holder": "jun", "fan.state": "repaired"}, "introduces": ["blue_notebook"], "sets": {"blue_notebook.holder": "mei", "exhibition.day": "22", "room_9.state": "in danger"},
+     "learns": {"jun": ["k_club_danger"], "aiman": ["k_club_danger"], "mei": ["k_club_danger"], "kavi": ["k_club_danger"], "salmah": ["k_club_danger"]}, "uses": {}},
+    {"id": "sc04", "title": {"en": "The Box Under the Table", "zh": "桌子下面的箱子"}, "picture": {"file": "art/ch01-sc04.svg", "alt": "Mei Ling thinks, Jun Wei looks surprised and Pak Din looks sad. A locked wooden box says 1987."}, "day": 1, "time": "15:05", "place": "room_9", "cast": ["jun", "aiman", "mei", "kavi", "din"], "purpose": "Jun Wei says his first whole sentence. The mystery begins.",
+     "needs": {"room_9.state": "in danger", "blue_notebook.holder": "mei"}, "introduces": ["box_1987", "keys"], "sets": {"jun.can_speak": "short sentences", "box_1987.place": "room_9", "box_1987.state": "locked", "keys.holder": "din"},
+     "learns": {"jun": ["k_box", "k_small_key"], "aiman": ["k_box"], "mei": ["k_box"], "kavi": ["k_box"], "din": ["k_box"]}, "uses": {"jun": ["k_club_danger"], "mei": ["k_club_danger"]}},
+    {"id": "sc05", "title": {"en": "Three Sentences", "zh": "三个句子"}, "picture": {"file": "art/ch01-sc05.svg", "alt": "In the evening light, Mei Ling holds out a blue notebook. Jun Wei waves."}, "day": 1, "time": "17:10", "place": "bus_stop", "then": "jun_home", "cast": ["jun", "mei"], "purpose": "A friendship, a promise and a discovery.",
+     "needs": {"blue_notebook.holder": "mei", "box_1987.state": "locked", "keys.holder": "din", "jun.can_speak": "short sentences"}, "introduces": [], "sets": {"blue_notebook.holder": "jun", "jun.promise": "return the notebook in the morning"},
+     "learns": {"jun": ["k_key_1987"]}, "uses": {"jun": ["k_box", "k_small_key"], "mei": ["k_box"]}}
+   ]},
+  {"no": 2, "title": {"en": "The Budget", "zh": "预算"}, "status": "planned", "aim": "Money, quantities, comparing and deciding. The notebook must be returned in the morning."},
+  {"no": 3, "title": {"en": "The Missing Notebook", "zh": "不见的笔记本"}, "status": "planned", "aim": "Places, past events, evidence and questions."},
+  {"no": 4, "title": {"en": "A Misunderstanding", "zh": "一场误会"}, "status": "planned", "aim": "Feelings, explaining, apologising and reported speech."},
+  {"no": 5, "title": {"en": "The Exhibition", "zh": "展览"}, "status": "planned", "aim": "Presenting, solving problems and looking back."}
+ ]
+}
