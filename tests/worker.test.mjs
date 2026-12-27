@@ -100,3 +100,7 @@ test('Claude plans, has Gemini write, corrects and teaches, but cannot approve',
   assert.deepEqual(JSON.parse((await use('usage')).text), { requests: 2, tokens: 100 });
   await w.call('/api/claude', 'DELETE'); assert.equal((await w.call(path, 'POST', { jsonrpc: '2.0', id: 1, method: 'ping' })).status, 404);
 });
+test('a missing or short password stops the app and says which it is', async () => {
+  const w = world(); w.env.TEACHER_PASSWORD = 'short'; let r = await w.call('/api/library'); assert.equal(r.status, 503); assert.match(r.d.error, /too short/);
+  delete w.env.TEACHER_PASSWORD; r = await w.call('/api/library'); assert.equal(r.status, 503); assert.match(r.d.error, /must add the secret/);
+});

@@ -92,7 +92,8 @@ async function route(req, env) {
     const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); for (const k in SAFE) h.set(k, SAFE[k]);
     return new Response(r.body, { status: r.status, headers: h });
   }
-  if (!env.TEACHER_PASSWORD || env.TEACHER_PASSWORD.length < 10) throw new Fault(503, 'Set TEACHER_PASSWORD with at least 10 characters first.');
+  if (!env.TEACHER_PASSWORD) throw new Fault(503, 'The app is not ready. Its owner must add the secret TEACHER_PASSWORD in Cloudflare.');
+  if (env.TEACHER_PASSWORD.length < 10) throw new Fault(503, 'The app is not ready. The secret TEACHER_PASSWORD is too short: it needs at least 10 characters.');
   await ready(env);
   if (p.startsWith('/mcp/')) return mcp(req, env, S, p.slice(5));
   if (M !== 'GET' && req.headers.get('origin') !== u.origin) throw new Fault(403, 'Open the app itself to do this.');
