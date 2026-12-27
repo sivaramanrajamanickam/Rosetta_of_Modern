@@ -16,31 +16,43 @@ def load_targets(path=CONTENT / "targets.csv"):
     return [dict(word=r["word"], mandarin=r["mandarin"].split("/"), chapter=int(r["chapter"])) for r in rows]
 
 
-def exposures(targets, segments):
-    """{word: [(segment id, spans)]}. A longer target wins: 'look for' is not also counted as 'look'."""
-    found = defaultdict(list)
+def means(target, zh):
+    """Does the Mandarin line hold one of the expected meanings?"""
+    return any(all(p in zh for p in option.split("…")) for option in target["mandarin"])
+
+
+def hits(targets, segments):
+    """(target, segment, spans, right meaning?). A longer target wins: 'look for' is not also counted as 'look'."""
     ordered = sorted(targets, key=lambda t: -len(t["word"].split()))
     for s in segments:
-        toks, used = tokenize(s.en), set()
+        toks, used, wrong = tokenize(s.en), set(), []
         for t in ordered:
             for hit in find_lexeme(t["word"], toks):
                 spans = {tuple(x) for x in hit}
-                if spans & used:
-                    continue
-                used |= spans
-                found[t["word"]].append((s.id, sorted(spans)))
+                if not means(t, s.zh):
+                    wrong.append((t, spans))
+                elif not spans & used:
+                    used |= spans
+                    yield t, s, sorted(spans), True
+        for t, spans in wrong:
+            if not spans & used:
+                yield t, s, sorted(spans), False
+
+
+def exposures(targets, segments):
+    """{word: [(segment id, spans)]}, only where the word has the meaning that is being taught.
+    'I lost the money' does not practise 'lost' in the meaning 迷路."""
+    found = defaultdict(list)
+    for t, s, spans, right in hits(targets, segments):
+        if right:
+            found[t["word"]].append((s.id, spans))
     return found
 
 
-def translation_notes(targets, segments, found):
-    """Targets whose Mandarin line has none of the expected words."""
-    by_id, notes = {s.id: s for s in segments}, []
-    for t in targets:
-        for sid, _ in found.get(t["word"], []):
-            zh = by_id[sid].zh
-            if not any(all(p in zh for p in option.split("…")) for option in t["mandarin"]):
-                notes.append(f"{sid}: '{t['word']}' is expected as {' or '.join(t['mandarin'])}: {zh}")
-    return notes
+def translation_notes(targets, segments, found=None):
+    """The same English word with a different Mandarin meaning: not counted, and shown to a person."""
+    return [f"{s.id}: '{t['word']}' is not counted here, because the Mandarin does not say {' or '.join(t['mandarin'])}: {s.zh}"
+            for t, s, _, right in hits(targets, segments) if not right]
 
 
 def report(targets, segments, chapter_no):

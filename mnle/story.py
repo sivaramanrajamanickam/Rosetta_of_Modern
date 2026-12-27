@@ -97,6 +97,6 @@ def check_chapter(chapter, segments, bible, characters, state=None):
         if catch and text.count(catch) > bible["limits"]["catchphrase_uses_per_chapter"]:
             errors.append(f"{who}: the catchphrase is used too often")
     for t in bible["threads"]:
-        if not chapter["no"] <= t["resolve_in"] <= len(bible["chapters"]):
-            errors.append(f"{t['id']}: is open, but no later chapter answers it")
+        if "resolved" not in t and t["resolve_in"] < chapter["no"]:
+            errors.append(f"{t['id']}: should be answered by chapter {t['resolve_in']}, but it is still open")
     return errors, notes, state

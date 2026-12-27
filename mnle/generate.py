@@ -33,7 +33,7 @@ The last lines before this scene:
 Rules:
 - 22 to 30 lines, mostly dialogue and the narrator's thoughts. Each line answers the one before it. Concrete actions, real feelings, some humour.
 - At most {bible['limits']['max_words_per_sentence']} words in a sentence. British spelling. Simple everyday words.
-- Use each of these naturally: {', '.join(must)}. Reuse where it fits: {', '.join(reuse)}. Never force a word.
+- Use each of these naturally, with the Mandarin meaning that is shown: {', '.join(must)}. Reuse where it fits: {', '.join(reuse) or 'any earlier word'}. Leave a word out when it would sound strange.
 - Mandarin: natural Simplified Chinese as used in Malaysia, with the same meaning.
 - Fixed Mandarin names: {', '.join(f'{k} = {v}' for k, v in bible['fixed_names'].items())}.
 - No quotation marks around speech. No "she said": the speaker id says who speaks.
@@ -71,34 +71,46 @@ def judge(segments, scene, bible, state, must, reuse, targets):
             "pinyin_to_check": warnings, "translation_to_check": coverage.translation_notes(chosen, segments, found)}
 
 
-def generate(scene, chapter_no, model, candidates=3):
-    bible, characters, targets = story.load_bible(), story.load_characters(), coverage.load_targets()
-    state, last = None, None
-    for chapter in bible["chapters"]:
-        if chapter["no"] < chapter_no and "file" in chapter:
-            last = process(chapter, bible, characters, targets, state)
-            state = last["state"]
-    before = "\n".join(f"{s.who} ({s.kind}): {s.en}" for s in last["segments"][-12:])
-    must = scene["words"]
-    reuse = [w for w in last["counts"]["seen_once"] if w not in must][:20]
-    prompt = make_prompt(scene, bible, characters, before, must, reuse)
+def line_text(s):
+    return f"{s.who} ({s.kind}): {s.en}"
+
+
+def best_of(scene, chapter_no, bible, characters, targets, state, before, must, reuse, model, candidates):
+    """Several versions of one scene, best first."""
+    meaning = {t["word"]: "/".join(t["mandarin"]) for t in targets}
+    prompt = make_prompt(scene, bible, characters, before, [f"{w} ({meaning[w]})" if w in meaning else w for w in must], reuse)
     out = []
     for _ in range(candidates):
         ask = prompt
         for attempt in range(2):  # one chance to correct what the checks found
+            answer = model.ask(ask)
             try:
-                answer = model.ask(ask)
                 segments = read_answer(answer, scene, f"ch{chapter_no:02d}")
-                result = judge(segments, scene, bible, state, must, reuse, targets)
-                result["lines"] = [{"id": s.id, "who": s.who, "kind": s.kind, "en": s.en, "zh": s.zh, "groups": s.groups} for s in segments]
-            except (MarkupError, ValueError, KeyError) as e:
-                result = {"score": None, "errors": [f"unreadable: {e}"], "lines": []}
+                result = {**judge(segments, scene, bible, state, must, reuse, targets), "segments": segments, "raw": [x.strip() for x in json.loads(answer)["lines"]]}
+            except (MarkupError, ValueError, KeyError, TypeError) as e:
+                result = {"score": None, "errors": [f"unreadable: {e}"], "segments": [], "raw": []}
             result["attempts"] = attempt + 1
             if not result["errors"]:
                 break
             ask = f"{prompt}\n\nYour last answer:\n{answer}\n\nCorrect only these faults and send the whole JSON again:\n" + "\n".join(result["errors"][:20])
         out.append(result)
     out.sort(key=lambda r: (r["score"] is None, -(r["score"] or 0)))
+    return out
+
+
+def generate(scene, chapter_no, model, candidates=3):
+    """New versions of a planned scene, for comparison with the one in the story."""
+    bible, characters, targets = story.load_bible(), story.load_characters(), coverage.load_targets()
+    state, last = None, None
+    for chapter in bible["chapters"]:
+        if chapter["no"] < chapter_no and "file" in chapter:
+            last = process(chapter, bible, characters, targets, state)
+            state = last["state"]
+    must = scene["words"]
+    reuse = [w for w in last["counts"]["seen_once"] if w not in must][:20]
+    out = best_of(scene, chapter_no, bible, characters, targets, state, "\n".join(line_text(s) for s in last["segments"][-12:]), must, reuse, model, candidates)
+    for r in out:
+        r["lines"] = [{"id": s.id, "who": s.who, "kind": s.kind, "en": s.en, "zh": s.zh, "groups": s.groups} for s in r.pop("segments")]
     return out
 
 

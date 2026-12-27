@@ -9,7 +9,7 @@ const api = async (path, method = 'GET', data) => {
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'The server did not answer. Try again.'); return d;
 };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9zM16 8.5v7a4 4 0 0 0 0-7z"/></svg>';
-let chapter = null, teacher = false, library = null;
+let chapter = null, teacher = false, library = PREVIEW && PREVIEW.library;
 
 /* ---------- voice: the device's own, until recorded audio with real timings exists ---------- */
 function say(parts, line) {
@@ -67,13 +67,15 @@ function drawLine(line, before) {
 }
 
 async function openChapter(id) {
-  chapter = PREVIEW ? PREVIEW.chapter : await api(`chapters/${id}.json`);
+  chapter = PREVIEW ? PREVIEW.chapters[id] : await api(`chapters/${id}.json`);
   const head = el('div', { className: 'title' }, el('h1', { textContent: chapter.title.en }, el('span', { lang: 'zh-Hans', textContent: chapter.title.zh })), el('p', { textContent: `Chapter ${chapter.no}. Tap any phrase to see it in both languages.` }));
   if (chapter.status === 'draft') head.append(el('div', { className: 'draft', textContent: 'Draft: waiting for the teacher to approve it' }));
   const jumps = el('nav', { className: 'jumps' }); jumps.setAttribute('aria-label', 'Scenes');
   const saved = mem.get('at'); if (saved && saved.chapter === chapter.id && chapter.lines.some(l => l.id === saved.line)) jumps.append(el('a', { href: '#' + saved.line, textContent: 'Continue reading' }));
   chapter.scenes.forEach((s, i) => jumps.append(el('a', { href: `#${chapter.id}-${s.id}`, textContent: `${i + 1}. ${s.title.en}` }))); head.append(jumps);
-  if (library && library.chapters.length > 1) for (const c of library.chapters) if (c.id !== chapter.id) { const b = el('button', { type: 'button', textContent: `Chapter ${c.no}: ${c.title.en}` }); b.onclick = () => openChapter(c.id); jumps.append(b); }
+  const list = library.chapters, at = list.findIndex(c => c.id === id), go = (c, label) => { const b = el('button', { type: 'button', textContent: `${label}: ${c.title.en}` }); b.onclick = async () => { await openChapter(c.id); scrollTo({ top: 0, behavior: 'instant' }); }; return b; };
+  const others = () => { const n = el('nav', { className: 'jumps chapters' }); n.setAttribute('aria-label', 'Chapters'); if (list[at - 1]) n.append(go(list[at - 1], `Chapter ${list[at - 1].no}`)); if (list[at + 1]) n.append(go(list[at + 1], `Next, Chapter ${list[at + 1].no}`)); return n.children.length ? [n] : []; };
+  head.append(...others());
   const scenes = chapter.scenes.map(s => {
     const box = el('section', { className: 'scene', id: `${chapter.id}-${s.id}` });
     if (s.picture) box.append(el('img', { src: PREVIEW ? PREVIEW.pictures[s.picture.file] : s.picture.file, alt: s.picture.alt, width: 1600, height: 900 }));
@@ -81,7 +83,7 @@ async function openChapter(id) {
     chapter.lines.forEach((l, i) => { if (l.scene === s.id) box.append(drawLine(l, chapter.lines[i - 1])); });
     return box;
   });
-  main.replaceChildren(head, ...scenes); $('bar').hidden = false; $('phrase').replaceChildren(el('i', { textContent: 'Tap a phrase in the story.' }));
+  main.replaceChildren(head, ...scenes, ...others()); $('bar').hidden = false; $('phrase').replaceChildren(el('i', { textContent: 'Tap a phrase in the story.' }));
 }
 
 /* ---------- reading tools ---------- */
@@ -104,6 +106,13 @@ const form = (fields, button, run) => {
   f.onsubmit = async e => { e.preventDefault(); msg.textContent = 'One moment…'; try { msg.textContent = await run(Object.fromEntries(new FormData(f)), f) || ''; } catch (x) { msg.textContent = x.message; } }; return f;
 };
 const field = (label, input) => { input.id = 'f-' + input.name; return el('div', {}, el('label', { htmlFor: input.id, textContent: label }), input); };
+/* Every taught word with its strength, weakest first. The marked ones are given to the next chapter. */
+function words(r) {
+  const boost = new Set(r.boost), table = el('table', { className: 'strength' }, el('thead', {}, el('tr', {}, ...['Word', 'Strength', 'Times read', 'Chapters'].map(t => el('th', { textContent: t, scope: 'col' })))),
+    el('tbody', {}, ...r.scores.map(w => el('tr', { className: boost.has(w.word) ? 'boost' : '' }, el('td', {}, w.word, ' ', el('span', { lang: 'zh-Hans', textContent: w.zh.replace('…', '') })), el('td', {}, el('meter', { min: 0, max: 100, value: w.strength }), ` ${w.strength}`), el('td', { textContent: w.times }), el('td', { textContent: w.chapters })))));
+  return [el('p', { textContent: `${r.boost.length} weak words go into the plan of the next chapter first. The story has used ${r.list.met} of the ${r.list.size} words on the big list so far.` }),
+    el('details', {}, el('summary', { textContent: `Strength of all ${r.scores.length} taught words` }), el('p', { textContent: 'Strength counts how often a word was read, in how many chapters and how recently. It does not say what a pupil remembers.' }), table)];
+}
 async function desk() {
   $('bar').hidden = true; if (globalThis.speechSynthesis) speechSynthesis.cancel();
   if (!teacher) return void main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher sign-in' }), form([field('Password', el('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password' }))], 'Sign in', async d => { await api('/api/login', 'POST', d); teacher = true; library = await api('/api/library'); desk(); })));
@@ -116,7 +125,7 @@ async function desk() {
     yes.onclick = async () => { try { await api('/api/approve', 'POST', { id: c.id, version: r.version, on: !c.approved }); await desk(); } catch (e) { msg.textContent = e.message; } };
     box.append(el('h2', { textContent: `Chapter ${c.no}: ${c.title.en}` }), el('p', { textContent: c.approved ? 'Approved. Pupils can read it.' : 'Draft. Only you can read it.' }),
       el('div', { className: 'nums' }, ...[[n.running_words, 'English words in the text'], [`${n.targets_appearing} of ${n.targets_due}`, 'target words appear'], [n.seen_once.length, 'target words seen only once'], [flags.length, 'lines flagged by the checks']].map(([a, b]) => el('div', {}, el('b', { textContent: a }), b))),
-      el('p', { textContent: 'The checks do not replace your reading of the Mandarin and the story. A word that appears is not yet a word that is learned. These words need to come back in the next chapters:' }), el('p', { className: 'words', textContent: n.seen_once.join(', ') }), ...flags.map(x => el('p', { textContent: x })), el('div', { className: 'row' }, read, yes), msg);
+      el('p', { textContent: 'The checks do not replace your reading of the Mandarin and the story. A word that appears is not yet a word that is learned. ' }), ...(c === library.chapters.at(-1) ? words(r) : []), ...flags.map(x => el('p', { textContent: x })), el('div', { className: 'row' }, read, yes), msg);
     page.append(box);
   }
   const key = el('section'), drawKey = p => {
@@ -138,7 +147,7 @@ async function route() {
   try {
     if (!PREVIEW && location.hash === '#teacher') return await desk();
     if (main.querySelector('.scene')) return;
-    const first = PREVIEW || library.chapters[0]; if (!first) { $('bar').hidden = true; return void main.replaceChildren(el('p', { className: 'note', textContent: 'No chapter is ready yet. Your teacher will open the first one soon.' })); }
+    const wanted = /^ch\d+/.exec(location.hash.slice(1))?.[0] || mem.get('at', {}).chapter, first = library.chapters.find(c => c.id === wanted) || library.chapters[0]; if (!first) { $('bar').hidden = true; return void main.replaceChildren(el('p', { className: 'note', textContent: 'No chapter is ready yet. Your teacher will open the first one soon.' })); }
     await openChapter(first.id);
     const at = location.hash.slice(1); if (/^ch\d/.test(at)) $(at)?.scrollIntoView();
   } catch (e) { main.replaceChildren(el('p', { className: 'note', textContent: e.message })); }

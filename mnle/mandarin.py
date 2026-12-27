@@ -80,10 +80,9 @@ def dictionary_words(chunk):
 
 def reading(word, text="", start=0):
     """Citation reading as numbered syllables, and a warning when a person must look at it."""
-    if len(word) == 1:
-        for phrase, ch, syl in reviewed()["context"]:
-            if ch == word and any(m.start() + phrase.index(ch) == start for m in re.finditer(phrase, text)):
-                return [syl], None
+    for phrase, part, syl in reviewed()["context"]:
+        if part == word and any(m.start() + phrase.index(part) == start for m in re.finditer(phrase, text)):
+            return syl.split(), None
     fixed = reviewed()["words"].get(word) or reviewed()["single"].get(word)
     if fixed:
         return fixed.split(), None

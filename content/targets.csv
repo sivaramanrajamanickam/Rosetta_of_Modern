@@ -2,13 +2,13 @@ word,mandarin,chapter
 lost,迷路,1
 corridor,走廊,1
 map,地图,1
-wrong,不对,1
+wrong,不对/错,1
 laugh,笑,1
 shoulder,肩膀,1
 new,新,1
 classroom,教室,1
 answer,回答,1
-kind,友善,1
+kind,友善/善良/很好,1
 lesson,课,1
 introduce,介绍,1
 practise,练习,1
@@ -32,13 +32,13 @@ finger,手指,1
 reporter,记者,1
 need,需要,1
 storeroom,储藏室,1
-lose,失去,1
+lose,失去/丢,1
 meet,聚会,1
 problem,问题,1
 principal,校长,1
 chance,机会,1
 parent,家长,1
-visit,参观,1
+visit,参观/去,1
 organise,办,1
 exhibition,展览,1
 memory,回忆,1
@@ -60,7 +60,7 @@ worry,担心,1
 borrow,借,1
 lend,借给,1
 return,还给,1
-promise,答应,1
+promise,答应/诺言,1
 important,重要,1
 remember,想起,1
 look for,找,1
@@ -69,14 +69,14 @@ look out,小心,1
 turn left,向左转,1
 by the way,对了,1
 never mind,没关系,1
-pick up,捡起,1
+pick up,捡起/拿起,1
 come in,进来/走进来,1
 take your time,慢慢来,1
 turn off,关掉,1
 turn on,打开,1
 pull out,拔掉/拉出,1
 after school,放学后,1
-in trouble,惹麻烦,1
+in trouble,惹麻烦/惹上麻烦,1
 at the end of,尽头,1
 good news,好消息,1
 bad news,坏消息,1
@@ -89,7 +89,7 @@ read aloud,大声朗读,1
 budget,预算,2
 spend,花/花费,2
 save,节省/存,2
-cost,花费/费用,2
+cost,花费/要花/费用,2
 price,价格/价钱,2
 cheap,便宜,2
 expensive,贵,2
@@ -116,3 +116,18 @@ invite,邀请,5
 decorate,布置/装饰,5
 succeed,成功,5
 guest,客人/宾客,5
+envelope,信封,2
+pay,付钱/付,2
+left,剩,2
+fault,错,2
+board,展示板,2
+move first,先冲,2
+say nothing,什么也没说,2
+look after,照顾,2
+at last,终于,2
+at least,至少,2
+at once,马上,2
+lie,说谎,2
+strong,结实,2
+warm,暖,2
+alone,独自,2

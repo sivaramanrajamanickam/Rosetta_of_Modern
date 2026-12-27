@@ -71,6 +71,22 @@ Form 1 follows the Kurikulum Persekolahan 2027, not KSSM: its themes are health 
 
 Hard checks come first. A scene with one error gets no score. Coverage (20), repetition (15) and sentence level (15) are counted by code and scaled to 0 to 1. Coherence, translation, natural language and curriculum fit are named as **not scored** until there is a tested way to judge them.
 
+## Word strength and the next chapter
+
+Each taught word gets 0 to 100: 50 points for how often it was read (goal 6), 30 for the number of chapters (goal 3), 20 for how recently. A word stays fresh for 1, 2, 4, then 8 chapters after it was last used. A word counts only when the Mandarin line shows the meaning that is being taught, so "I lost the money" does not practise "lost" (迷路).
+
+The 50 weakest words below 90 go into the next chapter, weakest first, more useful words first when two are equal. They are shared out between the scenes. About 15 new words join them, or 7 when more than 100 old words are still weak. `python -m mnle.schedule` tests this on made-up stories of 30 chapters:
+
+| New and boosted words in a chapter | Weakest first | Chosen at random |
+|---|---|---|
+| 20 and 40 | 23% fully practised | 40% |
+| 20 and 50 | 56% | 50% |
+| **15 and 50 (used)** | **95%** | 61% |
+
+So the rule works only while the number of new words stays small enough. These are simulated numbers, not results from pupils. Strength measures the text, not memory. Quiz results can lower it later (`recall`).
+
+The next chapter is planned from the facts, the knowledge of each person and the open questions at the end of the last chapter. Code refuses a plan that needs a false fact, uses unknown knowledge, goes back in time, leaves a due question open or lacks a Mandarin meaning. Each scene is checked before the next is written.
+
 ## Plan
 
 1. **Done**: data model, word lists, story bible, checks, generator, Chapter 1, reader, teacher page.

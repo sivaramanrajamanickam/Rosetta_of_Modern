@@ -409,6 +409,31 @@
    "past": "He has looked after the school since 1987. He knows every loose tile, every secret stair and every pupil’s shoe size.",
    "ties": "Teaches Jun Wei repairs. Shares orchids with Sister Agnes.",
    "talk": "Simple words and old sayings."
+  },
+  "goh": {
+   "name": "Uncle Goh",
+   "zh": "吴叔叔",
+   "form": "Shopkeeper",
+   "age": 70,
+   "role": "The locksmith",
+   "look": {
+    "skin": "#efc49a",
+    "hair": "neat",
+    "hairColor": "#d9d9de",
+    "outfit": "worker",
+    "accent": "#7a5c3a",
+    "eyes": "#3a2a20",
+    "glasses": true
+   },
+   "person": "Slow, dry and careful. He talks to locks as if they were friends.",
+   "strong": "Never breaks what he can open",
+   "weak": "His knees",
+   "likes": "Old locks, kopi-o",
+   "talk": "Short, dry sentences. He answers with a small joke.",
+   "goal": "To see every old lock opened by its own key",
+   "fear": "That nobody will learn his trade",
+   "catch": "",
+   "own": true
   }
  }
 }

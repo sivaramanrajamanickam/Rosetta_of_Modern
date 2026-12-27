@@ -1,9 +1,10 @@
 import copy
 import json
+import shutil
 
 import pytest
 
-from mnle import build, coverage, generate, story
+from mnle import build, coverage, generate, next_chapter, schedule, story
 from mnle.english import find_lexeme, lemma, tokenize
 from mnle.mandarin import annotate, segment
 from mnle.markup import MarkupError, parse_chapter, parse_line
@@ -175,3 +176,101 @@ def test_build_writes_a_complete_package(tmp_path):
         for g in ln["groups"]:
             assert g["en"] and g["zh"] and 0 <= g["colour"] < build.COLOURS
         assert "".join(ln["zh"][a:b] for a, b, *_ in ln["tokens"]["zh"]) == "".join(c for c in ln["zh"] if "\u4e00" <= c <= "\u9fff")
+
+
+# ---- word strength ----
+def test_strength_grows_with_use_and_fades_with_time():
+    assert schedule.strength({}, 1) == 0
+    once, again = schedule.strength({1: 1}, 2), schedule.strength({1: 1, 2: 2}, 2)
+    assert once < again < schedule.strength({1: 2, 2: 2, 3: 2}, 3) == 100
+    assert schedule.strength({1: 2, 2: 2, 3: 2}, 20) < 90  # forgotten words come back
+    assert schedule.strength({1: 6}, 1) < 90  # six times in one chapter is not enough
+    assert schedule.strength({1: 2, 2: 2, 3: 2}, 3, recall=0.2) < 90  # quiz results can lower it later
+
+
+def test_the_weakest_word_is_boosted_first():
+    targets = [dict(word=w, mandarin=["x"], chapter=1) for w in ("map", "key", "lid")]
+    history = {1: {"map": [1] * 4, "key": [1]}, 2: {"map": [1] * 4}, 3: {"map": [1]}}
+    rows = schedule.scores(targets, history, 3, lambda w: 4)
+    assert schedule.boost(rows) == ["lid", "key"] and schedule.boost(rows, 1) == ["lid"]
+
+
+def test_a_word_with_another_meaning_is_not_counted():
+    segs = [line("010|jun|I am lost.|我迷路了。"), line("020|jun|I lost the money.|我弄丢了钱。")]
+    targets = [dict(word="lost", mandarin=["迷路"], chapter=1)]
+    assert [sid for sid, _ in coverage.exposures(targets, segs)["lost"]] == ["ch01-sc01-010"]
+    assert len(coverage.translation_notes(targets, segs)) == 1
+
+
+def test_chapter_2_brings_back_most_words_of_chapter_1():
+    old = [t for t in STORY.targets if t["chapter"] == 1]
+    found = coverage.exposures(old, [s for s in STORY.segments if s.chapter == "ch02"])
+    assert len(found) / len(old) > 0.9
+
+
+def test_money_in_chapter_2_adds_up():
+    assert 200 - 3 * 25 - 40 == 85 and 85 - 50 - 30 == 5
+    text = {s.id: s.en for s in STORY.segments}
+    assert "Seventy-five ringgit" in text["ch02-sc03-110"] and "forty-five" in text["ch02-sc03-230"] and "eighty-five ringgit" in text["ch02-sc04-230"]
+
+
+# ---- the next chapter ----
+STORY = next_chapter.Story()
+
+
+def outline(**change):
+    scenes = [dict(id=f"sc0{i}", title={"en": "A", "zh": "甲"}, day=STORY.state["clock"][0] + 1, time=f"1{i}:00", place="room_9", cast=["jun", "mei"], purpose="p", events="e",
+                   needs={}, introduces=[], sets={}, learns={}, uses={}, words=[]) for i in range(1, 5)]
+    due = [t["id"] for t in BIBLE["threads"] if "resolved" not in t and t["resolve_in"] <= STORY.next]
+    return {**dict(title={"en": "T", "zh": "题"}, grammar=[], threads={"answered": due, "opened": []}, new_words=[{"word": STORY.pool[0], "zh": "新词"}], next_ideas=[], scenes=scenes), **change}
+
+
+def test_a_plan_that_fits_the_story_passes_and_gets_every_weak_word():
+    plan, errors = next_chapter.make_plan(STORY, "idea", Replay([json.dumps(outline())]))
+    assert errors == [] and {w for x in plan["scenes"] for w in x["words"]} == {*STORY.boosted, STORY.pool[0]}
+    sizes = [len(x["words"]) for x in plan["scenes"]]
+    assert max(sizes) - min(sizes) <= 1
+
+
+def test_a_plan_that_breaks_the_story_is_refused():
+    p = outline()
+    p["scenes"][0]["needs"] = {"box_1987.state": "open"}
+    p["scenes"][1]["uses"] = {"mei": ["k_key_1987"]}
+    p["scenes"][2]["day"] = 1
+    p["threads"]["answered"] = []
+    p["new_words"] = [{"word": "zebra", "zh": "zebra"}]
+    text = "\n".join(next_chapter.check_plan(p, STORY))
+    for part in ("needs box_1987.state = open", "before learning it", "already at", "must be answered in this chapter", "'zebra' is not in the list", "needs a Mandarin meaning"):
+        assert part in text
+
+
+def test_a_plan_cannot_change_an_old_fact():
+    b = next_chapter.merged(BIBLE, {"knowledge": {"k_box": "changed", "k_x": "new"}})
+    assert b["knowledge"]["k_box"] == BIBLE["knowledge"]["k_box"] and b["knowledge"]["k_x"] == "new"
+
+
+def test_a_chapter_is_accepted_or_taken_back_completely(tmp_path, monkeypatch):
+    work = tmp_path / "content"
+    shutil.copytree(story.CONTENT, work)
+    monkeypatch.setattr(story, "CONTENT", work)
+    monkeypatch.setattr(next_chapter, "build", lambda: build.build(tmp_path / "out", tmp_path / "site"))
+    monkeypatch.setattr(story, "load_bible", lambda: json.loads((work / "bible.json").read_text(encoding="utf-8")))
+    monkeypatch.setattr(coverage, "load_targets", lambda f=coverage.load_targets: f(work / "targets.csv"))
+    before = {p.name: p.read_bytes() for p in work.glob("*.*")}
+    plan = {"chapter": STORY.next, "idea": "i", **outline()}
+    bad = "\n".join(f"== {x['id']}\n010|kavi|[Hello]1.|[你好]1。" for x in plan["scenes"])
+    assert any("kavi speaks" in e for e in next_chapter.accept(STORY, plan, bad))
+    assert {p.name: p.read_bytes() for p in work.glob("*.*")} == before
+    assert next_chapter.accept(STORY, plan, bad.replace("kavi", "mei")) == []
+    after = json.loads((work / "bible.json").read_text(encoding="utf-8"))
+    assert after["chapters"][STORY.next - 1]["file"] == f"ch{STORY.next:02d}.txt" and all("resolved" in t for t in after["threads"] if t["id"] in plan["threads"]["answered"])
+    assert "新词" not in (work / "targets.csv").read_text(encoding="utf-8")  # the scenes did not use the new word
+
+
+def test_scenes_are_written_one_after_the_other():
+    plan, _ = next_chapter.make_plan(STORY, "idea", Replay([json.dumps(outline())]))
+    ok = json.dumps({"lines": ["mei|[Hello]1.|[你好]1。"]})
+    lines, errors = next_chapter.write_scenes(STORY, plan, Replay([ok] * 4), 1, say=lambda *_: None)
+    assert errors == [] and lines[:2] == ["== sc01", "010|mei|[Hello]1.|[你好]1。"] and len(lines) == 8
+    lines, errors = next_chapter.write_scenes(STORY, plan, Replay([ok, LEAK, LEAK]), 1, say=lambda *_: None)
+    assert "kavi speaks" in errors[0] and len(lines) == 2

@@ -52,3 +52,10 @@ ruby{ruby-position:over}rt{font-size:.5em;font-style:normal;color:var(--soft);us
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}.nums div{padding:12px 14px;background:var(--panel);border-radius:10px}.nums b{display:block;font-size:28px;line-height:1.2}
 .words{color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* word strength on the teacher's page */
+.strength{width:100%;border-collapse:collapse;font-size:1rem}
+.strength th,.strength td{text-align:left;padding:.3rem .4rem;border-bottom:1px solid #0002;vertical-align:top}
+.strength meter{width:4.5rem;vertical-align:middle}
+.strength .boost td:first-child{font-weight:700}
+details summary{cursor:pointer;padding:.5rem 0}

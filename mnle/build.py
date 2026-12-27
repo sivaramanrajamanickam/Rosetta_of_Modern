@@ -9,7 +9,9 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from . import coverage, story
+from wordfreq import zipf_frequency
+
+from . import coverage, schedule, story
 from .english import tokenize
 from .mandarin import DATA, annotate
 from .markup import parse_chapter
@@ -146,7 +148,7 @@ def build(out=ROOT / "build", site=ROOT / "site"):
     db = sqlite3.connect(path)
     db.executescript((Path(__file__).parent / "schema.sql").read_text(encoding="utf-8"))
     load_lexicon(db, targets)
-    state, results = None, []
+    state, results, history, so_far, words = None, [], {}, [], schedule.master()
     for chapter in bible["chapters"]:
         if "file" not in chapter:
             continue
@@ -155,11 +157,15 @@ def build(out=ROOT / "build", site=ROOT / "site"):
         if r["errors"]:
             continue
         state = r["state"]
+        history[chapter["no"]] = r["found"]
+        so_far += r["segments"]
+        r["scores"] = schedule.scores(targets, history, chapter["no"], lambda w: zipf_frequency(w, "en"))
+        r["list"] = {"size": len(words), "met": len(schedule.list_coverage(words, so_far))}
         ver = store(db, chapter, r, characters)
         pack = package(chapter, r, bible, characters, targets, ver)
         dump = lambda name, data: (site / "chapters" / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         dump(f"{r['id']}.json", pack)
-        dump(f"{r['id']}.report.json", {"id": r["id"], "version": ver, "counts": r["counts"], "flags": r["flags"]})
+        dump(f"{r['id']}.report.json", {"id": r["id"], "version": ver, "counts": r["counts"], "flags": r["flags"], "scores": r["scores"], "boost": schedule.boost(r["scores"]), "list": r["list"]})
     db.commit()
     if any(r["errors"] for r in results):
         db.close()
@@ -176,6 +182,9 @@ def main():
         c = r["counts"]
         print(f"{r['id']}: {len(r['segments'])} lines, {c['running_words']} English words, {c['different_lemmas']} different words")
         print(f"  target words: {c['targets_appearing']} of {c['targets_due']} due now, {len(c['seen_once'])} seen only once")
+        if "scores" in r:
+            weak = [x["word"] for x in r["scores"][:8]]
+            print(f"  words of the big list met so far: {r['list']['met']} of {r['list']['size']}. Weakest: {', '.join(weak)}")
         for kind, notes in r["flags"].items():
             print(f"  {kind}: {len(notes)} for a person to check")
         for e in r["errors"]:

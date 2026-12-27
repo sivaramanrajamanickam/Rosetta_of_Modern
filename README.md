@@ -4,9 +4,11 @@ One continuous school story that teaches English with Mandarin and pinyin suppor
 
 It is separate from English Quest Studio. It shares no code at run time, no database and no password with it. It borrows three things: the characters, the look of the pictures, and the way the AI key is locked.
 
-## What works now (Milestone 1)
+## What works now
 
-- **Chapter 1, "A New Team"**: 5 scenes, 131 lines, in English, Mandarin and pinyin. It is a draft until the teacher approves it.
+- **Chapter 1, "A New Team"** (131 lines) and **Chapter 2, "The Budget"** (176 lines), in English, Mandarin and pinyin. They are drafts until the teacher approves them.
+- **Word strength**: every taught word has a score from 0 to 100. The weakest words go into the plan of the next chapter first.
+- **Next chapter**: from the teacher's idea, the engine plans and writes a chapter that agrees with the story so far.
 - **Matching by meaning**: tap a phrase and the same meaning lights up in both languages, also when the word order changes or a phrase is split ("turn it off").
 - **Word lists**: 3,500 English and 5,000 Mandarin words with level, everyday rank and a suggested form.
 - **Checks written in code**: vocabulary counts, sentence length, pinyin against a dictionary, fixed Mandarin names, and story facts (who holds what, who knows what, time, who is present).
@@ -16,7 +18,7 @@ It is separate from English Quest Studio. It shares no code at run time, no data
 ## Not built yet
 
 - Recorded audio with highlighted words. **The Listen buttons use the device's own voice for now**, so nothing is highlighted word by word.
-- Editing a chapter in the browser, starting the generator from the browser, pupil quizzes and spaced repetition, offline use, Malay.
+- Editing a chapter in the browser, starting the next chapter from the browser (it runs on a computer for now), pupil quizzes and spaced repetition, offline use, Malay.
 - The comparison of a genetic algorithm with simpler search (Milestone 3).
 
 ## Use it on a computer
@@ -24,13 +26,25 @@ It is separate from English Quest Studio. It shares no code at run time, no data
 ```
 python -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python -m mnle.build            # check the chapters and write the reader's files
-venv/bin/python -m mnle.preview ch01     # one HTML file that opens without a server
+venv/bin/python -m mnle.preview          # one HTML file that opens without a server
 venv/bin/python -m pytest                # engine tests
 npm install && npm test                  # server tests
 cp .dev.vars.example .dev.vars && npm run dev
 ```
 
-Write new versions of a scene (this uses your Gemini credit):
+## Add a chapter
+
+```
+export GEMINI_API_KEY=...
+venv/bin/python -m mnle.next_chapter words              # weak words that must return, and new words to choose from
+venv/bin/python -m mnle.next_chapter plan "your idea"   # an outline, checked against the story so far
+venv/bin/python -m mnle.next_chapter write              # the scenes, one after the other
+venv/bin/python -m mnle.next_chapter accept             # adds the draft to the story
+```
+
+Read the outline before `write`, and the scenes before `accept`. `accept` checks everything again and takes the chapter back out if one check fails. A person still has to read the plot and the Mandarin. The new chapter has no pictures until you add them in `tools/draw_scenes.cjs`.
+
+Write new versions of one scene (this uses your Gemini credit):
 
 ```
 GEMINI_API_KEY=... venv/bin/python -m mnle.generate content/plans/example-ch02-sc01.json --candidates 3
@@ -47,7 +61,7 @@ GEMINI_API_KEY=... venv/bin/python -m mnle.generate content/plans/example-ch02-s
 
 | Folder | Holds |
 |---|---|
-| `content/` | The story: `bible.json`, `characters.json`, `ch01.txt`, `targets.csv` |
+| `content/` | The story: `bible.json`, `characters.json`, `ch01.txt`, `ch02.txt`, `targets.csv` |
 | `data/` | Word lists, standards, dictionary, reviewed readings, `sources.json` |
 | `mnle/` | The engine (Python) |
 | `site/`, `worker/` | The app and its server |
