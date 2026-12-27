@@ -85,14 +85,15 @@ function panels(scene, lines) {
 const TINT = { morning: ['#ffd27a', .14], evening: ['#ff7a3c', .22], night: ['#131a4f', .5] }, TOP = { classroom: '#d6f3ee', corridor: '#fdf3da', store: '#7f7fa1', room9: '#f0dfba', home: '#8fb7cf', keyshop: '#d9a66b' };
 const tall = id => { const b = (BQ.PEOPLE[id] || { look: {} }).look.build; return b === 'young' ? 530 : 575; };
 const data = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
-function sfx(t, x, y, k) { return `<g transform="translate(${x} ${y}) rotate(-8) scale(${k})">${T(0, 0, 92, '#ffd02e', t, `text-anchor="middle" font-weight="900" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round"`)}</g>`; }
+const pack = (svg, heads) => ({ svg, heads, get src() { return data(svg); } });
+function sfx(t, x, y, k) { return `<g transform="translate(${x} ${y}) rotate(-8) scale(${k})"><g class="sfx">${T(0, 0, 92, '#ffd02e', t, `text-anchor="middle" font-weight="900" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round"`)}</g></g>`; }
 /* w and h: size of the panel on the page. free: how much of its top belongs to the words. Returns the picture and where each speaker's head is, in page units. */
 function draw(p, w, h, free) {
   const art = h - free;
   if (p.shot.startsWith('show ')) {
     const k = Math.min(art / 400, w / 440), W = w / k, H = h / k, cy = H - art / k / 2;
     const rays = many(26, i => { const a = i * Math.PI / 13; return i % 2 ? '' : `<path d="M${W / 2} ${cy}L${W / 2 + Math.cos(a) * 2400} ${cy + Math.sin(a) * 2400}L${W / 2 + Math.cos(a + .24) * 2400} ${cy + Math.sin(a + .24) * 2400}Z" fill="#fff" opacity=".38"/>`; }), hue = ['#8fd6cc', '#ffcf5c', '#f3a183', '#9fc3ee'][p.lines[0].id.charCodeAt(p.lines[0].id.length - 2) % 4];
-    return { src: data(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${w}" height="${h}">${R(0, 0, W, H, hue)}${rays}<g transform="translate(${W / 2} ${cy})">${SHOWN[p.shot.slice(5)]}</g>${p.sound ? sfx(p.sound, W / 2, H - 30, Math.min(1, W / (p.sound.length * 74))) : ''}</svg>`), heads: {} };
+    return pack(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${w}" height="${h}">${R(0, 0, W, H, hue)}<g class="rays">${rays}</g><g transform="translate(${W / 2} ${cy})"><g class="shown">${SHOWN[p.shot.slice(5)]}</g></g>${p.sound ? sfx(p.sound, W / 2, H - 30, Math.min(1, W / (p.sound.length * 74))) : ''}</svg>`, {});
   }
   const b = p.beat, talk = p.lines.filter(l => l.kind !== 'narration'), cast = b.cast.map(c => { const l = talk.findLast(x => x.who === c.id); return l && !p.fresh.includes(c.id) ? { ...c, ...feel(l, c) } : c; }), named = c => p.lines.some(l => l.kind === 'narration' && l.en.includes(BQ.PEOPLE[c.id].name.split(' ').slice(...(c.id === 'jun' ? [1] : [0, 1])).join(' ')));
   let on = p.full && p.shot !== 'close' && p.shot !== 'two' ? cast : cast.filter(c => talk.some(l => l.who === c.id));
@@ -106,7 +107,7 @@ function draw(p, w, h, free) {
   A.BG.now = ['', () => base[1]() + back];
   const tint = TINT[b.light], roof = Y < 0 ? R(0, Y - 5, 1600, 6 - Y, TOP[b.place] || '#9fdcf4') + (tint ? R(0, Y - 5, 1600, 5 - Y, tint[0], 0, `opacity="${tint[1]}"`) : '') : '';
   const inner = A.scene({ bg: 'now', time: b.light, cast, props: [], fx: '' }, BQ.PEOPLE) + roof + front + (p.sound ? sfx(p.sound, X + W * .5, Math.min(low - 40 / k, low - 30), Math.min(1.6, W / (p.sound.length * 74))) : '');
-  return { src: data(A.svg(inner, `${X} ${Y} ${W} ${H}`, `width="${w}" height="${h}"`)), heads: Object.fromEntries(cast.map(c => [c.id, (c.x - X) * k])) };
+  return pack(A.svg(inner, `${X} ${Y} ${W} ${H}`, `width="${w}" height="${h}"`), Object.fromEntries(cast.map(c => [c.id, (c.x - X) * k])));
 }
 /* A picture without words, for the cover and the chapter cards. */
 const still = (beat, w, h, shot = 'group') => draw({ shot, full: shot !== 'close' && shot !== 'two', beat: { things: [], light: 'day', ...beat }, fresh: [], lines: [{ id: 'x-000', kind: 'narration', en: '', who: '' }], sound: '' }, w, h, 0).src;

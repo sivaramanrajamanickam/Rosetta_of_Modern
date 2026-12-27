@@ -135,7 +135,7 @@ def load_lexicon(db, targets):
     with open(DATA / "words-en.csv", encoding="utf-8") as f:
         db.executemany("INSERT INTO lexeme VALUES ('en:'||:word,'en',:word,NULL,:pos,:cefr,NULLIF(:form,''),NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
     with open(DATA / "words-zh.csv", encoding="utf-8") as f:
-        db.executemany("INSERT INTO lexeme VALUES ('zh:'||:word,'zh',:word,:pinyin,NULL,:hsk,NULL,NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
+        db.executemany("INSERT INTO lexeme VALUES ('zh:'||:word,'zh',:word,:pinyin,NULL,:hsk,NULLIF(:form,''),NULLIF(:everyday_rank,''),:zipf,:source)", csv.DictReader(f))
     with open(DATA / "pairs.csv", encoding="utf-8") as f:
         db.executemany("INSERT INTO pair VALUES ('en:'||:english,'zh:'||:mandarin,:checked)", csv.DictReader(f))
     for t in targets:

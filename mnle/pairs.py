@@ -14,6 +14,7 @@ from functools import lru_cache
 
 from wordfreq import zipf_frequency
 
+from . import textbooks
 from .english import lemma
 from .mandarin import DATA, mark, reading
 
@@ -63,7 +64,7 @@ def save(name, rows):
 def join(en_rows, zh_rows, raw):
     """Returns both lists with partners, and the pairs. Nothing is dropped from either list."""
     en_rows = [{k: v for k, v in r.items() if k != "mandarin"} for r in en_rows if r["source"] != "partner"]
-    zh_rows = [{k: v for k, v in r.items() if k not in ("english", "source")} for r in zh_rows if r.get("source") != "partner"]
+    zh_rows = [{k: v for k, v in r.items() if k not in ("english", "form")} for r in zh_rows if r.get("source") != "partner"]
     english, mandarin = {r["word"] for r in en_rows}, {r["word"] for r in zh_rows}
     pairs = {}
     for en, options in raw["en"].items():
@@ -85,20 +86,25 @@ def join(en_rows, zh_rows, raw):
     form_of = {r["word"]: r["form"] for r in en_rows}
     for e in [e for e in by_en if e not in english]:
         en_rows.append(dict(word=e, form="", cefr="", pos="", everyday_rank="", zipf=zipf_frequency(e, "en"), source="partner"))
-    zh_rows = [{**r, "source": "everyday use"} for r in zh_rows]
+    zh_rows = [{**{k: v for k, v in r.items() if k != "source"}, "source": r.get("source") or "everyday use"} for r in zh_rows]
+    books = textbooks.counts()
     for z in [z for z in by_zh if z not in mandarin]:
         syl, warn = reading(z)
         zh_rows.append(dict(word=z, pinyin=" ".join(mark(s) for s in syl), characters=len(z), hsk="", everyday_rank="", zipf=zipf_frequency(z, "zh"), check="yes" if warn else "", source="partner"))
     for r in en_rows:
         r["mandarin"] = first(by_en[r["word"]], "mandarin")
     for r in zh_rows:
+        r["form"] = textbooks.first_form(r["word"], books)  # the first textbook that uses it
         r["english"] = first(by_zh[r["word"]], "english")
     return en_rows, zh_rows, rows
 
 
 def main():
     raw = json.loads((DATA / "pairs-raw.json").read_text(encoding="utf-8"))
-    en, zh, pairs = join(load("words-en.csv"), load("words-zh.csv"), raw)
+    en, zh = load("words-en.csv"), load("words-zh.csv")
+    zh, found = textbooks.add(zh, {r["word"] for r in en if r["source"] != "partner"})
+    raw["zh"] = {**found, **raw["zh"]}
+    en, zh, pairs = join(en, zh, raw)
     save("words-en.csv", en)
     save("words-zh.csv", zh)
     save("pairs.csv", pairs)

@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from mnle import build, comic, coverage, generate, next_chapter, pairs, schedule, story
+from mnle import build, comic, coverage, generate, next_chapter, pairs, schedule, story, textbooks
 from mnle.english import find_lexeme, lemma, tokenize
 from mnle.mandarin import annotate, segment
 from mnle.markup import MarkupError, parse_chapter, parse_line
@@ -315,6 +315,22 @@ def test_a_missing_partner_is_added_to_the_other_list():
     assert [(r["word"], r["english"]) for r in b][1] == ("钥匙", "key") and {r["checked"] for r in rows} == {"dictionary"}
     again = pairs.join(a, b, {"en": {"key": ["钥匙"]}, "zh": {"门": ["door"]}})
     assert len(again[0]) == 2 and len(again[1]) == 2  # a second run does not add them twice
+
+
+# ---- textbooks ----
+def test_textbook_words_have_a_form_and_a_partner_and_hold_no_passages():
+    books, zh = textbooks.counts(), {r["word"]: r for r in pairs.load("words-zh.csv")}
+    assert all(pairs.HAN.fullmatch(w) and len(w) <= 8 for w in books)
+    added = [r for r in zh.values() if r["source"] == "textbook"]
+    assert len(added) > 3000 and all(r["english"] and r["form"] for r in added)
+    assert all(r["form"] == min(books[w]) for w, r in zh.items() if w in books)
+    assert "孔子" not in zh and textbooks.meanings("朝阳", set()) != ["jilin", "liaoning"]
+
+
+def test_new_words_prefer_what_the_mandarin_textbook_already_teaches():
+    word = lambda w, zh: dict(word=w, form="1", cefr="A2", pos="noun", zipf="5", source="everyday use", mandarin=zh)
+    seen = [w for w, c in textbooks.counts().items() if "1" in c][0]
+    assert schedule.fresh_words([word("far", "没有这个词"), word("near", seen)], set(), [], 1) == ["near", "far"]
 
 
 # ---- pictures ----

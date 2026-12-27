@@ -14,6 +14,7 @@ import csv
 import random
 from collections import Counter
 
+from . import textbooks
 from .english import tokenize
 from .mandarin import DATA
 
@@ -73,11 +74,13 @@ def list_coverage(words, segments):
 
 
 def fresh_words(words, seen, targets, form, size=NEW_WORDS * 3):
-    """New words for the next chapter: not met yet, for this form or earlier, syllabus words first, then the most common.
+    """New words for the next chapter: not met yet, for this form or earlier. Syllabus words come first, then words whose
+    Mandarin partner is in the Bahasa Cina textbook of this form or earlier, then the most common.
     More than needed are given, so that the writer can take the ones that fit the plot."""
     known = {t["word"] for t in targets}
     pool = [w for w in words if w["word"] not in seen | known and int(w["form"]) <= form and w["pos"] not in ("", "determiner", "interjection")]
-    pool.sort(key=lambda w: (w["source"] != "syllabus unit", w["cefr"] == "A1", -float(w["zipf"])))
+    taught = {w for w, c in textbooks.counts().items() if int(min(c)) <= form}
+    pool.sort(key=lambda w: (w["source"] != "syllabus unit", w["mandarin"].split("/")[0] not in taught, w["cefr"] == "A1", -float(w["zipf"])))
     return [w["word"] for w in pool[:size]]
 
 

@@ -59,7 +59,7 @@ An example of the last row: in a trial, Gemini put the 1987 box in the storeroom
 - **Mandarin, 5,000**: the most frequent words of film subtitles, news, books and the web that are in the dictionary, and all HSK 1 to 4 words, because news hides home words such as 桌子.
 - The form of a word is our suggestion: A1 and the common half of A2 are Form 1, the rest of A2 is Form 2, B1 is Forms 3 and 4, B2 is Form 5. Syllabus words take the form that teaches them.
 - **There is no official SPM word list**, and nothing here claims to be one.
-- The Bahasa Cina curriculum documents for Forms 1 to 5 could not be opened from the build machine, so the Mandarin list does not follow them yet.
+- **From the textbooks**: `data/textbook-zh.csv` counts the dictionary words of the five Bahasa Cina books (words only, no passages). A word joins the list when the books use it 3 times or more, in 2 books or more; its English partner comes from CC-CEDICT. `form` is the first book that uses the word. New English words whose Mandarin partner is already taught by that form are chosen first. The curriculum documents (DSKP) for Bahasa Cina are not used yet.
 
 Is 3,000 enough? Nation (2006) found that the first 3,000 word families and proper names cover about 96% of conversation, and 4,000 cover about 95% of newspapers. A family is wider than a word: *use, useful, user* are one family. So 3,000 is right for daily talk, and reading for Form 5 needs more.
 

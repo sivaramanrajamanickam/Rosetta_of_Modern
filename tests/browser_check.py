@@ -23,6 +23,24 @@ with sync_playwright() as p:
         g.goto((ROOT / "build/preview.html").as_uri(), wait_until="domcontentloaded")
         g.wait_for_selector(".cover")
         assert g.locator(".card").count() == len(packs) and not g.evaluate(SIDEWAYS)
+        # a chapter opens as slides: the title with a Play button, then one moving picture at a time
+        g.evaluate("id => { location.hash = id }", packs[0]["id"]); g.wait_for_selector("#playall")
+        assert g.locator(".panel:visible").count() == 0 and not g.evaluate(SIDEWAYS)
+        now = lambda: g.evaluate("document.querySelector('.panel.now .line')?.id")
+        pics = g.locator(".panel").count(); g.click("#next"); first = now(); assert first == packs[0]["lines"][0]["id"]
+        g.keyboard.press("ArrowRight"); second = now(); assert second != first; g.keyboard.press("ArrowLeft"); assert now() == first
+        edge = h * .85 if h > w else h * .75
+        g.mouse.click(w * .8, edge); assert now() == second; g.mouse.click(w * .1, edge); assert now() == first
+        # every slide fits the width, has one drawing, and leaves the words on top of it
+        g.emulate_media(reduced_motion="reduce")
+        slide = g.evaluate("""async()=>{const out=[];for(let i=0;i<999;i++){const n=document.querySelector('.panel.now');if(!n)break;const id=n.querySelector('.line').id;if(document.querySelectorAll('.art svg').length!==1)out.push(id+' drawings');if(n.scrollWidth>n.clientWidth+1)out.push(id+' too wide');const l=n.querySelector('.line').getBoundingClientRect();if(l.left<0||l.right>innerWidth)out.push(id+' words outside');document.getElementById('next').click()}return out}""")
+        assert slide == [] and g.locator(".fin").is_visible(), slide
+        g.emulate_media(reduced_motion="no-preference")
+        # Play reads and turns the pages by itself, and the speaker moves
+        g.evaluate("said.length = 0"); g.click("text=Play it again"); g.wait_for_timeout(3500); g.click("#play"); third = now()
+        want = [t for x in packs[0]["lines"] for t in (x["en"], x["zh"])]; got = g.evaluate("said")
+        assert len(got) > 4 and got == want[:len(got)] and third != first; g.wait_for_timeout(700); assert now() == third
+        g.click("#parts"); g.click(".v-scroll"); assert g.locator(".panel:visible").count() == pics
         for pack in packs:
             g.evaluate("id => { location.hash = id }", pack["id"])
             g.wait_for_selector(f"#{pack['lines'][0]['id']}")
@@ -52,7 +70,7 @@ with sync_playwright() as p:
         assert g.evaluate("document.querySelector('.panel.now .line').id") != first
         g.click("#t-more"); g.click("#t-class")
         # reading aloud goes on by itself and lights the word that the device reports
-        g.evaluate("said.length = 0"); g.click(".scene header button >> nth=0"); g.wait_for_timeout(400); g.click("#play")
+        g.evaluate("said.length = 0"); g.click(".scene header button >> nth=0"); g.wait_for_timeout(1500); g.click("#play")
         said = g.evaluate("said"); lines = packs[-1]["lines"]
         assert said[:4] == [lines[0]["en"], lines[0]["zh"], lines[1]["en"], lines[1]["zh"]] and g.evaluate("lit") > 0
         # the teacher's side
