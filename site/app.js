@@ -126,7 +126,7 @@ const all = () => [...document.querySelectorAll('.panel')];
 const SMALLER = [1, .94, .88, .82], SMALLEST = [.76, .7, .64, .58, .52];
 function fit(box) {
   const p = plans.get(box), words = box.children[1], lines = [...words.children], H = box.clientHeight; if (!H) return;
-  const now = lines.find(n => n.classList.contains('on')) || lines.find(n => !n.classList.contains('away')) || lines[0], css = getComputedStyle(words), gap = parseFloat(css.rowGap), space = H - Math.max(90, H * .3) - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+  const now = lines.find(n => n.classList.contains('on')) || lines.find(n => !n.classList.contains('away')) || lines[0], css = getComputedStyle(words), gap = parseFloat(css.rowGap), space = H - Math.max(110, H * .3) - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
   lines.forEach(n => n.classList.remove('away')); let high;
   const at = k => { box.style.setProperty('--fit', k); high = lines.map(n => n.offsetHeight); }, whole = () => high.reduce((a, b) => a + b + gap, -gap) <= space, each = () => Math.max(...high) <= space;
   if (!SMALLER.some(k => { at(k); return whole(); })) [...SMALLER, ...SMALLEST].some(k => { at(k); return each(); });
@@ -146,7 +146,7 @@ function show(box, back = false) {
   if (!box) return; const list = leaves(), i = list.indexOf(box), pics = all(), n = pics.indexOf(box);
   document.querySelectorAll('.now').forEach(x => { x.classList.remove('now', 'back'); if (plans.has(x)) { plans.get(x).key = ''; x.querySelector('.art')?.remove(); } });
   box.classList.add('now'); box.classList.toggle('back', back); root.classList.toggle('going', n >= 0); $('strip').hidden = n < 0; hint(n < 0 ? 'Press Play, or turn the pages with the arrows.' : 'Tap a coloured word.'); room();
-  $('back').disabled = !i; $('next').disabled = i === list.length - 1; $('tools').hidden = true; $('t-more').setAttribute('aria-expanded', 'false'); if (n < 0) return scrollTo({ top: 0, behavior: 'instant' });
+  $('back').disabled = !i; $('next').disabled = i === list.length - 1; menu(false); if (n < 0) return scrollTo({ top: 0, behavior: 'instant' });
   box.scrollTop = 0; box.querySelectorAll('.line').forEach(x => x.classList.remove('away')); fit(box); if (back) toLine(box, box.querySelector('.words').lastChild); paint(box); const first = box.querySelector('.line').id, line = chapter.lines.find(l => l.id === first), part = chapter.scenes.findIndex(s => s.id === line.scene);
   $('where').textContent = `Part ${part + 1}: ${chapter.scenes[part].title.en}`; $('count').textContent = `${n + 1} / ${pics.length}`; $('far').value = (n + 1) / pics.length; mem.set('at', { chapter: chapter.id, line: first });
 }
@@ -156,17 +156,17 @@ function step(d) {
   const on = playing, list = leaves(), to = list[list.findIndex(x => x.classList.contains('now')) + d]; if (!to) return; stop();
   if (on && to.classList.contains('panel')) { const l = to.querySelector('.line').id; show(to, d < 0); readOn(lineNo(l)); } else show(to, d < 0);
 }
-const room = () => root.style.setProperty('--bar', (root.classList.contains('full') ? 0 : $('bar').offsetHeight + $('strip').offsetHeight) + 'px');
-{ const see = new ResizeObserver(() => { room(); refit(); }); see.observe($('bar')); see.observe($('strip')); addEventListener('resize', refit); document.fonts?.addEventListener('loadingdone', refit); }
-/* Full screen: the picture takes everything. The controls go away by themselves and come back with the mouse, a tap in the middle or a key. */
+const room = () => root.style.setProperty('--bar', (root.classList.contains('going') ? 0 : $('bar').offsetHeight) + 'px');
+{ const see = new ResizeObserver(() => { room(); refit(); }); see.observe($('bar')); addEventListener('resize', refit); document.fonts?.addEventListener('loadingdone', refit); }
+/* "Hide buttons": they go away by themselves and come back with the mouse, a tap in the middle or a key. */
 let sleep = 0;
-function wake() { root.classList.remove('quiet'); clearTimeout(sleep); if (root.classList.contains('full')) sleep = setTimeout(() => { if ($('tools').hidden && !document.querySelector('.bar :focus-visible')) root.classList.add('quiet'); else wake(); }, 2600); }
+function wake() { root.classList.remove('quiet'); clearTimeout(sleep); if (opts.shy && one()) sleep = setTimeout(() => { if ($('tools').hidden && !document.querySelector('.bar :focus-visible')) root.classList.add('quiet'); else wake(); }, 2600); }
 function setFull(on) {
   root.classList.toggle('full', on); $('t-full').setAttribute('aria-pressed', String(on)); if (on) root.requestFullscreen?.().catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); wake(); room(); refit();
 }
 $('t-full').onclick = () => { $('t-full').blur(); setFull(!root.classList.contains('full')); };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && root.classList.contains('full')) setFull(false); });
-let mouse = ''; addEventListener('pointermove', e => { const xy = e.clientX + ',' + e.clientY; if (e.pointerType === 'mouse' && xy !== mouse) { mouse = xy; wake(); } }); addEventListener('focusin', wake); $('bar').addEventListener('pointerdown', wake);
+let mouse = ''; addEventListener('pointermove', e => { const xy = e.clientX + ',' + e.clientY; if (e.pointerType === 'mouse' && xy !== mouse) { mouse = xy; wake(); } }); addEventListener('focusin', wake); addEventListener('keydown', wake); $('bar').addEventListener('pointerdown', wake);
 /* turns the slide view on or off for the chapter that is open */
 function frame() { const on = !!chapter && one(); root.classList.toggle('slides', on); if (!on) { if (root.classList.contains('full')) setFull(false); root.classList.remove('going'); $('strip').hidden = true; document.querySelectorAll('.now').forEach(x => { x.classList.remove('now'); if (plans.has(x)) { plans.get(x).key = ''; x.querySelector('.art')?.remove(); } }); } room(); }
 function turnOn(k, on) { // the slide view or the class screen, from the place that is being read
@@ -222,8 +222,8 @@ function home() {
 }
 
 /* ---------- reading tools ---------- */
-const SIZES = [16, 18, 20, 23, 27, 32, 38], ZSIZES = [22, 26, 30, 35, 41, 48, 58], TOGGLES = ['comic', 'zh', 'py', 'colour', 'test', 'slow', 'slides', 'class'];
-const opts = Object.assign({ comic: true, zh: true, py: true, colour: true, test: false, slow: false, slides: true, size: 2, zsize: 2 }, mem.get('look', {})); opts.class = false;
+const SIZES = [16, 18, 20, 23, 27, 32, 38], ZSIZES = [22, 26, 30, 35, 41, 48, 58], TOGGLES = ['comic', 'zh', 'py', 'colour', 'test', 'slow', 'slides', 'class', 'shy'];
+const opts = Object.assign({ comic: true, zh: true, py: true, colour: true, test: false, slow: false, slides: true, shy: false, size: 2, zsize: 2 }, mem.get('look', {})); opts.class = false;
 function apply() {
   const set = (c, on) => root.classList.toggle(c, on), at = (list, n) => list[Math.min(list.length - 1, n + (opts.class ? 3 : one() && innerWidth > 900 ? 2 : 0))] + 'px';
   set('text', !opts.comic && !one()); set('no-zh', !opts.zh); set('no-py', !opts.py); set('colours', opts.colour); set('test', opts.test); set('class', opts.class); document.querySelectorAll('.v-slides').forEach(n => n.setAttribute('aria-pressed', String(opts.slides))); document.querySelectorAll('.v-scroll').forEach(n => n.setAttribute('aria-pressed', String(!opts.slides)));
@@ -233,14 +233,16 @@ function apply() {
 }
 for (const k of TOGGLES) $('t-' + k).onclick = () => {
   if (k === 'slides' || k === 'class') {
-    $('tools').hidden = true; $('t-more').setAttribute('aria-expanded', 'false'); turnOn(k, !opts[k]);
+    menu(false); turnOn(k, !opts[k]);
     if (k === 'class') setFull(opts.class); return;
   }
   const here = one() ? null : inView(); opts[k] = !opts[k]; if (k === 'test') { document.querySelectorAll('.zh.seen').forEach(n => n.classList.remove('seen')); if (opts.test) opts.zh = true; }
-  apply(); if (here && k !== 'slow') here.scrollIntoView({ block: 'center', behavior: 'instant' });
+  apply(); wake(); if (here && k !== 'slow') here.scrollIntoView({ block: 'center', behavior: 'instant' });
 };
 for (const [id, k, d, list] of [['small', 'size', -1, SIZES], ['big', 'size', 1, SIZES], ['zsmall', 'zsize', -1, ZSIZES], ['zbig', 'zsize', 1, ZSIZES]]) $('t-' + id).onclick = () => { opts[k] = Math.max(0, Math.min(list.length - 1, opts[k] + d)); apply(); };
-$('t-more').onclick = () => { const t = $('tools'); t.hidden = !t.hidden; $('t-more').setAttribute('aria-expanded', String(!t.hidden)); room(); };
+/* The menu holds the reading tools, and in the slide view also the stripe with the parts. */
+function menu(on) { $('tools').hidden = !on; root.classList.toggle('menu', on); $('t-more').setAttribute('aria-expanded', String(on)); room(); wake(); }
+$('t-more').onclick = () => menu($('tools').hidden);
 $('play').onclick = playHere; $('parts').onclick = () => { stop(); show(leaves()[0]); };
 $('back').onclick = () => step(-1); $('next').onclick = () => step(1);
 /* turning pages: keys, a tap on the picture (left side goes back), or a swipe */
@@ -253,7 +255,7 @@ main.addEventListener('touchstart', e => { from = e.touches.length === 1 ? [e.to
 main.addEventListener('touchend', e => { if (!from || !chapter || !one()) return; const t = e.changedTouches[0], x = t.clientX - from[0], y = t.clientY - from[1]; from = null; if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 2) { swiped = Date.now(); step(x < 0 ? 1 : -1); } }, { passive: true });
 main.addEventListener('click', e => { if (!chapter || !one() || Date.now() - swiped < 400 || !root.classList.contains('going') || e.target.closest('.line,button,a') || String(getSelection())) return;
   if (!$('tools').hidden) return void $('t-more').click();
-  if (root.classList.contains('full') && matchMedia('(pointer:coarse)').matches && Math.abs(e.clientX / innerWidth - .5) < .17) return void (root.classList.contains('quiet') ? wake() : root.classList.add('quiet'));
+  if (opts.shy && matchMedia('(pointer:coarse)').matches && Math.abs(e.clientX / innerWidth - .5) < .17) return void (root.classList.contains('quiet') ? wake() : root.classList.add('quiet'));
   step(e.clientX < innerWidth * .35 ? -1 : 1); });
 
 /* ---------- the teacher's desk ---------- */

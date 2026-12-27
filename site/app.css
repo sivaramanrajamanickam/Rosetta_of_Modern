@@ -101,13 +101,17 @@ ruby{ruby-position:over}rt{font-size:max(13px,.46em);user-select:none;opacity:.9
 /* the reading tools open over the picture and close again, so the picture keeps its size */
 .slides .tools{position:absolute;right:max(10px,2vw);bottom:calc(100% + 12px);width:min(620px,100vw - 20px);max-height:70dvh;overflow:auto;margin:0;padding:14px;background:var(--paper);border:4px solid var(--ink);border-radius:14px}
 #t-full{display:none;padding:6px 12px}.slides #t-full{display:inline-flex}#t-full svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}
-.full .top,.full .strip,.full .ribbon{display:none}.full .bar{transition:transform .25s}.full.quiet .bar{transform:translateY(105%)}.full.quiet.going{cursor:none}
-@media(max-height:480px){.going .strip{display:none}.slides .bar{padding-block:4px;border-top-width:3px}.slides .dock button{min-height:40px}.slides .words{padding-block:8px;gap:12px}.slides .line{padding-block:4px 6px}.slides .who{font-size:13px}}
+#t-shy{display:none}.slides #t-shy{display:inline-flex}.full .top,.full .ribbon{display:none}
+/* over a picture there is no stripe: only the buttons float, and the top stripe comes with the menu */
+.going .strip{display:none;position:fixed;inset:0 0 auto}.going.menu .strip{display:flex}
+.slides .bar{background:none;border:0;pointer-events:none;transition:opacity .25s,transform .25s}.slides .dock{justify-content:center}.slides .dock>*,.slides .tools{pointer-events:auto}.slides .dock button{box-shadow:0 2px 0 var(--ink)}
+.slides .phrase{position:absolute;inset:auto auto calc(100% + 6px) 50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);max-height:none;padding:6px 16px;background:var(--paper);border:3px solid var(--ink);border-radius:14px}.slides .phrase:not(:has(b)),.menu.slides .phrase{display:none}
+.quiet.going .bar{opacity:0;transform:translateY(105%)}.quiet.going .bar *{pointer-events:none}.quiet.going{cursor:none}
+@media(max-height:480px){.slides .bar{padding-block:4px}.slides .dock button{min-height:40px}.slides .words{padding-block:8px;gap:12px}.slides .line{padding-block:4px 6px}.slides .who{font-size:13px}}
 .class .line{max-width:min(100%,1300px)}.class .words{gap:22px}
 .art{position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none}.art svg{display:block;width:100%;height:100%}.line.later{visibility:hidden}
 .art .open,.art .shut,.art .talk .m0,.art .talk .m1{display:inline}.art .shut,.art .talk .m1{opacity:0}
-@media(max-width:760px){.slides .title.now{grid-template-columns:1fr;gap:16px;align-content:start;min-height:0}.slides .titlepic{order:-1;aspect-ratio:16/9;object-fit:cover}
-.slides .phrase{position:absolute;inset:auto 0 100%;padding:8px 14px;background:var(--paper);border-top:4px solid var(--ink);max-height:none}.slides .phrase:not(:has(b)){display:none}.slides .dock{justify-content:space-between}.slides #play{flex:1;width:auto}.slides #play span{display:inline}}
+@media(max-width:760px){.slides .title.now{grid-template-columns:1fr;gap:16px;align-content:start;min-height:0}.slides .titlepic{order:-1;aspect-ratio:16/9;object-fit:cover}}
 @media(prefers-reduced-motion:no-preference){
 .slides .panel.now{animation:turn .38s cubic-bezier(.2,.8,.3,1)}.slides .panel.now.back{animation-name:turnback}
 .slides .now .line{animation:pop .36s .16s cubic-bezier(.3,1.5,.5,1) backwards}.slides .now .line+.line{animation-delay:.42s}.slides .line.later{animation:none!important}
@@ -138,4 +142,4 @@ ruby{ruby-position:over}rt{font-size:max(13px,.46em);user-select:none;opacity:.9
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* syllabus lists on the teacher's page */
 details li { margin: .4em 0; } details li [lang] { font-size: 1.35em; }
-@media(max-width:480px){.slides #play span{display:none}}
+@media(max-width:600px){#t-more span{display:none}}

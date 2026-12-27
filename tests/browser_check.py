@@ -40,7 +40,7 @@ with sync_playwright() as p:
         g.evaluate("said.length = 0"); g.click("text=Play it again"); g.wait_for_timeout(3500); g.click("#play"); third = now()
         want = [t for x in packs[0]["lines"] for t in (x["en"], x["zh"])]; got = g.evaluate("said")
         assert len(got) > 4 and got == want[:len(got)] and third != first; g.wait_for_timeout(700); assert now() == third
-        g.click("#parts"); g.click(".v-scroll"); assert g.locator(".panel:visible").count() == pics
+        g.click("#t-more"); g.click("#parts"); g.click(".v-scroll"); assert g.locator(".panel:visible").count() == pics
         for pack in packs:
             g.evaluate("id => { location.hash = id }", pack["id"])
             g.wait_for_selector(f"#{pack['lines'][0]['id']}")
@@ -76,11 +76,13 @@ with sync_playwright() as p:
         # every picture fits the window: nothing scrolls, nothing is behind the controls, and turned pages show every line once
         g.evaluate("location.hash='home'"); g.wait_for_selector(".cover"); g.evaluate("location.hash='ch02'"); g.click(".v-slides"); g.wait_for_selector(".title.now"); g.emulate_media(reduced_motion="reduce")
         fits = """async () => { const bad = [], seen = []; for (;;) { const n = document.getElementById('next'); if (n.disabled) break; n.click(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const p = document.querySelector('.panel.now'); if (!p) continue;
-          const on = [...p.querySelectorAll('.line:not(.away)')], full = document.documentElement.classList.contains('full'), end = full ? innerHeight : document.getElementById('bar').getBoundingClientRect().top; seen.push(...on.map(l => l.id));
-          if (p.scrollHeight > p.clientHeight + 1 || document.documentElement.scrollHeight > innerHeight + 1 || on.at(-1).getBoundingClientRect().bottom > end - 60 || Math.abs(p.getBoundingClientRect().bottom - end) > 2) bad.push(on[0].id); } return { bad, seen }; }"""
+          const on = [...p.querySelectorAll('.line:not(.away)')], end = document.querySelector('.dock').getBoundingClientRect().top; seen.push(...on.map(l => l.id));
+          if (p.scrollHeight > p.clientHeight + 1 || document.documentElement.scrollHeight > innerHeight + 1 || on.at(-1).getBoundingClientRect().bottom > end - 40 || Math.abs(p.getBoundingClientRect().height - innerHeight) > 2) bad.push(on[0].id); } return { bad, seen }; }"""
         lines = [x["id"] for x in packs[1]["lines"]]
         r = g.evaluate(fits); assert r["bad"] == [] and r["seen"] == lines, r["bad"][:5]
-        g.click("#back"); g.click("#t-full"); g.wait_for_selector("html.full"); g.wait_for_selector("html.quiet", timeout=8000)
+        g.click("#back"); g.click("#t-full"); g.wait_for_selector("html.full"); g.wait_for_timeout(3200); assert g.locator("#play").is_visible() and not g.evaluate("document.documentElement.classList.contains('quiet')")
+        g.click("#t-more"); assert g.locator("#parts").is_visible(); g.click("#t-shy"); g.click("#t-more"); assert g.locator("#parts").is_hidden(); g.wait_for_selector("html.quiet", timeout=8000)
+        g.mouse.move(100, 200); g.wait_for_selector("html:not(.quiet)"); g.click("#t-more"); g.click("#t-shy"); g.click("#t-more")
         g.evaluate("location.hash='home'"); g.wait_for_selector(".cover"); assert not g.evaluate("document.documentElement.classList.contains('full')")
         g.evaluate("location.hash='ch02'"); g.wait_for_selector(".title.now"); g.click("#t-full"); r = g.evaluate(fits); assert r["bad"] == [] and r["seen"] == lines, r["bad"][:5]
         g.keyboard.press("f"); assert not g.evaluate("document.documentElement.classList.contains('full')")
