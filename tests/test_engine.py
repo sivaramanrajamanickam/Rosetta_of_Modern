@@ -165,6 +165,11 @@ def test_generator_corrects_once():
     assert out[0]["attempts"] == 2 and out[0]["score"] > 0
 
 
+def test_the_writer_is_told_the_facts():
+    text = generate.make_prompt(PLAN["scene"], BIBLE, CAST, "", ["budget"], [], STORY.state)
+    assert '"money.left": "90"' in text and "That small key has 1987 on it" in text
+
+
 # ---- package ----
 def test_build_writes_a_complete_package(tmp_path):
     build.build(tmp_path / "out", tmp_path / "site")

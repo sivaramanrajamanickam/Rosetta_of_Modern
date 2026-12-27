@@ -18,7 +18,7 @@ WEIGHTS = {"coverage": 20, "repetition": 15, "level": 15}
 NOT_SCORED = ["coherence beyond the declared facts", "translation accuracy", "natural language", "curriculum fit"]
 
 
-def make_prompt(scene, bible, characters, before, must, reuse):
+def make_prompt(scene, bible, characters, before, must, reuse, state):
     cast = "\n".join(f"- {w}: {characters[w]['name']} = {characters[w]['zh']}. {characters[w]['person']} Speech: {characters[w]['talk']}" for w in scene["cast"])
     return f"""Write one scene of a bilingual school novel for weak Form {bible['form']} pupils in Malaysia (CEFR A2).
 Book: {bible['title']['en']}. {bible['premise']}
@@ -27,7 +27,9 @@ People in the scene (use only these ids):
 {cast}
 Scene: day {scene['day']}, {scene['time']}, {bible['places'][scene['place']]}. Purpose: {scene['purpose']}
 What happens: {scene['events']}
-True before the scene: {json.dumps(scene['needs'])}. True after it: {json.dumps(scene['sets'])}.
+True now, never contradict it (money.left is in ringgit): {json.dumps({**state['facts'], **scene['needs']}, ensure_ascii=False)}
+Changed by this scene: {json.dumps(scene['sets'], ensure_ascii=False)}
+What each person knows before the scene. Nobody may speak about anything else: {json.dumps({w: [bible['knowledge'].get(k, k) for k in sorted(state['knows'].get(w, ()))] for w in scene['cast']})}
 The last lines before this scene:
 {before}
 Rules:
@@ -66,7 +68,9 @@ def judge(segments, scene, bible, state, must, reuse, targets):
         "repetition": sum(w in found for w in reuse) / max(1, len(reuse)),
         "level": sum(n <= limit for n in parts) / max(1, len(parts)),
     }
-    score = None if errors else round(sum(WEIGHTS[k] * v for k, v in metrics.items()) / sum(WEIGHTS.values()), 3)
+    if not reuse:
+        del metrics["repetition"]  # nothing was asked for, so nothing is measured
+    score = None if errors else round(sum(WEIGHTS[k] * v for k, v in metrics.items()) / sum(WEIGHTS[k] for k in metrics), 3)
     return {"score": score, "errors": errors, "metrics": {k: round(v, 3) for k, v in metrics.items()}, "not_scored": NOT_SCORED,
             "pinyin_to_check": warnings, "translation_to_check": coverage.translation_notes(chosen, segments, found)}
 
@@ -78,7 +82,7 @@ def line_text(s):
 def best_of(scene, chapter_no, bible, characters, targets, state, before, must, reuse, model, candidates):
     """Several versions of one scene, best first."""
     meaning = {t["word"]: "/".join(t["mandarin"]) for t in targets}
-    prompt = make_prompt(scene, bible, characters, before, [f"{w} ({meaning[w]})" if w in meaning else w for w in must], reuse)
+    prompt = make_prompt(scene, bible, characters, before, [f"{w} ({meaning[w]})" if w in meaning else w for w in must], reuse, state)
     out = []
     for _ in range(candidates):
         ask = prompt
