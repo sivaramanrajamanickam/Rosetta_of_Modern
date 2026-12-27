@@ -18,6 +18,10 @@ const wall = `<g ${ink}><rect x="420" y="90" width="900" height="370" rx="10" fi
 const counter = `<g ${ink}><rect x="860" y="690" width="620" height="210" fill="#b9814f"/><rect x="840" y="664" width="660" height="34" rx="6" fill="#d9a468"/></g>${key(960, 634, '#e6b93f', .5)}`;
 const ball = `<g ${ink}><circle cx="800" cy="826" r="42" fill="#fff"/><path d="M800 806l19 14-7 22h-24l-7-22z" fill="#2a2140" stroke="none"/><path d="M800 806v-22M819 820l21-7M812 842l13 18M788 842l-13 18M781 820l-21-7" stroke-width="4"/></g>`;
 const book2 = `<g ${ink}><rect x="752" y="480" width="84" height="106" rx="6" fill="#2f6fd0" transform="rotate(-6 794 533)"/><path d="M768 482l11 102" stroke="#fff" stroke-width="4"/></g>`;
+const book3 = book2.replace('<g ', '<g transform="translate(-210 0)" ');
+const drop = `<g ${ink}><ellipse cx="820" cy="850" rx="46" ry="13" fill="#e8b92c"/><path d="M806 846q12-6 24-2" stroke="#fff" fill="none"/></g>`;
+const can = `<g ${ink}><path d="M1204 588h70v62h-70z" fill="#c9503c"/><path d="M1204 588l22-22h26l22 22z" fill="#d98d4b"/><path d="M1228 566l-40-34" stroke-width="7"/></g>`;
+const board = `<g ${ink}><rect x="380" y="90" width="840" height="300" rx="8" fill="#2f5d50"/><path d="M800 120v240" stroke="#fff" stroke-width="4"/></g><g font-family="sans-serif" font-weight="700" font-size="58" text-anchor="middle" fill="#fff"><text x="590" y="180">FACT</text><text x="1010" y="180">GUESS</text></g><g font-family="sans-serif" font-size="34" text-anchor="middle" fill="#ffe9a8"><text x="590" y="250">oil by the door</text><text x="590" y="300">oil on the lock</text><text x="1010" y="250">He took it!</text></g>`;
 /* chapter-scene: [place, light, people, drawn in front, drawn behind the people] */
 const SCENES = {
   'ch01-sc01': ['corridor', 'morning', [who('jun', 430, 'shrug', 'worried'), who('aiman', 1150, 'walk', 'surprised', 1)], map],
@@ -29,7 +33,12 @@ const SCENES = {
   'ch02-sc02': ['store', 'day', [who('jun', 250, 'idle', 'worried'), who('kavi', 560, 'think', 'think'), who('salmah', 1030, 'point', 'happy', 1), who('aiman', 1340, 'cheer', 'laugh', 1)], envelope],
   'ch02-sc03': ['store', 'day', [who('jun', 210, 'idle', 'sad'), who('kavi', 460, 'hips', 'surprised'), who('aiman', 740, 'point', 'happy'), who('goh', 1200, 'hips', 'neutral', 1)], counter, wall],
   'ch02-sc04': ['store', 'day', [who('mei', 330, 'think', 'think'), who('goh', 700, 'shrug', 'sad'), who('din', 1330, 'idle', 'sad', 1)], box],
-  'ch02-sc05': ['field', 'evening', [who('jun', 520, 'idle', 'sad'), who('aiman', 1100, 'wave', 'happy', 1)], ball]
+  'ch02-sc05': ['field', 'evening', [who('jun', 520, 'idle', 'sad'), who('aiman', 1100, 'wave', 'happy', 1)], ball],
+  'ch03-sc01': ['store', 'morning', [who('jun', 300, 'idle', 'sad'), who('mei', 640, 'think', 'worried'), who('kavi', 980, 'hips', 'think'), who('aiman', 1320, 'shrug', 'surprised', 1)], ''],
+  'ch03-sc02': ['corridor', 'day', [who('jun', 230, 'idle', 'worried'), who('mei', 560, 'point', 'surprised'), who('din', 1330, 'idle', 'neutral', 1)], drop + can],
+  'ch03-sc03': ['classroom', 'day', [who('jun', 140, 'idle', 'sad'), who('salmah', 390, 'hips', 'neutral'), who('aiman', 1330, 'point', 'angry', 1)], '', board],
+  'ch03-sc04': ['store', 'evening', [who('jun', 420, 'idle', 'surprised'), who('din', 770, 'point', 'sad', 1)], box + book3],
+  'ch03-sc05': ['corridor', 'evening', [who('jun', 330, 'hold', 'sad'), who('mei', 660, 'idle', 'surprised', 1), who('kavi', 930, 'shrug', 'surprised', 1), who('aiman', 1330, 'walk', 'sad')], book3.replace('-210 0', '-464 -10')]
 };
 const out = path.join(__dirname, '..', 'site', 'art');
 for (const [id, [bg, time, cast, front, behind = '']] of Object.entries(SCENES)) {

@@ -56,7 +56,7 @@ function lineFaults(lines, x, bible) {
 async function askGemini(env, st, prompt) {
   const p = await provider(env, st); if (!p || p.name !== 'gemini') throw new Fault(409, 'The teacher must save a Gemini key on the teacher’s page first.'); let r;
   try { r = await fetch(`${env.TEST_AI_BASE || 'https://generativelanguage.googleapis.com'}/v1beta/models/${p.model}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': p.key }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 30000, temperature: .9, responseMimeType: 'application/json' } }), signal: AbortSignal.timeout(240000) }); } catch { throw new Fault(502, 'Gemini did not answer. Try again in a minute.'); }
-  if (!r.ok) throw new Fault(502, r.status === 429 ? 'Gemini says the limit is reached or the credit is used up.' : `Gemini refused the request (${r.status}).`);
+  if (!r.ok) throw new Fault(502, r.status === 429 || r.status === 402 ? 'Gemini says the limit is reached or the credit is used up.' : `Gemini refused the request (${r.status}).`);
   const d = await r.json(), used = (await st.get('usage')) || { requests: 0, tokens: 0 }; await st.set('usage', { requests: used.requests + 1, tokens: used.tokens + (d.usageMetadata?.totalTokenCount || 0) });
   return (d.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
 }

@@ -240,7 +240,7 @@ def test_a_plan_that_fits_the_story_passes_and_gets_every_weak_word():
 def test_a_plan_that_breaks_the_story_is_refused():
     p = outline()
     p["scenes"][0]["needs"] = {"box_1987.state": "open"}
-    p["scenes"][1]["uses"] = {"mei": ["k_key_1987"]}
+    p["scenes"][1]["uses"] = {"goh": ["k_key_1987"]}
     p["scenes"][2]["day"] = 1
     p["threads"]["answered"] = []
     p["new_words"] = [{"word": "zebra", "zh": "zebra"}]
@@ -279,7 +279,9 @@ def test_scenes_are_written_one_after_the_other():
     scenes, errors = next_chapter.write_scenes(STORY, plan, Replay([ok] * 4), 1, say=quiet)
     assert errors == [] and scenes["sc01"] == ["010|mei|[Hello]1.|[你好]1。"] and len(scenes) == 4
     assert next_chapter.split_scenes(next_chapter.join_scenes(scenes)) == scenes
-    part, errors = next_chapter.write_scenes(STORY, plan, Replay([ok, LEAK, LEAK]), 1, say=quiet)
+    kept = []
+    part, errors = next_chapter.write_scenes(STORY, plan, Replay([ok, LEAK, LEAK]), 1, say=quiet, save=lambda x: kept.append(dict(x)))
+    assert kept == [part]  # the first scene was saved before the second one failed
     assert "kavi speaks" in errors[0] and len(part) == 1
     # only the scene with a note is written again, and the writer sees the note
     asked = []

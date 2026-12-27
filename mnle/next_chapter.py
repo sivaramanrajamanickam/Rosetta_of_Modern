@@ -2,7 +2,7 @@
 
   python -m mnle.next_chapter words              which words must come back, and which new ones may join
   python -m mnle.next_chapter plan "your idea"   an outline that continues the story, checked against its facts
-  python -m mnle.next_chapter write              the scenes, each checked before the next one is written
+  python -m mnle.next_chapter write              the scenes that are still missing, each checked before the next one is written
   python -m mnle.next_chapter revise             sends scenes back to the writer with the editor's notes
   python -m mnle.next_chapter accept             puts the draft into the story (still a draft for the teacher)
 
@@ -174,9 +174,9 @@ def split_scenes(text):
     return {k: [x for x in v.strip().splitlines() if x] for k, v in zip(parts[1::2], parts[2::2])}
 
 
-def write_scenes(s, plan, model, candidates=2, say=print, old=None, notes=None):
+def write_scenes(s, plan, model, candidates=2, say=print, old=None, notes=None, save=lambda scenes: None):
     """Scene after scene. Each one starts from the facts and the last lines of the one before it.
-    With `old` and `notes`, only the scenes that have notes are written again."""
+    Scenes in `old` are kept, unless `notes` has something to change in them."""
     bible, state, targets = merged(s.bible, plan), copy.deepcopy(s.state), targets_with(s, plan)
     before, done, old, notes = s.before(), {}, old or {}, notes or {}
     for x in plan["scenes"]:
@@ -196,6 +196,7 @@ def write_scenes(s, plan, model, candidates=2, say=print, old=None, notes=None):
             say(f"{sid} {x['title']['en']}: {len(lines)} lines, {best['metrics']['coverage']:.0%} of its {len(x['words'])} words used, score {best['score']}")
         story.check_scene(x, segments, bible, state)
         done[sid] = lines
+        save({**old, **done})  # a scene that is written is never lost when a later one fails
         before = "\n".join(line_text(l) for l in segments[-12:])
     return done, []
 
@@ -263,6 +264,7 @@ def main():
         if errors:
             raise SystemExit("No outline passed the checks:\n" + "\n".join(errors))
         s.folder.mkdir(parents=True, exist_ok=True)
+        text_file.unlink(missing_ok=True)  # it belonged to the old plan
         plan_file.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
         show(plan)
         print(f"\nRead it, change {plan_file} if you like, then run: write")
@@ -272,12 +274,11 @@ def main():
     if errors:
         raise SystemExit("The outline does not fit the story:\n" + "\n".join(errors))
     if a.step in ("write", "revise"):
-        model, old, notes = PROVIDERS[a.provider](), None, None
+        model, notes = PROVIDERS[a.provider](), None
+        old = split_scenes(text_file.read_text(encoding="utf-8")) if text_file.exists() else {}
         if a.step == "revise":
-            old = split_scenes(text_file.read_text(encoding="utf-8"))
             notes = json.loads((s.folder / "review.json").read_text(encoding="utf-8"))
-        scenes, errors = write_scenes(s, plan, model, a.candidates, old=old, notes=notes)
-        text_file.write_text(join_scenes(scenes), encoding="utf-8")
+        scenes, errors = write_scenes(s, plan, model, a.candidates, old=old, notes=notes, save=lambda x: text_file.write_text(join_scenes(x), encoding="utf-8"))
         print(f"{model.name} {model.model}: {model.tokens} tokens. The draft is in {text_file}")
         if errors:
             raise SystemExit("Stopped, because no version of this scene passed:\n" + "\n".join(errors))

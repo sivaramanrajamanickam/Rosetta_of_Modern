@@ -71,7 +71,7 @@ async function testKey(env, S) {
   try { r = await fetch(url, { headers, signal: AbortSignal.timeout(20000) }); } catch { throw new Fault(502, `${P.label} did not answer. Try again in a minute.`); }
   await r.body?.cancel();
   if (r.ok) return { ok: true, message: `${P.label} accepted the key for ${p.model}.` };
-  throw new Fault(502, r.status === 404 ? `${P.label} does not have the model ${p.model}.` : r.status === 429 ? `${P.label} says the limit is reached or the credit is used up.` : `${P.label} refused the key.`);
+  throw new Fault(502, r.status === 404 ? `${P.label} does not have the model ${p.model}.` : r.status === 429 || r.status === 402 ? `${P.label} says the limit is reached or the credit is used up.` : `${P.label} refused the key.`);
 }
 
 /* ---------- chapters ---------- */

@@ -87,6 +87,12 @@ So the rule works only while the number of new words stays small enough. These a
 
 The next chapter is planned from the facts, the knowledge of each person and the open questions at the end of the last chapter. Code refuses a plan that needs a false fact, uses unknown knowledge, goes back in time, leaves a due question open or lacks a Mandarin meaning. Each scene is checked before the next is written.
 
+## Claude and Gemini
+
+Claude is the editor and Gemini is the writer. Code counts words, chooses the weak ones and checks facts, because a model is not reliable at that. Claude chooses the plot, reads for sense, voice and natural Mandarin, and keeps the rules. The prompts are in `content/prompts/` and are filled by Python (`mnle/generate.py`) and by the app (`worker/mcp.js`), so there is one text for both.
+
+The connector speaks the Model Context Protocol at a secret address. Only a fingerprint of the address is stored. Drafts made there stay in the database until `accept` has run all checks (pinyin, word counts, groups) on a computer. The teacher approves chapters; no tool can do that.
+
 ## Plan
 
 1. **Done**: data model, word lists, story bible, checks, generator, Chapter 1, reader, teacher page.

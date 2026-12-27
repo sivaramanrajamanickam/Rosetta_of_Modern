@@ -6,11 +6,13 @@ It is separate from English Quest Studio. It shares no code at run time, no data
 
 ## What works now
 
-- **Chapter 1, "A New Team"** (131 lines) and **Chapter 2, "The Budget"** (176 lines), in English, Mandarin and pinyin. They are drafts until the teacher approves them.
+- **Chapter 1, "A New Team"** (131 lines), **Chapter 2, "The Budget"** (176 lines) and **Chapter 3, "The Missing Notebook"** (176 lines), in English, Mandarin and pinyin. They are drafts until the teacher approves them.
 - **Word strength**: every taught word has a score from 0 to 100. The weakest words go into the plan of the next chapter first.
 - **Next chapter**: from the teacher's idea, the engine plans and writes a chapter that agrees with the story so far.
 - **Matching by meaning**: tap a phrase and the same meaning lights up in both languages, also when the word order changes or a phrase is split ("turn it off").
-- **Word lists**: 3,500 English and 5,000 Mandarin words with level, everyday rank and a suggested form.
+- **Word lists**: 3,500 English and 5,000 Mandarin words with level, everyday rank and a suggested form. Every word has a partner in the other list. Missing partners were added, so the files are longer. `data/pairs.csv` says which pairs the dictionary confirms and which ones a person should check.
+- **Claude directs, Gemini writes**: `content/rules.json` holds the rules that Gemini gets with every job. Claude chooses the plot, reads each scene, sends notes back and adds a rule when a mistake returns.
+- **Connector**: on the teacher's page, **Connect Claude** makes a private address. With it Claude can do all of this inside the app. It cannot approve a chapter for pupils.
 - **Checks written in code**: vocabulary counts, sentence length, pinyin against a dictionary, fixed Mandarin names, and story facts (who holds what, who knows what, time, who is present).
 - **Scene generator**: asks Gemini for several versions of a planned scene, rejects broken ones, asks once for corrections and ranks the rest. Its drafts never enter the story by themselves.
 - **App**: reader for phone, laptop and class screen; teacher sign-in, approval and AI key page.
@@ -39,6 +41,7 @@ export GEMINI_API_KEY=...
 venv/bin/python -m mnle.next_chapter words              # weak words that must return, and new words to choose from
 venv/bin/python -m mnle.next_chapter plan "your idea"   # an outline, checked against the story so far
 venv/bin/python -m mnle.next_chapter write              # the scenes, one after the other
+venv/bin/python -m mnle.next_chapter revise             # writes scenes again with the notes in review.json
 venv/bin/python -m mnle.next_chapter accept             # adds the draft to the story
 ```
 
@@ -61,7 +64,7 @@ GEMINI_API_KEY=... venv/bin/python -m mnle.generate content/plans/example-ch02-s
 
 | Folder | Holds |
 |---|---|
-| `content/` | The story: `bible.json`, `characters.json`, `ch01.txt`, `ch02.txt`, `targets.csv` |
+| `content/` | The story: `bible.json`, `characters.json`, `ch01.txt`, `ch02.txt`, `ch03.txt`, `targets.csv`, the writing rules and the prompts |
 | `data/` | Word lists, standards, dictionary, reviewed readings, `sources.json` |
 | `mnle/` | The engine (Python) |
 | `site/`, `worker/` | The app and its server |

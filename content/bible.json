@@ -114,6 +114,9 @@
   }
  },
  "knowledge": {
+  "k_din_took_it": "Pak Din took the notebook so that nobody would read Jun Wei's secret before Jun Wei could say it himself",
+  "k_din_silent": "In 1987 Pak Din knew something, stayed silent, and is still sorry about it",
+  "k_din_oils": "Pak Din is the person who still oils the lock of the box",
   "k_club_danger": "Room 9 becomes a storeroom unless the exhibition is good",
   "k_box": "There is a locked box from 1987 under the table in Room 9",
   "k_small_key": "Pak Din hid one small old key with his hand",
@@ -146,7 +149,8 @@
    "id": "t_notebook",
    "question": "Who took the notebook, and did they read what Jun Wei wrote?",
    "opened": "ch02-sc05",
-   "resolve_in": 3
+   "resolve_in": 3,
+   "resolved": "ch03"
   },
   {
    "id": "t_thanks",
@@ -159,19 +163,40 @@
    "id": "t_secret",
    "question": "When will the others learn that Jun Wei kept silent?",
    "opened": "ch02-sc03",
-   "resolve_in": 4
+   "resolve_in": 4,
+   "resolved": "ch03"
   },
   {
    "id": "t_oil",
    "question": "Who still looks after the lock?",
    "opened": "ch02-sc04",
-   "resolve_in": 4
+   "resolve_in": 4,
+   "resolved": "ch03"
   },
   {
    "id": "t_door",
    "question": "Who was at the door of Room 9?",
    "opened": "ch02-sc05",
-   "resolve_in": 3
+   "resolve_in": 3,
+   "resolved": "ch03"
+  },
+  {
+   "id": "t_1987",
+   "question": "What did Pak Din not say in 1987?",
+   "resolve_in": 4,
+   "opened": "ch03"
+  },
+  {
+   "id": "t_aiman",
+   "question": "Will Aiman trust Jun Wei again?",
+   "resolve_in": 4,
+   "opened": "ch03"
+  },
+  {
+   "id": "t_principal",
+   "question": "What does the principal know about 1987?",
+   "resolve_in": 5,
+   "opened": "ch03"
   }
  ],
  "chapters": [
@@ -694,8 +719,315 @@
     "en": "The Missing Notebook",
     "zh": "不见的笔记本"
    },
-   "status": "planned",
-   "aim": "Places, past events, evidence and questions. The notebook with the confession is gone."
+   "status": "draft",
+   "grammar": [
+    "Past simple"
+   ],
+   "standards": [],
+   "file": "ch03.txt",
+   "idea": "Mei Ling's notebook is missing and the club searches for it like detectives. The clues point to Pak Din. He was at the door, and he took the notebook to protect Jun Wei, not to hurt him. He gives it back to Jun Wei alone and says: a true thing must come from your own mouth. Jun Wei has to decide whether to tell the club. Plot chosen by Claude. Pak Din's reason: in 1987 he stayed silent himself.",
+   "scenes": [
+    {
+     "id": "sc01",
+     "title": {
+      "en": "The Empty Table",
+      "zh": "空空的桌子"
+     },
+     "day": 4,
+     "time": "07:15",
+     "place": "room_9",
+     "cast": [
+      "jun",
+      "mei",
+      "aiman",
+      "kavi"
+     ],
+     "purpose": "The notebook is missing. Only Jun Wei knows why that is dangerous.",
+     "events": "Jun Wei comes first and the table is empty. Mei Ling arrives. She is upset: the exhibition plans and everyone's ideas are in the notebook. Jun Wei knows that his confession is on its last page, and he argues with himself about it. Aiman looks in silly places, even in the fan. Kavitha asks questions like a reporter: who was the last person here? Jun Wei admits that he was here last evening and that the notebook was on the table then. He says that he heard a noise and saw the door move, but he does not say what he wrote. Mei Ling notices that he is hiding something and only says: tell me when you are ready. They decide to search for clues at break.",
+     "needs": {
+      "blue_notebook.holder": "unknown"
+     },
+     "introduces": [],
+     "sets": {
+      "blue_notebook.holder": "unknown",
+      "jun.told_about_door": "yes"
+     },
+     "learns": {
+      "mei": [
+       "k_notebook_gone"
+      ],
+      "aiman": [
+       "k_notebook_gone"
+      ],
+      "kavi": [
+       "k_notebook_gone"
+      ]
+     },
+     "uses": {
+      "jun": [
+       "k_notebook_gone"
+      ]
+     },
+     "words": [
+      "missing",
+      "search",
+      "lost",
+      "problem",
+      "strange",
+      "at once",
+      "pick up",
+      "choose",
+      "remember",
+      "look out",
+      "at the end of"
+     ],
+     "picture": {
+      "file": "art/ch03-sc01.svg",
+      "alt": "Room 9 in the morning. Mei Ling looks worried, Jun Wei looks down and Aiman searches."
+     }
+    },
+    {
+     "id": "sc02",
+     "title": {
+      "en": "One Drop of Oil",
+      "zh": "一滴油"
+     },
+     "day": 4,
+     "time": "10:20",
+     "place": "corridor",
+     "cast": [
+      "kavi",
+      "mei",
+      "aiman",
+      "jun",
+      "din"
+     ],
+     "purpose": "Good evidence leads to the right man, but for the wrong reason.",
+     "events": "At break they search the corridor outside Room 9. Aiman finds a sweet paper and calls it evidence. Mei Ling finds one small drop of oil on the floor by the door. She remembers the new oil on the lock of the box and compares the two: the same colour and the same smell. Kavitha says: the person who looks after the lock was at the door last night. Then the sound of keys comes down the corridor, Pak Din passes with his small oil can, says good morning and does not look at them. Now they all understand. Aiman wants to run after him at once. Jun Wei says that Pak Din is kind, but he cannot explain how he knows.",
+     "needs": {
+      "blue_notebook.holder": "unknown"
+     },
+     "introduces": [],
+     "sets": {
+      "blue_notebook.holder": "unknown",
+      "aiman.suspects_din": "yes"
+     },
+     "learns": {
+      "jun": [
+       "k_din_oils"
+      ],
+      "aiman": [
+       "k_din_oils"
+      ],
+      "mei": [
+       "k_din_oils"
+      ],
+      "kavi": [
+       "k_din_oils"
+      ]
+     },
+     "uses": {
+      "mei": [
+       "k_new_oil"
+      ],
+      "jun": [
+       "k_new_oil",
+       "k_key_1987"
+      ]
+     },
+     "words": [
+      "evidence",
+      "clue",
+      "suspect",
+      "reporter",
+      "interview",
+      "turn on",
+      "turn left",
+      "accident",
+      "in trouble",
+      "compare",
+      "at least"
+     ],
+     "picture": {
+      "file": "art/ch03-sc02.svg",
+      "alt": "In the corridor, Mei Ling points at a drop of oil on the floor. Pak Din comes with a small oil can."
+     }
+    },
+    {
+     "id": "sc03",
+     "title": {
+      "en": "Fact or Guess?",
+      "zh": "事实还是猜测？"
+     },
+     "day": 4,
+     "time": "14:30",
+     "place": "class_1a",
+     "cast": [
+      "salmah",
+      "aiman",
+      "mei",
+      "kavi",
+      "jun"
+     ],
+     "purpose": "Learn the difference between evidence and blame.",
+     "events": "Puan Salmah asks about the budget. Mei Ling reports: ninety ringgit left, eighty needed for photographs, paper and paint, so ten to spare. Aiman bursts out that the notebook is missing and that Pak Din took it. Puan Salmah draws two columns on the board, FACT and GUESS, and asks them to sort what they know. The oil is a fact. 'He took it' is a guess. She reminds Aiman what happened with the locksmith when he moved first. Aiman is hurt, because he was blamed for the forty ringgit. Jun Wei hears that and argues with himself. She asks them to talk to Pak Din politely tomorrow. Aiman says: tomorrow is too late, I will tell the principal today.",
+     "needs": {
+      "blue_notebook.holder": "unknown"
+     },
+     "introduces": [],
+     "sets": {
+      "aiman.plan": "tell the principal today"
+     },
+     "learns": {},
+     "uses": {
+      "salmah": [
+       "k_budget"
+      ],
+      "mei": [
+       "k_budget"
+      ],
+      "jun": [
+       "k_budget"
+      ],
+      "kavi": [
+       "k_din_oils"
+      ]
+     },
+     "words": [
+      "blame",
+      "budget",
+      "afford",
+      "price",
+      "cost",
+      "receipt",
+      "expensive",
+      "cheap",
+      "pay",
+      "spend",
+      "move first"
+     ],
+     "picture": {
+      "file": "art/ch03-sc03.svg",
+      "alt": "In the classroom, Puan Salmah has written FACT and GUESS. Aiman is angry."
+     }
+    },
+    {
+     "id": "sc04",
+     "title": {
+      "en": "Your Own Mouth",
+      "zh": "你自己的嘴"
+     },
+     "day": 4,
+     "time": "16:15",
+     "place": "room_9",
+     "cast": [
+      "din",
+      "jun"
+     ],
+     "purpose": "Pak Din gives the notebook back and shows Jun Wei what silence costs.",
+     "events": "Jun Wei goes to Room 9 alone. Pak Din is there, putting oil on the lock of the box. He takes the blue notebook out of his bag and holds it out. He saw Jun Wei write and came in after him. He took it so that nobody would read the page before Jun Wei could say it himself. Jun Wei asks if he is angry about the key. Pak Din is not angry. He says that a long time ago, in this room, he knew something and said nothing, and he is still sorry. He does not say what it was. He says: paper is good, but a friend needs your voice. Jun Wei tells him that Aiman is going to the principal now to blame him. Pak Din only smiles and says: then you have about five minutes.",
+     "needs": {
+      "blue_notebook.holder": "unknown"
+     },
+     "introduces": [],
+     "sets": {
+      "blue_notebook.holder": "jun"
+     },
+     "learns": {
+      "jun": [
+       "k_din_took_it",
+       "k_din_silent"
+      ]
+     },
+     "uses": {
+      "din": [
+       "k_jun_knows"
+      ],
+      "jun": [
+       "k_key_1987",
+       "k_din_oils"
+      ]
+     },
+     "words": [
+      "protect",
+      "alone",
+      "look after",
+      "for years",
+      "save",
+      "memory",
+      "warm",
+      "hold out",
+      "return",
+      "take your time",
+      "answer",
+      "say nothing"
+     ],
+     "picture": {
+      "file": "art/ch03-sc04.svg",
+      "alt": "Pak Din holds out the blue notebook to Jun Wei beside the box from 1987."
+     }
+    },
+    {
+     "id": "sc05",
+     "title": {
+      "en": "Five Minutes",
+      "zh": "五分钟"
+     },
+     "day": 4,
+     "time": "16:35",
+     "place": "corridor",
+     "cast": [
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "Jun Wei stops Aiman with his own voice.",
+     "events": "Jun Wei runs along the corridor. Aiman, Mei Ling and Kavitha are outside the principal's door, and Aiman's hand is up to knock. Jun Wei shouts Wait! It is the loudest word he has ever said in English. He holds up the blue notebook. They are happy, then confused: where was it? Who had it? He says that Pak Din had it, and that Pak Din is not a thief. Aiman asks why. Jun Wei wants to give them the last page to read, and thinks about it. Then he closes the notebook and says it with his own voice: Pak Din has the key to the box, and I knew it before we paid the locksmith. Silence. Kavitha says: forty ringgit. Aiman, who took the blame, says only: you knew? He walks away. Jun Wei stands with the notebook in his hands. Then the principal opens the door and asks who said 1987.",
+     "needs": {
+      "blue_notebook.holder": "jun"
+     },
+     "introduces": [],
+     "sets": {
+      "jun.secret": "told to the club",
+      "aiman.trusts_jun": "no"
+     },
+     "learns": {
+      "aiman": [
+       "k_key_1987"
+      ],
+      "mei": [
+       "k_key_1987"
+      ],
+      "kavi": [
+       "k_key_1987"
+      ]
+     },
+     "uses": {
+      "jun": [
+       "k_din_took_it",
+       "k_key_1987"
+      ]
+     },
+     "words": [
+      "at last",
+      "enough",
+      "strong",
+      "fault",
+      "left",
+      "all the time",
+      "by the way",
+      "never mind",
+      "chance",
+      "important",
+      "lie"
+     ],
+     "picture": {
+      "file": "art/ch03-sc05.svg",
+      "alt": "Jun Wei holds the notebook and shakes. Aiman turns away. Mei Ling and Kavitha are shocked."
+     }
+    }
+   ]
   },
   {
    "no": 4,
