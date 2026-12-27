@@ -55,10 +55,11 @@ GEMINI_API_KEY=... venv/bin/python -m mnle.generate content/plans/example-ch02-s
 
 ## Put it online (Cloudflare, free plan)
 
-1. In **Workers & Pages**, choose **Create application**, connect GitHub, pick this repository and press **Deploy**.
+1. In **Workers & Pages**, choose **Create application**, connect GitHub, pick this repository, keep the name `rosetta-of-modern` and press **Save and Deploy**. The database already exists. Later pushes to `main` go online by themselves.
 2. In the Worker's **Settings**, **Variables and Secrets**, add a **Secret** named `TEACHER_PASSWORD` with at least 10 characters. Do not reuse the studio's password.
 3. Open the Worker's address, press **Teacher** and sign in. Read Chapter 1, then approve it for pupils.
 4. Paste your AI key on the same page. Never put a key in this repository.
+5. Press **Connect Claude**, copy the address, and add it in Claude under **Settings**, **Connectors**, **Add custom connector**.
 
 ## Where things are
 

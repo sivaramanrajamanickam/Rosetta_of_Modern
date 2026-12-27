@@ -3,6 +3,6 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "site", "binding": "ASSETS", "run_worker_first": true },
-  "d1_databases": [{ "binding": "DB", "database_name": "rosetta-of-modern" }],
-  "observability": { "enabled": true }
+  "d1_databases": [{ "binding": "DB", "database_name": "rosetta-of-modern", "database_id": "520ae78b-f3ec-4598-9e43-87c9469475cb" }],
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }
