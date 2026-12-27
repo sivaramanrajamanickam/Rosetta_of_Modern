@@ -6,10 +6,11 @@ import worker from '../worker/index.js';
 
 const HOME = 'https://app.test', PASS = 'a-long-password';
 function world() {
-  const rows = new Map(), one = (sql, a) => ({
+  const rows = new Map(), when = new Map(), one = (sql, a) => ({
     bind: (...x) => one(sql, x),
     first: async () => rows.has(a[0]) ? { data: rows.get(a[0]) } : null,
-    run: async () => { if (/^INSERT/.test(sql)) rows.set(a[0], a[1]); if (/^DELETE/.test(sql)) rows.delete(a[0]); return {}; }
+    all: async () => ({ results: [...rows].filter(([k]) => k >= a[0] && k < a[1]).map(([k, data]) => ({ data, at: when.get(k) })) }),
+    run: async () => { if (/^INSERT/.test(sql)) { rows.set(a[0], a[1]); when.set(a[0], a[2]); } if (/^DELETE/.test(sql)) rows.delete(a[0]); return {}; }
   });
   const env = { TEACHER_PASSWORD: PASS, DB: { prepare: s => one(s, []) }, ASSETS: { fetch: async r => { try { return new Response(await readFile(new URL('../site' + new URL(r.url).pathname, import.meta.url))); } catch { return new Response('', { status: 404 }); } } } };
   let cookie = '';
@@ -112,4 +113,28 @@ test('the teacher can teach Gemini a rule, and pupils cannot see or change the r
   assert.deepEqual((await w.call('/api/next')).d.rules.at(-1), rule);
   assert.equal((await w.call('/api/rules', 'POST', { id: 'teacher-1', rule: '' })).status, 200);
   assert.equal((await w.call('/api/next')).d.rules.length, before.rules.length);
+});
+test('the teacher corrects a pair, and the next chapter is planned and written with it', async () => {
+  const w = world(), B = JSON.parse(await readFile(new URL('../site/chapters/next.json', import.meta.url)));
+  assert.equal((await w.call('/api/words')).status, 401); assert.equal((await w.call('/api/words/mine')).status, 401); assert.equal((await w.call('/chapters/words.json')).status, 401);
+  await w.signIn(); const D = (await w.call('/api/words')).d; assert.ok(D.en.length > 9000 && D.zh.length > 11000);
+  assert.equal((await w.call('/chapters/words.json')).status, 404);
+  const word = B.new_words.find(x => B.partners[x].split('/').length > 1), [old, ...rest] = B.partners[word].split('/'), save = (...changes) => w.call('/api/words/mine', 'POST', { changes });
+  const path = new URL((await w.call('/api/claude', 'POST', {})).d.url).pathname, use = async (name, args = {}) => (await w.call(path, 'POST', { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).d.result.content[0].text;
+  assert.ok((await use('next_chapter')).includes(`${word} (${B.partners[word]})`));
+  assert.equal((await save({ say: 'add', en: word, zh: '测试词', instead: { en: word, zh: old } }, { say: 'wrong', en: word, zh: old })).d.list.length, 2);
+  const plan = await use('next_chapter'); assert.ok(plan.includes(`${word} (${['测试词', ...rest].join('/')})`)); assert.ok(!plan.includes('{{'));
+  assert.equal(await use('word_corrections'), `say,english,mandarin,instead_english,instead_mandarin\nadd,${word},测试词,${word},${old}\nwrong,${word},${old},,\n`);
+  // a plan saved with the old meaning, and a word that the story already teaches
+  const taught = B.boosted[0], was = B.meaning[taught].split('/')[0]; await save({ say: 'add', en: taught, zh: '新义', instead: { en: taught, zh: was } }, { say: 'wrong', en: taught, zh: was });
+  const due = B.bible.threads.filter(t => !t.resolved && t.resolve_in <= B.chapter).map(t => t.id), scenes = [1, 2, 3, 4].map(i => ({ id: `sc0${i}`, title: { en: 'A', zh: '甲' }, day: B.state.clock[0] + 1, time: `1${i}:00`, place: 'room_9', cast: ['jun'], purpose: 'p', events: 'e', needs: {}, introduces: [], sets: {}, learns: {}, uses: {}, words: i === 1 ? [taught, word] : [] }));
+  assert.match(await use('save_plan', { plan: { title: { en: 'T', zh: '题' }, grammar: [], threads: { answered: due, opened: [] }, new_words: [{ word, zh: old }], scenes } }), /saved/);
+  await w.call('/api/provider', 'POST', { name: 'gemini', key: 'test-key-1234567890-wxyz' }); const real = globalThis.fetch; let asked;
+  globalThis.fetch = async (u, o) => { asked = JSON.parse(o.body).contents[0].parts[0].text; return Response.json({ candidates: [{ content: { parts: [{ text: '{"lines":["jun|[Yes]1.|[是]1。"]}' }] } }] }); };
+  try { await use('write_scene', { scene: 'sc01' }); } finally { globalThis.fetch = real; }
+  assert.ok(asked.includes(`${word} (测试词)`) && asked.includes(`${taught} (新义`), asked);
+  assert.equal(JSON.parse(await use('read_draft')).plan.new_words[0].zh, '测试词');
+  // wrong input is refused, and undo takes a correction away
+  for (const x of [{ say: 'add', en: 'a/b', zh: '好' }, { say: 'add', en: 'good', zh: 'hao' }, { say: 'approve', en: 'good', zh: '好' }, null]) assert.equal((await save(x)).status, 400);
+  assert.equal((await save({ say: 'clear', en: word, zh: old }, { say: 'clear', en: word, zh: '测试词' })).d.list.length, 2);
 });

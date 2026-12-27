@@ -297,7 +297,7 @@ async function deskSettings(page) {
   const out = el('button', { type: 'button', textContent: 'Sign out' }); out.onclick = async () => { await api('/api/logout', 'POST', {}); teacher = false; library = await api('/api/library'); location.hash = 'home'; };
   page.append(key, link, el('section', {}, out));
 }
-const TABS = [['Chapters', deskChapters], ['Words', deskWords], ['Rules for Gemini', deskRules], ['Settings', deskSettings]]; let tab = 0;
+const TABS = [['Chapters', deskChapters], ['Words', deskWords], ['Word bank', page => WORDBANK(page, { el, api, para, form, field })], ['Rules for Gemini', deskRules], ['Settings', deskSettings]]; let tab = 0;
 async function desk() {
   stop(); chapter = null; $('ribbon').hidden = true; $('bar').hidden = true; frame();
   if (!teacher) return void main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher sign-in' }), form([field('Password', el('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password' }))], 'Sign in', async d => { await api('/api/login', 'POST', d); teacher = true; library = await api('/api/library'); desk(); })));

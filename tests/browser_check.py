@@ -75,7 +75,7 @@ with sync_playwright() as p:
         assert said[:4] == [lines[0]["en"], lines[0]["zh"], lines[1]["en"], lines[1]["zh"]] and g.evaluate("lit") > 0
         # the teacher's side
         g.click("#teacherlink"); g.wait_for_selector(".chap")
-        for tab, seen in (("Words", ".strength"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
+        for tab, seen in (("Words", ".strength"), ("Word bank", ".wordrow"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
             g.click(f".tabs button:has-text('{tab}')"); g.wait_for_selector(seen); assert not g.evaluate(SIDEWAYS), tab
         g.click("a:has-text('See it as a pupil') >> nth=0"); g.wait_for_selector(".panel"); assert g.locator("#ribbon").is_visible()
         assert errors == [], errors

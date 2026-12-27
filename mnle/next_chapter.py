@@ -17,7 +17,7 @@ import re
 
 from wordfreq import zipf_frequency
 
-from . import coverage, curriculum, schedule, story
+from . import coverage, curriculum, pairs, schedule, story, wordbank
 from .build import ROOT, build, process
 from .generate import best_of, line_text
 from .markup import parse_line
@@ -32,7 +32,7 @@ class Story:
 
     def __init__(self):
         self.bible, self.characters, self.targets = story.load_bible(), story.load_characters(), coverage.load_targets()
-        self.state, history, self.segments, self.no, self.last = None, {}, [], 0, None
+        self.state, history, self.segments, self.no, self.last, self.zh_words = None, {}, [], 0, None, set()
         for chapter in self.bible["chapters"]:
             if "file" not in chapter:
                 continue
@@ -42,6 +42,7 @@ class Story:
             self.state, self.no, self.last = r["state"], chapter["no"], r
             history[chapter["no"]] = r["found"]
             self.segments += r["segments"]
+            self.zh_words |= {t["text"] for i in r["info"].values() for t in i["zh"]}
         self.next = self.no + 1
         self.scores = schedule.scores(self.targets, history, self.no, lambda w: zipf_frequency(w, "en"))
         words = schedule.master()
@@ -59,12 +60,14 @@ class Story:
 def write_brief(site):
     """Everything that Claude needs to direct the next chapter from inside the app: teacher only, never sent to pupils."""
     s = Story()
-    meaning = {t["word"]: "/".join(t["mandarin"]) for t in s.targets}
+    changes = pairs.corrections()
+    meaning = {t["word"]: "/".join(pairs.corrected(t["mandarin"], "english", t["word"], changes, replace_only=True)) for t in s.targets}
     state = {"facts": s.state["facts"], "knows": {w: sorted(k) for w, k in s.state["knows"].items()}, "objects": sorted(s.state["objects"]), "clock": list(s.state["clock"])}
-    brief = {"chapter": s.next, "plan_prompt": plan_prompt(s, "{{idea}}", rules="{{rules}}"), "write_prompt": (story.CONTENT / "prompts" / "write.txt").read_text(encoding="utf-8"),
+    brief = {"chapter": s.next, "plan_prompt": plan_prompt(s, "{{idea}}", rules="{{rules}}", pool="{{new_words}}"), "write_prompt": (story.CONTENT / "prompts" / "write.txt").read_text(encoding="utf-8"),
              "rules": json.loads((story.CONTENT / "rules.json").read_text(encoding="utf-8"))["rules"], "bible": s.bible, "characters": {w: s.characters[w] for w in s.bible["characters"]},
-             "state": state, "before": s.before(), "boosted": s.boosted, "new_words": s.pool, "new_words_to_choose": schedule.room(s.scores), "meaning": meaning, "scenes": SCENES, "syllabus": s.syllabus}
+             "state": state, "before": s.before(), "boosted": s.boosted, "new_words": s.pool, "partners": {w: s.partner.get(w, "") for w in s.pool}, "new_words_to_choose": schedule.room(s.scores), "meaning": meaning, "scenes": SCENES, "syllabus": s.syllabus}
     (site / "chapters" / "next.json").write_text(json.dumps(brief, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    wordbank.write(site, s)
 
 
 def merged(bible, plan):
@@ -82,7 +85,7 @@ def sayings_note(s):
             + " ".join(f"{x['zh']} ({x['meaning']})" for x in s.syllabus["sayings"]) + "\n")
 
 
-def plan_prompt(s, idea, rules=None):
+def plan_prompt(s, idea, rules=None, pool=None):
     b, c = s.bible, s.characters
     aim = next((x.get("aim", "") for x in b["chapters"] if x["no"] == s.next), "")
     told = "\n".join(f"- Chapter {ch['no']} {x['id']} (day {x['day']}, {x['time']}): {x['title']['en']}. {x['purpose']}" for ch in b["chapters"] if "file" in ch for x in ch["scenes"])
@@ -108,7 +111,7 @@ The story clock is at day {s.state['clock'][0]}, {s.state['clock'][1]}. Each sce
 Open questions:
 {open_threads}
 Words that pupils have not met often enough. Give every one of them to the scene where it fits best: {', '.join(s.boosted)}
-New words. Choose {schedule.room(s.scores)} that fit the idea, with one of the Mandarin meanings that are shown: {', '.join(f'{w} ({s.partner[w]})' if s.partner.get(w) else w for w in s.pool)}
+New words. Choose {schedule.room(s.scores)} that fit the idea, with one of the Mandarin meanings that are shown: {pool or ', '.join(f'{w} ({s.partner[w]})' if s.partner.get(w) else w for w in s.pool)}
 Themes of the English syllabus: {'; '.join(s.syllabus['themes']['en'])}. Themes of the Mandarin syllabus: {'; '.join(s.syllabus['themes']['zh'])}. Let the chapter touch one or two of them through what happens. Nobody gives a lesson about a theme.
 {sayings_note(s)}{rules or story.rules('plan')}
 {SCENES[0]} to {SCENES[1]} scenes. Each scene is caused by an earlier one and changes something. People act on what they want and know. No coincidences, no sudden new people. Real feelings and some humour. End with a question that makes pupils want the next chapter. Fit for school.

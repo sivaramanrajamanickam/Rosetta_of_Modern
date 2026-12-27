@@ -63,6 +63,18 @@ An example of the last row: in a trial, Gemini put the 1987 box in the storeroom
 
 Is 3,000 enough? Nation (2006) found that the first 3,000 word families and proper names cover about 96% of conversation, and 4,000 cover about 95% of newspapers. A family is wider than a word: *use, useful, user* are one family. So 3,000 is right for daily talk, and reading for Form 5 needs more.
 
+## Word bank
+
+`mnle/wordbank.py` writes both lists, the partners and what the story has taught into `site/chapters/words.json`, which only the teacher can open. The browser searches it. Each correction is one row in the app's database (`worker/words.js`): a pair is right, wrong or added, and an added pair can stand in the place of another.
+
+| Where a correction works | How |
+|---|---|
+| The plan and the scenes made in the app | At once. `next_chapter`, `write_scene` and `read_draft` put the corrections on top of the lists |
+| The files in `data/` | `word_corrections` gives them as `data/corrections.csv`, and `python -m mnle.pairs` applies them on every run |
+| Finished chapters | Never. A corrected meaning of a taught word is added to `targets.csv`, and the old one stays, because the chapters use it |
+
+A word to teach cannot lose its last partner. A word that was only there as the partner of a removed pair leaves the list.
+
 ## Curriculum
 
 Form 1 follows the Kurikulum Persekolahan 2027, not KSSM: its themes are health and well-being, peace and justice, financial literacy and road safety. Forms 2 to 5 follow KSSM. The standards and their page numbers were copied from the studio, which read them from the official PDFs.

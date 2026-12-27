@@ -17,11 +17,12 @@ def main(cids):
     # the teacher's page works here too, but it can only be looked at
     answers = {"/api/library": index, "/api/provider": {"provider": None}, "/api/me": {"teacher": True, "claude": False},
                "/api/next": {"chapter": nxt["chapter"], "rules": nxt["rules"], "new_words_to_choose": nxt["new_words_to_choose"], "syllabus": nxt["syllabus"], "write_prompt": nxt["write_prompt"], "usage": {"requests": 0, "tokens": 0}, "draft": None},
+               "/api/words": read("words.json"), "/api/words/mine": {"list": []},
                **{f"/chapters/{k}.json": v for k, v in chapters.items()}, **{f"/chapters/{k}.report.json": read(f"{k}.report.json") for k in chapters}}
     data = json.dumps({"library": index, "chapters": chapters, "answers": answers}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = (site / "index.html").read_text(encoding="utf-8")
     css = (site / "app.css").read_text(encoding="utf-8")
-    js = {name: (site / f"{name}.js").read_text(encoding="utf-8") for name in ("studio-art", "comic", "app")}
+    js = {name: (site / f"{name}.js").read_text(encoding="utf-8") for name in ("studio-art", "comic", "wordbank", "app")}
     html = re.sub(r'<link rel="stylesheet" href="app\.css">', lambda _: f"<style>\n{css}</style>", html)
     html = re.sub(r'<script src="([a-z-]+)\.js"></script>', lambda m: (f"<script>globalThis.PREVIEW={data}</script>\n" if m[1] == "studio-art" else "") + f"<script>\n{js[m[1]]}</script>", html)
     out = ROOT / "build" / "preview.html"

@@ -2,6 +2,7 @@
    Teacher: signed cookie after the password. Pupils: approved chapters only, no sign-in, nothing they do is sent here.
    The key is stored the way English Quest Studio does it: locked with the teacher password and never sent back. */
 import { mcp, nextJob, saveRule } from './mcp.js';
+import { corrections, saveCorrections } from './words.js';
 const PROVIDERS = {
   gemini: { label: 'Gemini', model: 'gemini-3.8-flash', test: (p, base) => [`${base || 'https://generativelanguage.googleapis.com'}/v1beta/models/${p.model}`, { 'x-goog-api-key': p.key }] },
   claude: { label: 'Claude API', model: 'claude-sonnet-5-6', test: (p, base) => [`${base || 'https://api.anthropic.com'}/v1/models/${p.model}`, { 'x-api-key': p.key, 'anthropic-version': '2023-06-01' }] }
@@ -25,6 +26,7 @@ const ready = env => made ||= env.DB.prepare('CREATE TABLE IF NOT EXISTS docs (p
 const store = env => ({
   async get(p) { const r = await env.DB.prepare('SELECT data FROM docs WHERE path = ?').bind(p).first(); return r && JSON.parse(r.data); },
   set(p, d) { return env.DB.prepare('INSERT INTO docs (path, data, at) VALUES (?1, ?2, ?3) ON CONFLICT(path) DO UPDATE SET data = ?2, at = ?3').bind(p, JSON.stringify(d), Date.now()).run(); },
+  async list(from) { return (await env.DB.prepare('SELECT data, at FROM docs WHERE path >= ?1 AND path < ?2').bind(from, from + '\uffff').all()).results.map(r => ({ data: JSON.parse(r.data), at: r.at })); },
   del(p) { return env.DB.prepare('DELETE FROM docs WHERE path = ?').bind(p).run(); }
 });
 async function body(req) {
@@ -118,6 +120,10 @@ async function route(req, env) {
   if (p === '/api/claude' && M === 'DELETE') { await S.del('meta/mcp'); return json({ ok: true }); }
   if (p === '/api/next' && M === 'GET') return json(await nextJob(env, req, S));
   if (p === '/api/rules' && M === 'POST') return json(await saveRule(env, req, S, await body(req)));
+  /* The Word bank: the lists as they were built, and the teacher's corrections, which the page puts on top. */
+  if (p === '/api/words' && M === 'GET') { const r = await asset(env, req, '/chapters/words.json'); if (!r.ok) throw new Fault(404, 'The word lists are not built yet.'); return new Response(r.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SAFE } }); }
+  if (p === '/api/words/mine' && M === 'GET') return json({ list: await corrections(S) });
+  if (p === '/api/words/mine' && M === 'POST') return json(await saveCorrections(S, await body(req)));
   if (p === '/api/approve' && M === 'POST') {
     const b = await body(req), c = /^ch\d{2}$/.test(b.id) && await chapter(env, req, b.id); if (!c) throw new Fault(404, 'That chapter was not found.');
     if (!b.on) { await S.del('approved/' + c.id); return json({ approved: false }); }
