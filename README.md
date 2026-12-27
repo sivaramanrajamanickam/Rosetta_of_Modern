@@ -18,12 +18,13 @@ It is separate from English Quest Studio. It shares nothing at run time, no data
 - **Scene generator**: asks Gemini for several versions of a planned scene, rejects broken ones, asks once for corrections and ranks the rest. Its drafts never enter the story by themselves.
 - **Comic**: every line is a comic panel in the studio's style, drawn by the app itself from `chNN.comic.txt` (who, where, which face, how close). No picture files and no AI cost. A chapter without a picture script still gets panels.
 - **App**: home page, comic or text view, matched words in one colour across English, Mandarin and pinyin, separate text sizes for English and Chinese, reading aloud line by line, and self-test. A chapter opens as slides: Play reads each line, moves the people and turns the pages by itself; arrows, taps and swipes turn them by hand. Each picture fits the window without scrolling: the words shrink a little, and if they still do not fit, the lines come one after the other over the same picture. Only the buttons float over the picture; "Hide buttons" in the menu makes them go away until the mouse moves or the middle is tapped. Scroll view and a larger class screen are one tap away.
+- **Practice and review**: after a chapter, questions about the story and tasks for six new words at a time (meaning, listening, writing the word, sentence order), a speaking task and a writing task. Each word then returns on its own day for each pupil (FSRS-6). No names and no accounts: progress stays on the device, or moves to another one with a practice code. The teacher sees the class together. No AI cost.
 - **Teacher's desk**: see a chapter exactly as a pupil does, approve it, the word plan with every strength, the rules for Gemini, the AI key and the Claude connection.
 
 ## Not built yet
 
 - Recorded voices. **The app reads with the device's own voice for now.** A word lights up while it is read only if that voice reports its position.
-- Editing a chapter in the browser, starting the next chapter from the browser (it runs on a computer for now), pupil quizzes and spaced repetition, offline use, Malay.
+- Editing a chapter in the browser, starting the next chapter from the browser (it runs on a computer for now), marks or advice for speaking and writing, lower word strength from pupils' wrong answers, offline use, Malay.
 - The comparison of a genetic algorithm with simpler search (Milestone 3).
 
 ## Use it on a computer
@@ -48,7 +49,7 @@ venv/bin/python -m mnle.next_chapter revise             # writes scenes again wi
 venv/bin/python -m mnle.next_chapter accept             # adds the draft to the story
 ```
 
-Read the outline before `write`, and the scenes before `accept`. `accept` checks everything again and takes the chapter back out if one check fails. A person still has to read the plot and the Mandarin. The new chapter gets simple panels at once. For better ones, write `content/chNN.comic.txt` (the format is at the top of `ch01.comic.txt`). New places and objects are drawn in `site/comic.js`. `node tools/take_art.cjs <studio folder>` copies the characters again after a change in the studio.
+Read the outline before `write`, and the scenes before `accept`. `accept` checks everything again and takes the chapter back out if one check fails. A person still has to read the plot and the Mandarin. The new chapter gets simple panels at once. For better ones, write `content/chNN.comic.txt` (the format is at the top of `ch01.comic.txt`). Write the questions in `content/chNN.quiz.txt` (the format is at the top of `ch01.quiz.txt`); without this file the chapter has word tasks only. New places and objects are drawn in `site/comic.js`. `node tools/take_art.cjs <studio folder>` copies the characters again after a change in the studio.
 
 Write new versions of one scene (this uses your Gemini credit):
 
@@ -68,7 +69,7 @@ GEMINI_API_KEY=... venv/bin/python -m mnle.generate content/plans/example-ch02-s
 
 | Folder | Holds |
 |---|---|
-| `content/` | The story: `bible.json`, `characters.json`, the chapters `chNN.txt`, their pictures `chNN.comic.txt`, `targets.csv`, the writing rules and the prompts |
+| `content/` | The story: `bible.json`, `characters.json`, the chapters `chNN.txt`, their pictures `chNN.comic.txt`, their questions `chNN.quiz.txt`, `targets.csv`, the writing rules and the prompts |
 | `data/` | Word lists, standards, dictionary, reviewed readings, `sources.json` |
 | `mnle/` | The engine (Python) |
 | `site/`, `worker/` | The app and its server |

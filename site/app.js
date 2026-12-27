@@ -186,7 +186,7 @@ async function openChapter(id) {
   chapter.scenes.forEach((s, i) => jumps.append(el('a', { className: 'btn', href: `#${chapter.id}-${s.id}`, textContent: `${i + 1}. ${s.title.en}` }))); head.append(jumps); jumps.addEventListener('click', e => { const a = e.target.closest('a'), n = a && $(a.getAttribute('href').slice(1)); if (n && one()) { e.preventDefault(); show(n.closest('.panel') || n.querySelector('.panel')); } });
   const list = library.chapters, at = list.findIndex(c => c.id === id), others = el('nav', { className: 'jumps chapters' }); others.setAttribute('aria-label', 'Chapters');
   for (const [c, label] of [[list[at - 1], 'Back to'], [list[at + 1], 'Next,']]) if (c) others.append(el('a', { className: 'btn' + (label === 'Next,' ? ' go' : ''), href: '#' + c.id, textContent: `${label} Chapter ${c.no}: ${c.title.en}` }));
-  const again = el('button', { type: 'button', textContent: 'Play it again' }); again.onclick = () => $('playall').click(); others.append(again, el('a', { className: 'btn', href: '#home', textContent: 'All chapters' }));
+  const again = el('button', { type: 'button', textContent: 'Play it again' }); again.onclick = () => $('playall').click(); others.prepend(el('a', { className: 'btn go', href: '#practise-' + id, textContent: 'Practise this chapter' })); others.append(again, el('a', { className: 'btn', href: '#home', textContent: 'All chapters' }));
   const fin = el('section', { className: 'fin' }, el('h2', { textContent: `The end of Chapter ${chapter.no}` }), others);
   const scenes = chapter.scenes.map((s, i) => {
     const lines = chapter.lines.filter(l => l.scene === s.id), hear = el('button', { type: 'button', textContent: 'Read this part to me' }); hear.onclick = () => readOn(chapter.lines.indexOf(lines[0]));
@@ -217,6 +217,7 @@ function home() {
     el('div', { className: 'name' }, el('h1', { textContent: library.book.en }), el('h2', { lang: 'zh-Hans', textContent: library.book.zh }), el('p', { textContent: first ? 'Four friends, one locked box and a secret from 1987. Read it in English and Mandarin.' : 'Four friends, one locked box and a secret from 1987. Your teacher will open Chapter 1 soon.' }),
       first ? el('div', { className: 'row' }, el('a', { className: 'btn go', href: '#' + (now ? at.line : first.id), textContent: now ? 'Continue reading' : 'Start reading' })) : null),
     pic(COVER[0], 'c1', 'Kavitha, Jun Wei, Mei Ling and Aiman in Room 9'), pic(COVER[1], 'c2', 'Jun Wei looks at an old locksmith in front of a wall of keys'), pic(COVER[2], 'c3', 'An old key with the number 1987')),
+    ...[PRACTICE.card()].filter(Boolean),
     ...(list.length ? [el('h2', { className: 'head', textContent: 'Chapters' }), el('div', { className: 'cards' }, ...list.map(c => el('a', { className: 'card', href: '#' + c.id }, el('img', { src: thumb(c), alt: '' }), el('div', {}, el('small', { textContent: `Chapter ${c.no}${teacher && !c.approved ? ', draft' : ''}` }), el('h3', {}, c.title.en, el('span', { lang: 'zh-Hans', textContent: c.title.zh }))))))] : []),
     el('h2', { className: 'head', textContent: 'The people' }), el('div', { className: 'crew' }, ...['jun', 'mei', 'aiman', 'kavi', 'salmah', 'din'].map(k => { const c = BQ.PEOPLE[k]; return el('figure', {}, el('img', { src: COMIC.face(k, { jun: 'worried', aiman: 'laugh', kavi: 'think', din: 'neutral' }[k] || 'happy'), alt: '' }), el('b', { textContent: c.name }), el('span', { lang: 'zh-Hans', textContent: c.zh }), c.role); }))));
 }
@@ -333,7 +334,7 @@ async function deskSettings(page) {
   const out = el('button', { type: 'button', textContent: 'Sign out' }); out.onclick = async () => { await api('/api/logout', 'POST', {}); teacher = false; library = await api('/api/library'); location.hash = 'home'; };
   page.append(key, link, el('section', {}, out));
 }
-const TABS = [['Chapters', deskChapters], ['Words', deskWords], ['Rules for Gemini', deskRules], ['Settings', deskSettings]]; let tab = 0;
+const TABS = [['Chapters', deskChapters], ['Words', deskWords], ['Practice', PRACTICE.desk], ['Rules for Gemini', deskRules], ['Settings', deskSettings]]; let tab = 0;
 async function desk() {
   stop(); chapter = null; $('ribbon').hidden = true; $('bar').hidden = true; frame();
   if (!teacher) return void main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher sign-in' }), form([field('Password', el('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password' }))], 'Sign in', async d => { await api('/api/login', 'POST', d); teacher = true; library = await api('/api/library'); desk(); })));
@@ -343,10 +344,14 @@ async function desk() {
   main.replaceChildren(el('div', { className: 'desk' }, el('h1', { textContent: 'Teacher’s desk' }), tabs, body));
 }
 
+/* ---------- practice.js uses these ---------- */
+globalThis.APP = { el, api, mem, say, text, main, library: () => library };
 /* ---------- start ---------- */
 async function route() {
   const at = location.hash.slice(1), id = /^ch\d+/.exec(at)?.[0];
+  PRACTICE.leave();
   try {
+    if (PRACTICE.is(at)) { stop(); chapter = null; ribbon(); $('bar').hidden = true; frame(); main.replaceChildren(el('p', { className: 'wait', textContent: 'One moment…' })); return await PRACTICE.open(at); }
     if (at === 'teacher') { await desk(); return scrollTo({ top: 0, behavior: 'instant' }); }
     if (!id || !library.chapters.some(c => c.id === id)) { home(); return scrollTo({ top: 0, behavior: 'instant' }); }
     if (!chapter || chapter.id !== id) await openChapter(id);

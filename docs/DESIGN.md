@@ -37,7 +37,7 @@ Content is made, checked, approved and delivered in separate steps. Each one can
 
 `mnle/schema.sql`: source, standard, lexeme, target, character, chapter, scene, segment, token, alignment, exposure, flag. `segment.ms` is ready for Malay.
 
-Later tables: `audio` (segment version, voice, file, word timings) in Milestone 2; `candidate` and `score` in Milestone 3; `learner` (nickname only), `review` and `card` (FSRS values for each skill) in Milestone 4.
+Later tables: `audio` (segment version, voice, file, word timings) in Milestone 2; `candidate` and `score` in Milestone 3; practice progress is one record for each practice code in the Worker's table.
 
 The Worker has its own small table for approvals and the locked key.
 
@@ -95,14 +95,24 @@ Claude is the editor and Gemini is the writer. Code counts words, chooses the we
 
 The connector speaks the Model Context Protocol at a secret address. Only a fingerprint of the address is stored. Drafts made there stay in the database until `accept` has run all checks (pinyin, word counts, groups) on a computer. The teacher approves chapters; no tool can do that.
 
+## Practice and review
+
+The word tasks are made in the browser from the chapter (`site/practice.js`), so they cost nothing. The questions about the story are written by hand and belong to the approved version: a changed question closes the chapter until it is approved again.
+
+`site/memory.js` plans the reviews with FSRS-6 and its published starting values, aiming at 90% remembered. Each word has three cards: reading, listening, and writing the word. The first answer of a day decides; repeats on the same day are practice and move nothing, except that missing a known word counts. Tapping and listening in the story never count. **Weak**: the last answer was wrong in a skill. **Strong**: written from memory on two different days, with nothing weak. Two answers never stand together when one Mandarin meaning contains the other (借 and 借给); such words are asked in a sentence.
+
+Speaking is recorded on the device, never sent and never marked. For writing, code checks words, sentences, capitals and end marks, and says that it cannot judge more.
+
+**Privacy**: progress stays on the device. A pupil who makes a practice code also saves it in the database (`worker/progress.js`): words, chapters and numbers only, rebuilt field by field so that no name or text can get in. Only a fingerprint of the code is stored, and a copy unused for 400 days is removed when somebody makes a new code. The teacher sees sums for the class, never one pupil.
+
 ## Plan
 
 1. **Done**: data model, word lists, story bible, checks, generator, Chapter 1, reader, teacher page.
 2. Recorded audio by sentence with real word timings; highlighting while it plays.
 3. More chapters, repetition across chapters, search comparison.
-4. Quizzes, spaced repetition, editing in the browser, offline chapters.
+4. Quizzes and spaced repetition (**done**), editing in the browser, offline chapters.
 5. 300, 1,000, then 3,000 target words. Then Malay.
 
 ## Tests
 
-Engine: `tests/test_engine.py`. Server: `tests/worker.test.mjs`. Browser at 360 and 1366 pixels: `tests/browser_check.py` (needs `playwright` and Chrome).
+Engine: `tests/test_engine.py`. Server: `tests/worker.test.mjs`. Review schedule: `tests/memory.test.mjs`. Browser at 360 and 1366 pixels: `tests/browser_check.py` (needs `playwright` and Chrome).
