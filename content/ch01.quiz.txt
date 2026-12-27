@@ -1,0 +1,13 @@
+# Practice after the chapter. One item in each line:
+#   ask|lines that prove the answer|question|right answer|wrong|wrong|wrong      (the app mixes the answers)
+#   say|lines to read aloud
+#   write|words to use|task
+# The word tasks are made by the app from targets.csv, so they are not written here.
+ask|sc01-050|What is Jun Wei looking for at the start?|His classroom|The football field|The bus stop|Room 9
+ask|sc02-170|Why does the old fan make a strange noise?|One screw is loose.|It is full of water.|The plug is broken.|Somebody kicked it.
+ask|sc03-100|How does Mei Ling know that Jun Wei repaired the fan?|She sees dust on his fingers and a coin in his hand.|She was sitting in his classroom.|She heard the fan stop.|Aiman told her.
+ask|sc03-260|What must the club do to keep Room 9?|Organise a good exhibition|Repair every fan in the school|Win a football match|Pay for a new storeroom
+ask|sc04-200|What happens when Pak Din looks at the box?|His smile disappears.|He laughs loudly.|He opens it.|He asks for the key.
+ask|sc05-220,sc05-230|What does Jun Wei remember at the end?|Pak Din's small key has the number 1987 on it.|The box belongs to Mei Ling.|He left his map in the corridor.|The principal has the key.
+say|sc04-060,sc04-140,sc04-170
+write|new,afraid,kind|Write three sentences about your first day in a new place. How did you feel? Who helped you?

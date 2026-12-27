@@ -1,0 +1,9 @@
+# The format is explained at the top of ch01.quiz.txt.
+ask|sc02-090|What is a budget?|A plan for money|A bag for money|A list of pupils|A letter from the principal
+ask|sc03-060,sc03-090|Why do they choose the boards from the second shop?|They are cheaper and stronger.|They are prettier.|The first shop is closed.|Uncle Goh sells them.
+ask|sc04-110|Why does Uncle Goh not open the box?|It needs its own key.|He left his bag at the shop.|He is too tired.|Mei Ling already opened it.
+ask|sc04-120,sc04-130|What does the clean lock tell them?|Somebody still looks after the box.|The box is new.|The box is empty.|Uncle Goh made the box.
+ask|sc05-180,sc05-200|Jun Wei cannot say his secret. What does he do?|He writes it in the blue notebook.|He tells Aiman on the football field.|He hides the small key.|He tells his mother.
+ask|sc05-280|What is wrong the next morning?|The notebook is gone.|The box is open.|The money is gone.|Room 9 is locked.
+say|sc02-100,sc03-090,sc04-210
+write|budget,need,cheap|You have RM50 for a class party. Write three sentences to a friend about your plan.

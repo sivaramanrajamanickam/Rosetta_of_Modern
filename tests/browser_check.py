@@ -73,10 +73,36 @@ with sync_playwright() as p:
         g.evaluate("said.length = 0"); g.click(".scene header button >> nth=0"); g.wait_for_timeout(1500); g.click("#play")
         said = g.evaluate("said"); lines = packs[-1]["lines"]
         assert said[:4] == [lines[0]["en"], lines[0]["zh"], lines[1]["en"], lines[1]["zh"]] and g.evaluate("lit") > 0
+        # practice: a whole round, one wrong answer of each kind, and the words come back
+        g.evaluate("location.hash = 'practise-ch01'"); kinds = {}
+        for _ in range(80):
+            g.wait_for_selector(".task, .done")
+            if g.locator(".done").count():
+                break
+            kind = "type" if g.locator(".letters").count() else "order" if g.locator(".tile").count() else g.locator(".task h1").inner_text()[:6]
+            kinds[kind] = kinds.get(kind, 0) + 1; assert not g.evaluate(SIDEWAYS), kind
+            if kind == "type":
+                g.fill(".task input", "zzz"); g.click(".task form .go")
+            elif kind == "order":
+                while g.locator(".tiles:not(.answer) .tile").count():
+                    g.locator(".tiles:not(.answer) .tile").first.click()
+                g.click(".task .go")
+            else:
+                g.locator(f".option[data-ok='{0 if kinds[kind] == 1 else 1}']").first.click()
+            g.wait_for_selector(".feedback:visible"); box = g.locator(".feedback .big").bounding_box()
+            assert 0 <= box["y"] and box["y"] + box["height"] <= h, (kind, box); g.keyboard.press("Enter")
+        assert g.locator(".done").count() and {"type", "order", "Listen"} <= set(kinds), kinds
+        learned = g.evaluate("JSON.parse(localStorage['rm.learn'])"); assert len(learned["words"]) == 6
+        assert all(c[2] > g.evaluate("MEMORY.today()") for x in learned["words"].values() for c in (x["r"], x["l"], x["p"]))
+        g.evaluate("""()=>{const d=JSON.parse(localStorage['rm.learn']);for(const w of Object.values(d.words))for(const k of 'rlp'){w[k][2]-=1;if(w[k][5])w[k][3]-=1}localStorage['rm.learn']=JSON.stringify(d)}""")
+        g.evaluate("location.hash = 'home'"); g.click(".due .btn"); g.wait_for_selector(".task"); assert "1 / " in g.locator(".far span").inner_text()
+        for page in ("practise", "speak-ch01", "write-ch01"):
+            g.evaluate("x => { location.hash = x }", page); g.wait_for_selector(".practice section, .practice textarea"); assert not g.evaluate(SIDEWAYS), page
+        g.fill(".practice textarea", "I was new. I was afraid. Aiman was kind."); assert g.locator(".checks .yes").count() == 6
         # the teacher's side
         g.click("#teacherlink"); g.wait_for_selector(".chap")
-        for tab, seen in (("Words", ".strength"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
-            g.click(f".tabs button:has-text('{tab}')"); g.wait_for_selector(seen); assert not g.evaluate(SIDEWAYS), tab
+        for tab, seen in (("Words", ".strength"), ("Practice", ".desk details"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
+            g.click(f".tabs button:text-is('{tab}')"); g.wait_for_selector(seen); assert not g.evaluate(SIDEWAYS), tab
         g.click("a:has-text('See it as a pupil') >> nth=0"); g.wait_for_selector(".panel"); assert g.locator("#ribbon").is_visible()
         assert errors == [], errors
         print(name, "ok")
