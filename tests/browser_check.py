@@ -66,13 +66,25 @@ with sync_playwright() as p:
         g.evaluate("scrollTo({top:0,behavior:'instant'})")
         g.click("#t-comic"); g.click("#t-class"); g.wait_for_timeout(200)
         assert g.locator(".panel:visible").count() == 1
-        first = g.evaluate("document.querySelector('.panel.now .line').id"); g.click("#next")
-        assert g.evaluate("document.querySelector('.panel.now .line').id") != first
+        first = g.evaluate("document.querySelector('.panel.now .line:not(.away)').id"); g.click("#next")
+        assert g.evaluate("document.querySelector('.panel.now .line:not(.away)').id") != first
         g.click("#t-more"); g.click("#t-class")
         # reading aloud goes on by itself and lights the word that the device reports
         g.evaluate("said.length = 0"); g.click(".scene header button >> nth=0"); g.wait_for_timeout(1500); g.click("#play")
         said = g.evaluate("said"); lines = packs[-1]["lines"]
         assert said[:4] == [lines[0]["en"], lines[0]["zh"], lines[1]["en"], lines[1]["zh"]] and g.evaluate("lit") > 0
+        # every picture fits the window: nothing scrolls, nothing is behind the controls, and turned pages show every line once
+        g.evaluate("location.hash='home'"); g.wait_for_selector(".cover"); g.evaluate("location.hash='ch02'"); g.click(".v-slides"); g.wait_for_selector(".title.now"); g.emulate_media(reduced_motion="reduce")
+        fits = """async () => { const bad = [], seen = []; for (;;) { const n = document.getElementById('next'); if (n.disabled) break; n.click(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const p = document.querySelector('.panel.now'); if (!p) continue;
+          const on = [...p.querySelectorAll('.line:not(.away)')], full = document.documentElement.classList.contains('full'), end = full ? innerHeight : document.getElementById('bar').getBoundingClientRect().top; seen.push(...on.map(l => l.id));
+          if (p.scrollHeight > p.clientHeight + 1 || document.documentElement.scrollHeight > innerHeight + 1 || on.at(-1).getBoundingClientRect().bottom > end - 60 || Math.abs(p.getBoundingClientRect().bottom - end) > 2) bad.push(on[0].id); } return { bad, seen }; }"""
+        lines = [x["id"] for x in packs[1]["lines"]]
+        r = g.evaluate(fits); assert r["bad"] == [] and r["seen"] == lines, r["bad"][:5]
+        g.click("#back"); g.click("#t-full"); g.wait_for_selector("html.full"); g.wait_for_selector("html.quiet", timeout=8000)
+        g.evaluate("location.hash='home'"); g.wait_for_selector(".cover"); assert not g.evaluate("document.documentElement.classList.contains('full')")
+        g.evaluate("location.hash='ch02'"); g.wait_for_selector(".title.now"); g.click("#t-full"); r = g.evaluate(fits); assert r["bad"] == [] and r["seen"] == lines, r["bad"][:5]
+        g.keyboard.press("f"); assert not g.evaluate("document.documentElement.classList.contains('full')")
+        g.evaluate("location.hash='home'"); g.wait_for_selector(".cover"); g.emulate_media(reduced_motion="no-preference")
         # practice: a whole round, one wrong answer of each kind, and the words come back
         g.evaluate("location.hash = 'practise-ch01'"); kinds = {}
         for _ in range(80):
@@ -103,7 +115,7 @@ with sync_playwright() as p:
         g.click("#teacherlink"); g.wait_for_selector(".chap")
         for tab, seen in (("Words", ".strength"), ("Practice", ".desk details"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
             g.click(f".tabs button:text-is('{tab}')"); g.wait_for_selector(seen); assert not g.evaluate(SIDEWAYS), tab
-        g.click("a:has-text('See it as a pupil') >> nth=0"); g.wait_for_selector(".panel"); assert g.locator("#ribbon").is_visible()
+        g.click("a:has-text('See it as a pupil') >> nth=0"); g.wait_for_selector(".title.now"); assert g.locator("#ribbon").is_visible()
         assert errors == [], errors
         print(name, "ok")
     b.close()
