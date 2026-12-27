@@ -330,6 +330,34 @@ def test_a_missing_partner_is_added_to_the_other_list():
     assert len(again[0]) == 2 and len(again[1]) == 2  # a second run does not add them twice
 
 
+def change(say, en, zh, old=("", "")):
+    return dict(say=say, english=en, mandarin=zh, instead_english=old[0], instead_mandarin=old[1])
+
+
+def test_the_teachers_corrections_reach_the_lists():
+    word = lambda w: dict(word=w, form="1", cefr="A1", pos="noun", everyday_rank="1", zipf="5", source="everyday use")
+    zh = [dict(word=w, pinyin="", characters="1", hsk="1", everyday_rank="1", zipf="5", check="") for w in ("门", "破")]
+    raw = {"en": {"door": ["门", "口"], "break": ["违反", "破"]}, "zh": {}}
+    changes = [change("add", "break", "打破", ("break", "违反")), change("wrong", "break", "违反"), change("right", "door", "门"),
+               change("wrong", "break", "破"), change("wrong", "door", "没有")]
+    a, b, rows = pairs.join([word("door"), word("break")], zh, raw, changes)
+    # the new partner stands where the wrong one stood; 破 is a word to teach, so it keeps its only partner
+    assert {r["word"]: r["mandarin"] for r in a} == {"door": "门/口", "break": "打破/破"}
+    assert {r["word"]: r["english"] for r in b} == {"门": "door", "破": "break", "口": "door", "打破": "break"}
+    assert {(r["english"], r["mandarin"]) for r in rows if r["checked"] == "teacher"} == {("break", "打破"), ("door", "门")}
+    assert next(r for r in b if r["word"] == "打破")["pinyin"] == "dǎ pò"
+
+
+def test_a_corrected_meaning_of_a_taught_word_counts_and_old_chapters_stay(tmp_path):
+    path = tmp_path / "targets.csv"
+    path.write_text("word,mandarin,chapter\nlost,迷路,1\nmap,地图,1\n", encoding="utf-8")
+    changes = [change("add", "lost", "走失", ("lost", "迷路")), change("wrong", "lost", "迷路"), change("add", "map", "图")]
+    pairs.teach(changes, path)
+    pairs.teach(changes, path)
+    assert path.read_text(encoding="utf-8") == "word,mandarin,chapter\nlost,迷路/走失,1\nmap,地图,1\n"
+    assert pairs.corrected(["迷路"], "english", "lost", changes, replace_only=True) == ["走失"]
+
+
 # ---- textbooks ----
 def test_textbook_words_have_a_form_and_a_partner_and_hold_no_passages():
     books, zh = textbooks.counts(), {r["word"]: r for r in pairs.load("words-zh.csv")}

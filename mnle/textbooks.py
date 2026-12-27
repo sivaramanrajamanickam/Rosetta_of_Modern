@@ -19,7 +19,7 @@ USES, BOOKS = 3, 2  # a word joins the list when the books use it 3 times or mor
 SKIP = re.compile(r"^(cl:|see |variant of|old variant|used in|abbr|also written|also pr|surname|\(classical\)|\(archaic\)|\(old\)|classifier|erhua|same as|equivalent |japanese variant|\(dialect\)|\(bound form\))")
 
 
-KEEP = {"华文": "Chinese language", "端午": "Dragon Boat Festival", "中秋": "Mid-Autumn Festival", "冬至": "winter solstice", "九月": "September", "笔画": "stroke"}  # wanted, though written like names or missing a short meaning
+KEEP = {"华文": "Chinese language", "端午": "Dragon Boat Festival", "中秋": "Mid-Autumn Festival", "冬至": "winter solstice", "九月": "September", "笔画": "stroke", "苍白": "pale"}  # wanted, though written like names, missing a short meaning, or with a rare one (wan is not want)
 
 
 @lru_cache(maxsize=1)

@@ -11,6 +11,7 @@ It is separate from English Quest Studio. It shares nothing at run time, no data
 - **Next chapter**: from the teacher's idea, the engine plans and writes a chapter that agrees with the story so far.
 - **Matching by meaning**: tap a phrase and the same meaning lights up in both languages, also when the word order changes or a phrase is split ("turn it off").
 - **Word lists**: 3,500 English and 5,000 Mandarin everyday words, and 4,417 more from the five Bahasa Cina textbooks, with level, everyday rank and a suggested form. Every word has a partner in the other list. Missing partners were added, so the files are longer. `data/pairs.csv` says which pairs the dictionary confirms and which ones a person should check.
+- **Word bank**: on the teacher's page, search every word in English, Chinese characters or pinyin, see its level and whether the story has taught it, and confirm, change, remove or add a match. Corrections go into the plan of the next chapter at once.
 - **Syllabus**: learning standards of both languages with page numbers. The themes and the famous sayings of the Bahasa Cina document go into the plan of every next chapter.
 - **Claude directs, Gemini writes**: `content/rules.json` holds the rules that Gemini gets with every job. Claude chooses the plot, reads each scene, sends notes back and adds a rule when a mistake returns.
 - **Connector**: on the teacher's page, **Connect Claude** makes a private address. With it Claude can do all of this inside the app. It cannot approve a chapter for pupils.
@@ -19,7 +20,7 @@ It is separate from English Quest Studio. It shares nothing at run time, no data
 - **Comic**: every line is a comic panel in the studio's style, drawn by the app itself from `chNN.comic.txt` (who, where, which face, how close). No picture files and no AI cost. A chapter without a picture script still gets panels.
 - **App**: home page, comic or text view, matched words in one colour across English, Mandarin and pinyin, separate text sizes for English and Chinese, reading aloud line by line, and self-test. A chapter opens as slides: Play reads each line, moves the people and turns the pages by itself; arrows, taps and swipes turn them by hand. Each picture fits the window without scrolling: the words shrink a little, and if they still do not fit, the lines come one after the other over the same picture. Only the buttons float over the picture; "Hide buttons" in the menu makes them go away until the mouse moves or the middle is tapped. Scroll view and a larger class screen are one tap away.
 - **Practice and review**: after a chapter, questions about the story and tasks for six new words at a time (meaning, listening, writing the word, sentence order), a speaking task and a writing task. Each word then returns on its own day for each pupil (FSRS-6). No names and no accounts: progress stays on the device, or moves to another one with a practice code. The teacher sees the class together. No AI cost.
-- **Teacher's desk**: see a chapter exactly as a pupil does, approve it, the word plan with every strength, the rules for Gemini, the AI key and the Claude connection.
+- **Teacher's desk**: see a chapter exactly as a pupil does, approve it, the word plan with every strength, the Word bank, the rules for Gemini, the AI key and the Claude connection.
 
 ## Not built yet
 
@@ -39,6 +40,8 @@ cp .dev.vars.example .dev.vars && npm run dev
 ```
 
 ## Add a chapter
+
+First bring in the teacher's corrections from the Word bank: save the text of Claude's tool `word_corrections` as `data/corrections.csv`, then run `python -m mnle.pairs` and `python -m mnle.build`.
 
 ```
 export GEMINI_API_KEY=...

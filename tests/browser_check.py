@@ -115,7 +115,7 @@ with sync_playwright() as p:
         g.fill(".practice textarea", "I was new. I was afraid. Aiman was kind."); assert g.locator(".checks .yes").count() == 6
         # the teacher's side
         g.click("#teacherlink"); g.wait_for_selector(".chap")
-        for tab, seen in (("Words", ".strength"), ("Practice", ".desk details"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
+        for tab, seen in (("Words", ".strength"), ("Word bank", ".wordrow"), ("Practice", ".desk details"), ("Rules for Gemini", ".rule"), ("Settings", "select"), ("Chapters", ".chap")):
             g.click(f".tabs button:text-is('{tab}')"); g.wait_for_selector(seen); assert not g.evaluate(SIDEWAYS), tab
         g.click("a:has-text('See it as a pupil') >> nth=0"); g.wait_for_selector(".title.now"); assert g.locator("#ribbon").is_visible()
         assert errors == [], errors

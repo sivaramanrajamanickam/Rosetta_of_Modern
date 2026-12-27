@@ -143,3 +143,12 @@ ruby{ruby-position:over}rt{font-size:max(13px,.46em);user-select:none;opacity:.9
 /* syllabus lists on the teacher's page */
 details li { margin: .4em 0; } details li [lang] { font-size: 1.35em; }
 @media(max-width:600px){#t-more span{display:none}}
+/* the Word bank */
+.told{position:sticky;top:64px;z-index:2;background:var(--paper)}.told:not(:empty){padding:8px 12px;border:2.5px solid var(--ink);border-radius:10px}
+.find{display:grid;gap:12px;margin:18px 0}.find input{max-width:none;font-size:20px}.find .row{margin:0;align-items:center}.find select{width:auto}
+.wordrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:2px solid var(--ink)}
+.wordrow .headword{font-size:23px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}.wordrow .headword[lang],.partner [lang]{font-size:32px;line-height:1.35;font-weight:400}
+.wordrow small{display:block;font-size:15px;color:var(--soft)}.partner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:5px 10px;border-radius:10px}.partner.check{background:var(--cap)}
+.partner .means{font-size:20px;overflow-wrap:anywhere}.partner .acts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}.partner .status{font-size:15px}
+.wordrow form{padding:4px 10px 14px}.wordrow .more{margin:6px 10px 0}
+@media(max-width:760px){.wordrow{grid-template-columns:1fr}.partner{padding:5px 0}.partner.check{padding:5px 10px}.wordrow .more{margin-left:0}}
