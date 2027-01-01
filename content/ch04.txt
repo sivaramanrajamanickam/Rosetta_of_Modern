@@ -143,7 +143,7 @@
 330|jun~|[Nobody]1 [stole anything]2. [Nobody]1 [lied]3. [They all]4 [misunderstood]5.|[没有人]1[偷东西]2。[没有人]1[说谎]3。[他们全都]4[误会了]5。
 340|jun~|And [it was enough]1 [to break a girl's life in two]2.|可是[它已经足够]1[把一个女孩的生活分成两半]2。
 350|mei|Pak Din, [this girl]1... [does she know]2 that [you must turn the key twice]3?|丁伯伯，[这个女孩]1……[她知道]2[钥匙要转两次]3吗？
-360|jun*|[He looked at]1 [Mei Ling]2, and [slowly]3 [he took off]4 [his cap]5.|[他看着]1[美玲]2，[慢慢地]3[脱下]4[帽子]5。
+360|jun*|[He looked at]1 [Mei Ling]2 [for a long time]3. [Then]4 [he nodded]5.|[他看着]1[美玲]2，看了[很久]3。[然后]4[他点点头]5。
 370|din|[She]1 [is very clever]2. [The girl]3 [with the notebook]4.|[这个]1[拿笔记本的]4[女孩]3，[真聪明]2。
 == sc05
 010|jun*|[We walked]1 [to the principal's office]2 [together]3. [It was]4 [the same corridor]5.|[我们一起]3[走]1[去校长的办公室]2。[还是]4[同一条走廊]5。
@@ -191,4 +191,3 @@
 415|jun*|[Behind him]1, [Kavitha clapped]2. [Mei Ling clapped]3 [too]4, [very softly]5.|[在他身后]1，[卡薇塔鼓起掌来]2。[美玲]3[也]4[轻轻地]5[鼓起掌来]3。
 420|jun~|But [that boy]1 [with the lock]2... [I compared him]3 [with every face I knew]4.|可是，[那个]1[拿着锁的]2[男孩]1……[我把他]3和[我认识的每张脸]4[比较]3。
 430|jun~|[Where]1 [have I seen]2 [those eyes]3?|[那双眼睛]3，[我]2[在哪里]1[见过]2呢？
-

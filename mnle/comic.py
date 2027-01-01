@@ -2,14 +2,14 @@
 A chapter without a script still gets pictures: the app then places the people of each scene itself."""
 from . import story
 
-PLACES = {"corridor": "corridor", "class_1a": "classroom", "room_9": "room9", "bus_stop": "bus", "jun_home": "home", "shops": "street", "field": "field", "office": "office"}
+PLACES = {"corridor": "corridor", "class_1a": "classroom", "room_9": "room9", "bus_stop": "bus", "jun_home": "home", "shops": "street", "field": "field", "office": "office", "key_shop": "keyshop"}
 DRAWN = {"classroom", "corridor", "field", "gate", "office", "library", "canteen", "hall", "garden", "church", "store", "room9", "street", "keyshop", "bus", "home"}
 LIGHT = {"morning", "day", "evening", "night", "rain"}
 SHOTS = {"", "wide", "group", "two", "close"}
 POSES = {"idle", "wave", "point", "think", "hips", "cheer", "hold", "shrug", "sorry", "walk", "punch", "block", "kick", "power", "fall"}
 FACES = {"happy", "laugh", "neutral", "sad", "worried", "surprised", "angry", "think"}
-THINGS = {"map", "fan", "box", "book", "book2", "book3", "envelope", "ball", "boards", "keywall", "counter", "table", "oil", "can", "board"}
-SHOWN = {"map", "coin", "fan", "box", "notebook", "keyring", "key", "shinykey", "envelope", "budget", "receipt", "keywall", "four", "lock", "pen", "ball", "five", "table", "oil", "can", "page", "door", "photo", "coins"}
+THINGS = {"map", "fan", "box", "book", "book2", "book3", "envelope", "ball", "boards", "keywall", "counter", "table", "oil", "can", "board", "bucket"}
+SHOWN = {"map", "coin", "fan", "box", "notebook", "keyring", "key", "shinykey", "envelope", "budget", "receipt", "keywall", "four", "lock", "pen", "ball", "five", "table", "oil", "can", "page", "door", "photo", "coins", "oldletter", "clubmoney", "sketch", "sketchold", "bell", "drop", "bag", "openbox", "greenmap"}
 
 
 def light(time):

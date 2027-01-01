@@ -1,0 +1,9 @@
+# The format is explained at the top of ch01.quiz.txt.
+ask|sc01-100,sc01-130|How do they find out who the boy is?|Mei Ling draws the boy as an old man.|The principal tells them his name.|They find his name on the box.|Pak Din remembers him.
+ask|sc02-150|Why did Uncle Goh blame Rohana in 1987?|He wanted somebody to blame, and she stood closest.|He saw her take the money.|Pak Din told him to do it.|She said that she was a thief.
+ask|sc03-230,sc03-250|What is Jun Wei's idea after the rain?|They tell the stories with their own voices.|They buy new photographs.|They close the exhibition.|They draw new pictures.
+ask|sc04-120,sc04-140|What helps Jun Wei to start speaking?|He turns on the fan and begins with the truth.|Kavitha reads his sentences for him.|He finds his words on paper.|The principal helps him.
+ask|sc05-080,sc05-090|What does Puan Rohana feel about Uncle Goh's apology?|She might not forgive him today, but they open the box together.|She forgives him at once.|She tells him to go home.|She does not believe him.
+ask|sc05-340,sc05-360|What did the friends of 1987 never read?|A message from Mariam|A letter from Pak Din|A receipt from the key shop|The rules of the club
+say|sc04-140,sc04-150,sc04-170
+write|invite,present,proud|Your class has an exhibition. Write three sentences to invite your parents. Say what you will present.

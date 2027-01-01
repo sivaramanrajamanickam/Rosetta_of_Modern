@@ -46,9 +46,12 @@
   "Class 1 Amanah": "中一诚信班",
   "1987": "一九八七",
   "Uncle Goh": "吴叔叔",
-  "Puan Rohana": "罗哈娜校长"
+  "Puan Rohana": "罗哈娜校长",
+  "Mariam": "玛丽安",
+  "Ah Seng": "阿成"
  },
  "places": {
+  "key_shop": "Uncle Goh's key shop",
   "office": "The principal's office",
   "corridor": "Main corridor, St Aidan's",
   "class_1a": "Class 1 Amanah, upstairs",
@@ -59,6 +62,12 @@
   "field": "The football field"
  },
  "objects": {
+  "trip_map": {
+   "en": [
+    "waterfall"
+   ],
+   "owner": "club of 1987"
+  },
   "map": {
    "en": [
     "map"
@@ -117,6 +126,11 @@
   }
  },
  "knowledge": {
+  "k_goh_boy": "Uncle Goh is the boy in the photograph",
+  "k_goh_sorry": "Uncle Goh blamed Rohana in 1987 because he wanted somebody to blame",
+  "k_wet": "Rain from the roof destroyed the photographs",
+  "k_map": "The club of 1987 saved the money for a trip to a waterfall, and there is a map",
+  "k_mariam": "A fourth friend, Mariam, went to the waterfall alone and wrote: look behind the water",
   "k_turn_twice": "The lock of the box only opens when the key is turned twice",
   "k_box_goes": "The principal wants the box in the storeroom on Monday and nobody may open it",
   "k_1987_truth": "In 1987 Pak Din put the club's envelope in the box to protect it and left no note, and a girl was blamed",
@@ -139,13 +153,15 @@
    "id": "t_room",
    "question": "Will the club keep Room 9?",
    "opened": "sc03",
-   "resolve_in": 5
+   "resolve_in": 5,
+   "resolved": "ch05"
   },
   {
    "id": "t_box",
    "question": "What is in the box and whose is it?",
    "opened": "sc04",
-   "resolve_in": 5
+   "resolve_in": 5,
+   "resolved": "ch05"
   },
   {
    "id": "t_pakdin",
@@ -207,13 +223,21 @@
    "id": "t_principal",
    "question": "What does the principal know about 1987?",
    "resolve_in": 5,
-   "opened": "ch03"
+   "opened": "ch03",
+   "resolved": "ch05"
   },
   {
    "id": "t_boy",
    "question": "Who is the boy with the lock in the photograph?",
    "resolve_in": 5,
-   "opened": "ch04"
+   "opened": "ch04",
+   "resolved": "ch05"
+  },
+  {
+   "id": "t_mariam",
+   "question": "What is behind the water, and what happened to Mariam?",
+   "resolve_in": 6,
+   "opened": "ch05"
   }
  ],
  "chapters": [
@@ -1378,8 +1402,348 @@
     "en": "The Exhibition",
     "zh": "展览"
    },
-   "status": "planned",
-   "aim": "Presenting, solving problems and looking back."
+   "status": "draft",
+   "grammar": [
+    "Past simple",
+    "Questions with who, what, where and when"
+   ],
+   "standards": [],
+   "standards_zh": [
+    "1.1.1",
+    "3.1.1",
+    "3.1.2"
+   ],
+   "file": "ch05.txt",
+   "idea": "The friends work out from facts that the boy in the photograph is the locksmith, and Jun Wei, who knows what silence feels like, goes to talk to him. Rain destroys their photographs two days before the exhibition, so they tell the stories with their own voices. Jun Wei speaks in front of everybody. The two old friends turn the key twice together. Plot chosen by Claude.",
+   "scenes": [
+    {
+     "id": "sc01",
+     "title": {
+      "en": "Make Him Old",
+      "zh": "把他画老"
+     },
+     "day": 8,
+     "time": "14:35",
+     "place": "room_9",
+     "cast": [
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "Find the boy from facts, not from a guess.",
+     "events": "Mei Ling draws the boy from memory. They write down facts. Jun Wei asks her to make him old: it is Uncle Goh. Mei Ling wants evidence, and Kavitha's notes show that he once did not answer her question. Jun Wei asks to be the one who talks to him.",
+     "needs": {
+      "box_1987.place": "room_9"
+     },
+     "introduces": [],
+     "sets": {
+      "club.suspects": "Uncle Goh is the boy"
+     },
+     "learns": {},
+     "uses": {
+      "jun": [
+       "k_boy_photo"
+      ],
+      "aiman": [
+       "k_boy_photo"
+      ],
+      "mei": [
+       "k_boy_photo"
+      ],
+      "kavi": [
+       "k_boy_photo"
+      ]
+     },
+     "words": [
+      "might",
+      "at once",
+      "good news",
+      "bad news",
+      "write down",
+      "strange",
+      "for years",
+      "pay",
+      "suspect",
+      "evidence",
+      "clue",
+      "interview",
+      "memory",
+      "by the way"
+     ],
+     "picture": {
+      "alt": "The four friends look at a drawing of a boy with a lock."
+     }
+    },
+    {
+     "id": "sc02",
+     "title": {
+      "en": "One Hundred Keys",
+      "zh": "一百把钥匙"
+     },
+     "day": 8,
+     "time": "16:10",
+     "place": "key_shop",
+     "cast": [
+      "goh",
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "Jun Wei uses his silence well, and Uncle Goh learns the truth.",
+     "events": "Jun Wei shows Uncle Goh the drawing and waits. Uncle Goh admits that he is the boy. He blamed Rohana because he lost his allowance. Jun Wei tells him that the envelope was under the lid all the time. They invite him. He does not promise, but he asks for the day.",
+     "needs": {
+      "club.suspects": "Uncle Goh is the boy"
+     },
+     "introduces": [],
+     "sets": {
+      "goh.invited": "yes, he did not promise"
+     },
+     "learns": {
+      "goh": [
+       "k_1987_truth",
+       "k_girl"
+      ],
+      "jun": [
+       "k_goh_boy",
+       "k_goh_sorry"
+      ],
+      "aiman": [
+       "k_goh_boy",
+       "k_goh_sorry"
+      ],
+      "mei": [
+       "k_goh_boy",
+       "k_goh_sorry"
+      ],
+      "kavi": [
+       "k_goh_boy",
+       "k_goh_sorry"
+      ]
+     },
+     "uses": {
+      "jun": [
+       "k_1987_truth",
+       "k_girl"
+      ]
+     },
+     "words": [
+      "turn left",
+      "lost",
+      "at the end of",
+      "return",
+      "misunderstand",
+      "all the time",
+      "invite",
+      "allowance",
+      "promise",
+      "honest"
+     ],
+     "picture": {
+      "alt": "Uncle Goh looks at a drawing on his counter under a wall of keys."
+     }
+    },
+    {
+     "id": "sc03",
+     "title": {
+      "en": "Paper Gets Wet",
+      "zh": "纸会湿"
+     },
+     "day": 20,
+     "time": "08:30",
+     "place": "room_9",
+     "cast": [
+      "din",
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "They lose everything on paper and find a better plan.",
+     "events": "They spend eighty ringgit and ten are left. On Friday the boards are ready. At night it rains through the old roof and the photographs are destroyed. New ones cost fifty ringgit. Jun Wei has the idea: paper gets wet, voices do not. Each of them will stand beside an old thing and tell its story, and he must speak too.",
+     "needs": {
+      "money.left": "90"
+     },
+     "introduces": [],
+     "sets": {
+      "money.left": "10",
+      "photographs.state": "destroyed by rain",
+      "exhibition.plan": "a talking exhibition"
+     },
+     "learns": {
+      "jun": [
+       "k_wet"
+      ],
+      "aiman": [
+       "k_wet"
+      ],
+      "mei": [
+       "k_wet"
+      ],
+      "kavi": [
+       "k_wet"
+      ],
+      "din": [
+       "k_wet"
+      ]
+     },
+     "uses": {},
+     "words": [
+      "collect",
+      "left",
+      "budget",
+      "look out",
+      "protect",
+      "price",
+      "cheap",
+      "expensive",
+      "new",
+      "without",
+      "proud"
+     ],
+     "picture": {
+      "alt": "Water drops from the roof of Room 9 on three boards with wet photographs."
+     }
+    },
+    {
+     "id": "sc04",
+     "title": {
+      "en": "My Name Is Lee Jun Wei",
+      "zh": "我叫李俊伟"
+     },
+     "day": 22,
+     "time": "09:00",
+     "place": "room_9",
+     "cast": [
+      "aiman",
+      "kavi",
+      "mei",
+      "jun",
+      "salmah",
+      "rohana"
+     ],
+     "purpose": "Jun Wei speaks in front of a hundred people.",
+     "events": "The guests come. Jun Wei loses his words. He turns on the fan, breathes and begins with the truth: three weeks ago I was lost. People laugh warmly and clap. The box is still locked, and Puan Rohana cannot present it alone. Then there are keys in the corridor.",
+     "needs": {
+      "exhibition.day": "22",
+      "exhibition.plan": "a talking exhibition"
+     },
+     "introduces": [],
+     "sets": {
+      "jun.can_speak": "in front of a hundred people"
+     },
+     "learns": {},
+     "uses": {},
+     "words": [
+      "decorate",
+      "guest",
+      "explain",
+      "turn on",
+      "lesson",
+      "warm",
+      "alone",
+      "locked",
+      "present",
+      "confident",
+      "event"
+     ],
+     "picture": {
+      "alt": "Jun Wei stands beside the old fan and speaks to the guests."
+     }
+    },
+    {
+     "id": "sc05",
+     "title": {
+      "en": "Once, Twice",
+      "zh": "一次，两次"
+     },
+     "day": 22,
+     "time": "10:10",
+     "place": "room_9",
+     "cast": [
+      "goh",
+      "rohana",
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "The box opens, the room is saved and a new question appears.",
+     "events": "Uncle Goh apologises, and he and Puan Rohana turn the key together. The hundred ringgit are there. He gives the club its forty ringgit back. Puan Rohana tells the parents why she wanted a storeroom, and gives Room 9 to the club. At the bottom of the box there is a map to a waterfall and a message from a fourth friend: look behind the water.",
+     "needs": {
+      "small_key.holder": "rohana",
+      "box_1987.state": "locked",
+      "money.left": "10"
+     },
+     "introduces": [
+      "trip_map"
+     ],
+     "sets": {
+      "box_1987.state": "open",
+      "box_1987.plan": "opened together",
+      "money.left": "50",
+      "old_money": "100",
+      "room_9.state": "safe, it belongs to the club",
+      "goh.and_rohana": "talking again"
+     },
+     "learns": {
+      "rohana": [
+       "k_goh_sorry",
+       "k_map",
+       "k_mariam"
+      ],
+      "goh": [
+       "k_map",
+       "k_mariam"
+      ],
+      "jun": [
+       "k_map",
+       "k_mariam"
+      ],
+      "aiman": [
+       "k_map",
+       "k_mariam"
+      ],
+      "mei": [
+       "k_map",
+       "k_mariam"
+      ],
+      "kavi": [
+       "k_map",
+       "k_mariam"
+      ]
+     },
+     "uses": {
+      "goh": [
+       "k_1987_truth"
+      ]
+     },
+     "words": [
+      "forgive",
+      "trust",
+      "missing",
+      "search",
+      "in trouble",
+      "accident",
+      "at last",
+      "map",
+      "important",
+      "chance",
+      "never mind",
+      "at least",
+      "succeed",
+      "celebration",
+      "chat",
+      "waterfall",
+      "forest",
+      "since"
+     ],
+     "picture": {
+      "alt": "Puan Rohana and Uncle Goh turn the small key together."
+     }
+    }
+   ]
   }
  ]
 }

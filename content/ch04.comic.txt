@@ -106,7 +106,7 @@
 115|show fan
 120|close|din . think sad
 130|wide|din 1240< point sad; jun 220 idle think; mei 460 hold think; aiman 700 idle think; kavi 940 hold think|box
-140|show envelope
+140|show oldletter
 150|show key
 160|two|aiman 760 cheer surprised; mei 1060< block neutral; -din; -jun; -kavi
 180|close|aiman . sorry neutral
@@ -114,7 +114,7 @@
 210|group|kavi 1000< hold worried; aiman 620 sorry sad; mei 300 idle sad; -din
 220|two|kavi 800 point worried; din 1240< idle sad; -aiman; -mei
 240|wide|jun 300 idle surprised; mei 540 idle surprised; kavi 800 idle surprised; din 1240< idle sad|box
-250|show envelope
+250|show oldletter
 260|show box|||CLICK
 270|close|din . idle sad
 280|two|mei . hold worried; -kavi; -jun
@@ -140,7 +140,7 @@
 100|close|din . sorry sad
 110|two|din . sorry sad; rohana . idle surprised
 120|close|rohana . think sad
-130|show envelope
+130|show oldletter
 140|two|din . sorry sad; rohana . think sad
 150|close|rohana . idle sad
 160|close|rohana . think sad
@@ -164,7 +164,7 @@
 350|close|rohana . think sad
 -- corridor evening
 360|wide|aiman 980< hold neutral; jun 560 idle surprised; mei 240 idle happy; kavi 1300< idle happy; -rohana
-370|show envelope
+370|show clubmoney
 380|close|jun . shrug surprised
 390|two|aiman . point happy; jun . idle happy
 400|close|aiman . hips laugh
