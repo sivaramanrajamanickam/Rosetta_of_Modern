@@ -1,0 +1,194 @@
+# Chapter 4. Written by the generator from the teacher's idea. The format is explained at the top of ch01.txt.
+== sc01
+010|jun*|[Nobody]1 [answered]2 [the principal]3.|[没有人]1[回答]2[校长]3。
+020|jun*|[Puan Rohana]1 is [a small woman]2, but [the whole corridor]3 [waited for her]4.|[罗哈娜校长]1[个子很小]2，可是[整条走廊]3都[在等她说话]4。
+030|rohana|[Come in]1, please. [All three of you]2.|请[进来]1。[你们三个]2都来。
+040|jun*|[Her office]1 [smelled of]2 [old books and strong tea]3.|[她的办公室]1[有]2[旧书和浓茶的味道]3。
+050|jun~|[Three of us]1. [There should be]2 [four]3.|[我们三个人]1。[应该有]2[四个]3才对。
+060|rohana|[Somebody]1 [said 1987]2 [outside my door]3. [Who]4 [was it]5?|[有人]1[在我的门外]3[说了一九八七]2。[是]5[谁]4？
+070|jun~|[Not this time]1. [This time]2 [I answer]3.|[不能再这样了]1。[这一次]2[我要回答]3。
+080|jun|[It was me]1, Puan. [Let me introduce myself]2. [I am]3 Lee Jun Wei.|[是我]1，校长。[让我介绍一下自己]2。[我是]3李俊伟。
+090|rohana|And [what happened]1 [in 1987]2, Jun Wei?|俊伟，那么[一九八七年]2[发生了什么事]1？
+100|jun|[I do not know]1, Puan. [It is only]2 [a number on a key]3.|[我不知道]1，校长。[那只是]2[钥匙上的一个数字]3。
+110|jun*|[Her teacup]1 [stopped]2 [in the air]3.|[她的茶杯]1[停]2[在半空中]3。
+120|rohana|[Which key]1?|[哪一把钥匙]1？
+130|mei|[The key]1 [to the locked box]2, Puan. [Pak Din]3 [has it]4.|校长，是[那个锁着的箱子的]2[钥匙]1。[在]4[丁伯伯]3[那里]4。
+140|rohana|So [he kept it]1. [All this time]2.|原来[他留着它]1。[这么久以来]2都留着。
+150|kavi|Puan, [I am a reporter]1. [May I ask]2 [one question]3?|校长，[我是记者]1。[我可以问]2[一个问题]3吗？
+160|rohana|[You may ask]1. [I might not answer]2.|[你可以问]1。[我可能不会回答]2。
+170|kavi|[Who]1 does [the box]2 [belong to]3?|[那个箱子]2[是]3[谁]1[的]3？
+180|jun*|[She]1 [looked out of]2 [the window]3, [at the wall]4 [between the two schools]5.|[她]1[望向]2[窗]3外，[看着]4[两所学校中间的]5[那道墙]4。
+190|rohana|[It is]1 [old wood]2 and [old paper]3. [Nobody]4 [may open it]5.|[那是]1[旧木头]2和[旧纸]3。[谁也不]4[可以打开它]5。
+200|mei|But [you told]1 [Puan Salmah]2 that [we could]3!|可是[您告诉过]1[莎玛老师]2，说[我们可以]3打开！
+210|rohana|[That was before]1. [I did not know]2 [there was a key]3.|[那是以前]1。[我不知道]2[有钥匙]3。
+220|rohana|[Your parents]1 [will visit]2 [this old building]3, and [it is not safe]4.|[你们的家长]1[会来参观]2[这栋旧楼]3，可是[它不安全]4。
+225|rohana|[I have]1 [an important letter]2 [about it]3.|[我有]1[一封]2[关于这件事的]3[重要的信]2。
+230|rohana|[On Monday]1, [that box]2 [goes to the storeroom]3.|[星期一]1，[那个箱子]2就[搬去储藏室]3。
+240|kavi|[On Monday]1? But [we are organising]2 [an exhibition]3 [about it]4!|[星期一]1？可是[我们正在]2[为它]4[办]2[展览]3！
+250|rohana|[Then]1 [find]2 [another story]3, Kavitha.|卡薇塔，[那么]1就[找]2[另一个故事]3。
+260|rohana|And [tell Pak Din]1 [to be careful]2. [That lock]3 [only opens]4 [when you turn the key twice]5.|还有，[叫丁伯伯]1[小心一点]2。[那把锁]3[要把钥匙转两次]5[才打得开]4。
+270|jun*|[She opened]1 [the door]2 [for us]3. [The meeting]4 [was over]5.|[她]1[替我们]3[打开]1[门]2。[谈话]4[结束了]5。
+280|jun*|[In the corridor]1, [Mei Ling]2 [did not move]3.|[走廊里]1，[美玲]2[一动也不动]3。
+290|mei|[Did you hear]1 [that]2? [Turn it twice]3.|[你们听见]1[那句话]2了吗？[转两次]3。
+300|kavi|[Yes]1. [Good advice]2. [So]3?|[听见了]1。[很好的建议]2。[那又怎样]3？
+310|mei|[The locksmith]1 [never opened]2 [that lock]3. [Pak Din]4 [never told us]5 [about it]6.|[锁匠]1[从来没打开过]2[那把锁]3。[丁伯伯]4也[没有跟我们说过]5[这件事]6。
+320|mei|So [how]1 does [the principal]2 [know]3?|那么，[校长]2[怎么]1[知道]3？
+330|jun*|[Kavitha's pen]1 [fell on the floor]2. [That]3 was [a real clue]4.|[卡薇塔的笔]1[掉在地上]2。[那]3是[一条真正的线索]4。
+340|jun~|[She has opened it]1 [before]2. [She has opened it]1 [with her own hand]3.|[她]1[以前]2[打开过它]1。[她亲手]3[打开过它]1。
+== sc02
+010|jun*|[At the bus stop]1, [nobody]2 [sat down]3.|[在巴士站]1，[没有人]2[坐下]3。
+020|jun*|[Kavitha]1 [called]2 [Aiman]3 [four times]4. [Four times]4, [nobody answered]5.|[卡薇塔]1[打了四次]4[电话]2给[艾曼]3。[四次]4都[没有人接]5。
+025|jun*|[She read]1 [the same poster]2 [three times]3, because [nobody spoke]4.|[她把同一张海报]2[看了]1[三遍]3，因为[没有人说话]4。
+030|kavi|[His phone]1 is [on]2. [He]3 is [off]4.|[他的手机]1[开着]2。[他这个人]3[关机了]4。
+040|jun*|[It was]1 [a good joke]2. [Nobody]3 [laughed]4.|[那是]1[一个好笑话]2。[没有人]3[笑]4。
+050|jun|Mei Ling. Kavitha. [I want]1 [to apologise]2 [properly]3.|美玲，卡薇塔。[我想]1[好好地]3[道歉]2。
+060|mei|[Then]1 [explain it]2 [first]3. [From the beginning]4.|[那么]1，[先]3[解释]2。[从头说起]4。
+070|jun~|[From the beginning]1. [In English]2. [Without]3 [the notebook]4.|[从头说起]1。[用英语]2。[没有]3[笔记本]4。
+080|jun|[On the first day]1, [I saw]2 [four numbers]3 [on his key]4.|[第一天]1，[我]2[在他的钥匙上]4[看见]2[四个数字]3。
+090|jun|[I wanted]1 [to tell you]2 [at once]3. Then [I thought]4: [what if I am wrong]5?|[我想]1[马上]3[告诉你们]2。可是[我又想]4：[如果我错了呢]5？
+100|kavi|And [in the key shop]1?|[那在钥匙店里]1呢？
+110|jun|[In the key shop]1, [I knew]2 [I was right]3. So [I was]4 [more afraid]5.|[在钥匙店里]1，[我知道]2[我是对的]3。所以[我]4[更害怕]5。
+120|mei|[Afraid of]1 [what]2?|[怕]1[什么]2？
+130|jun|[You]1. [All of you]2. [I have never had]3 [friends like you]4.|[你们]1。[你们大家]2。[我从来没有过]3[像你们这样的朋友]4。
+140|jun|[I did not want]1 [to lose you]2. So [I said nothing]3.|[我不想]1[失去你们]2。所以[我什么也没说]3。
+150|jun*|[A bus]1 [came]2 and [a bus]1 [left]3. [We were not]4 [on it]5.|[一辆巴士]1[来了]2，[一辆巴士]1[走了]3。[我们都没有]4[上车]5。
+160|mei|[You borrowed]1 [my notebook]2. [I never lend it]3 [to anybody]4.|[你借了]1[我的笔记本]2。[我从来不把它借给]3[别人]4。
+170|mei|[I trusted you]1, Jun Wei.|俊伟，[我信任了你]1。
+180|jun|[I know]1. [I am sorry]2.|[我知道]1。[对不起]2。
+190|mei|[I am angry]1. And [I am your friend]2. [Both are facts]3.|[我很生气]1。[我也是你的朋友]2。[两个都是事实]3。
+200|jun~|[Both]1. [I did not know]2 [you could be]3 [both]1.|[两个都是]1。[我不知道]2[人可以]3[两样都是]1。
+210|kavi|[I am]1 [worse than you]2. [I shouted at]3 [Aiman]4 [in front of everybody]5.|[我]1[比你更糟]2。[我在大家面前]5[对艾曼]4[大喊]3。
+220|kavi|[I was sure]1. [I had]2 [no evidence]3. [Some reporter]4!|[我那么肯定]1。[我]2却[没有证据]3。[这算什么记者]4！
+230|mei|So [now]1 [we have]2 [two apologies]3 and [one missing captain]4.|所以[现在]1[我们有]2[两句对不起]3，还有[一个不见了的队长]4。
+240|jun|[I can]1 [send him]2 [a message]3...|[我可以]1[给他发]2[一条信息]3……
+250|jun*|[I typed]1 [six words]2. [I read them aloud]3. [They sounded]4 [like a receipt]5.|[我打了]1[六个词]2，[大声朗读了一遍]3。[它们听起来]4[像一张收据]5。
+260|jun*|[I covered]1 [the screen]2 [with my hand]3, and [I deleted them]4.|[我用手]3[盖住]1[屏幕]2，[把它们删掉了]4。
+270|kavi|[Why]1 [did you do that]2? [It was]3 [perfect English]4!|[你]2[为什么]1[这样做]2？[那是]3[完美的英语]4！
+280|jun|[A message]1 is [paper]2. [I will talk to him]3. [Tomorrow]4, [before school]5.|[信息]1也是[纸]2。[明天]4[上课前]5，[我要跟他谈]3。
+290|mei|[He is always]1 [on the field]2 [at seven]3. [Alone]4.|[七点]3，[他总是]1[在足球场上]2，[独自一个人]4。
+300|kavi|[Look at]1 [the silent boy]2. [He is going to talk]3 [until the bell rings]4!|[看看]1[这个安静的男生]2。[他要一直说到]3[铃声响起]4！
+310|jun*|[Mei Ling]1 [did not smile]2. But [when the bus came]3, [she kept]4 [a seat]5 [for me]6.|[美玲]1[没有笑]2。可是[巴士来的时候]3，[她]4[给我]6[留了]4[一个座位]5。
+== sc03
+010|jun*|[That night]1, [I broke]2 [my money box]3. [It was]4 [a small blue plane]5.|[那天晚上]1，[我打破了]2[我的存钱罐]3。[它是]4[一架蓝色的小飞机]5。
+020|jun*|[Forty ringgit]1, [in coins]2. [I had saved it]3 [for a year]4.|[四十令吉]1，[都是硬币]2。[我存了]3[一年]4。
+030|jun*|[At seven]1, [the grass]2 [was still wet]3. [Aiman]4 [kicked the ball]5 [against the wall]6.|[七点]1，[草]2[还湿湿的]3。[艾曼]4[对着墙]6[踢球]5。
+040|jun*|[I had practised]1 [three sentences]2. [Now]3 [I could not find]4 [one]5.|[我练习过]1[三个句子]2。[现在]3[我]4[一个]5也[找不到]4。
+045|jun|[Good morning]1.|[早上好]1。
+050|jun*|[The ball]1 [hit the wall]2. [It came back]3. [He did not]4.|[球]1[撞到墙]2，[弹了回来]3。[他没有回头]4。
+060|jun|[This is]1 [for you]2. [Forty ringgit]3.|[这是]1[给你的]2。[四十令吉]3。
+070|jun*|[I held out]1 [the heavy bag]2. [He looked at it]3 [for a long time]4.|[我]1把[沉重的袋子]2[递过去]1。[他看了它]3[很久]4。
+080|aiman|[What]1 [is this]2?|[这是]2[什么]1？
+090|jun|[The locksmith's money]1. [I want]2 [to pay you back]3.|[锁匠的钱]1。[我想]2[还给你]3。
+100|aiman|[You think]1 [I am angry]2 [about money]3?|[你以为]1[我是为了钱]3[生气]2？
+110|jun~|[Yes]1. [No]2. [I thought]3 [it would be easier]4 [than words]5.|[是]1。[不是]2。[我以为]3，[这会]4[比说话]5[容易]4。
+120|aiman|[Take it back]1! [I want]2 [a reason]3! [A reason]3 [is not expensive]4!|[拿回去]1！[我要]2[一个理由]3！[理由]3[又不贵]4！
+130|jun*|[The bag]1 [was not strong enough]2. [Coins]3 [jumped into the grass]4 [like small fish]5.|[袋子]1[不够结实]2。[硬币]3[像小鱼一样]5[跳进草里]4。
+140|jun*|[We looked at each other]1. [Then]2 [we both]3 [went down]4 [to collect them]5.|[我们看着对方]1。[然后]2[我们两个]3都[蹲下来]4[收集它们]5。
+150|jun*|[It is hard]1 [to shout at somebody]2 [on your hands and knees]3.|[趴在地上的时候]3，[很难]1[对人大喊]2。
+160|aiman|[Last year]1, [I shouted at]2 [the referee]3. [You know that]4.|[去年]1，[我对裁判]3[大喊]2。[你知道那件事]4。
+170|aiman|But [I did not tell you]1 [everything]2. [My team]3 [knew]4 [I was wrong]5.|可是[我没有告诉你]1[全部]2。[我的队友]3[知道]4[我错了]5。
+180|aiman|[They knew it]1 [that same night]2. [Nobody]3 [told me]4. [I heard it]5 [three weeks later]6.|[他们当天晚上]2[就知道了]1。[没有人]3[告诉我]4。[三个星期后]6[我才听说]5。
+190|aiman|[For three weeks]1, [I told everybody]2 [I was right]3!|[三个星期来]1，[我都跟大家说]2[我没有错]3！
+200|jun~|[So that]1 is [the wall]2 [he kicks the ball at]3.|[原来这]1就是[他对着踢球的]3[那道墙]2。
+210|jun|[I did]1 [the same thing]2 [to you]3.|[我对你]3[做了]1[一样的事]2。
+220|aiman|[Yes]1. [The same thing]2. So [tell me]3 [why]4.|[对]1。[一样的事]2。所以[告诉我]3[为什么]4。
+230|jun|[I was afraid]1 [you would shout]2.|[我怕]1[你会大喊]2。
+240|jun*|[He opened]1 [his mouth]2. [He closed it]3. [He picked up]4 [one more coin]5.|[他张开]1[嘴]2，[又合上]3，[捡起了]4[另一枚硬币]5。
+250|aiman|[I]1... [would have shouted]2.|[我]1……[真的会大喊]2。
+260|jun*|[I laughed]1. [I tried not to]2, but [I laughed]1, and [then]3 [he did too]4.|[我笑了]1。[我想忍住]2，可是[我笑了]1，[然后]3[他也笑了]4。
+270|jun|[Can you]1 [forgive me]2?|[你可以]1[原谅我]2吗？
+280|aiman|[Forgive]1? [Yes]2. [Today]3. [Trust]4? [That]5 [is slower]6.|[原谅]1？[可以]2，[今天]3就可以。[信任]4？[那]5[要慢一点]6。
+285|aiman|[I cannot afford]1 [to lose]2 [another friend]3. So [be careful]4.|[我负担不起]1[再失去]2[一个朋友]3。所以[你要小心]4。
+290|jun|[How]1 [do I repair it]2?|[我]2[怎么]1[把它修好]2？
+300|aiman|[You are]1 [the repair man]2. [One honest thing]3 [at a time]4. [I will count]5.|[你才是]1[修东西的人]2。[一次]4[一件诚实的事]3。[我来数]5。
+310|jun*|[The bell]1 [rang]2. [He put]3 [the last coin]4 [in my hand]5.|[铃声]1[响了]2。[他把]3[最后一枚硬币]4[放在我手里]5。
+320|aiman|[Keep your plane money]1. And [I am still]2 [a little angry]3.|[你的飞机钱你自己留着]1。还有，[我还是]2[有点生气]3。
+330|jun|[I know]1. [Both]2 are [facts]3.|[我知道]1。[两个]2都是[事实]3。
+== sc04
+010|jun*|[After the last lesson]1, [the four of us]2 [stood]3 [in front of Pak Din]4.|[最后一节课结束后]1，[我们四个人]2[站]3[在丁伯伯面前]4。
+020|jun*|[He was repairing]1 [a loose piece of the floor]2. [Our three boards]3 [stood]4 [against the wall]5, [still empty]6.|[他正在修]1[一块松了的地板]2。[我们的三块展示板]3[靠]4[在墙边]5，[还是空空的]6。
+030|jun~|[Say it now]1, [before]2 [he smiles at me]3.|[现在就说]1，[在他对我微笑]3[以前]2。
+040|jun|Pak Din, [I told them]1 [about your key]2. [The principal]3 [knows too]4.|丁伯伯，[我告诉他们]1[您有钥匙的事]2了。[校长]3[也知道了]4。
+050|aiman|[One]1.|[一]1。
+060|din|[One]1? [One what]2?|[一]1？[一什么]2？
+070|aiman|[One honest thing]1. [He is paying me back]2.|[一件诚实的事]1。[他在还我]2。
+080|aiman|And now [it is my turn]1. [I called you]2 [a thief]3. [I apologise]4, Pak Din.|现在[轮到我了]1。[我说您是]2[小偷]3。丁伯伯，[我向您道歉]4。
+090|din|[Move first]1, [say sorry later]2. [At least]3 [you say it]4.|[先冲]1，[后说对不起]2。[至少]3[你说了]4。
+100|mei|Pak Din, [the box]1 [goes to the storeroom]2 [on Monday]3. [Nobody may open it]4.|丁伯伯，[星期一]3[箱子]1[要搬去储藏室]2。[谁也不可以打开它]4。
+110|jun*|[Pak Din]1 [put down]2 [his screwdriver]3. [One screw]4 [rolled across the floor]5.|[丁伯伯]1[放下]2[螺丝刀]3。[一颗螺丝]4[滚过地板]5。
+115|jun*|[Mei Ling]1 [pulled out]2 [the plug of the fan]3. [Now]4 [we could hear]5 [every word]6.|[美玲]1[拔掉]2[风扇的插头]3。[现在]4[我们听得见]5[每一个字]6。
+120|din|[Then]1 [I have waited]2 [too long]3. [Sit]4, children.|[那么]1，[我等得]2[太久了]3。孩子们，[坐]4。
+130|din|[In 1987]1 [there was]2 [a club in this room]3. [Pupils from both schools]4.|[一九八七年]1，[这间教室里]3[有]2[一个社团]3。[两所学校的学生]4都有。
+135|din|[They met here]1 [every Friday]2. [They argued]3 and [they laughed]4. [Like you]5.|[每个星期五]2[他们都在这里聚会]1。[他们争吵]3，[他们大笑]4。[就像你们]5。
+140|din|[They saved]1 [a hundred ringgit]2 [for a trip]3. [It was]4 [in an envelope]5.|[他们为了一次旅行]3[存了]1[一百令吉]2。[钱]4[在一个信封里]5。
+150|din|[One girl]1 [had the key]2 [to this box]3. [Everybody trusted her]4.|[一个女孩]1[拿着]2[这个箱子的]3[钥匙]2。[大家都信任她]4。
+160|aiman|And [the envelope]1 [disappeared]2!|然后[信封]1[不见了]2！
+170|mei|Aiman, [let him]1 [tell it]2.|艾曼，[让他]1[说]2。
+180|aiman|[Sorry]1. [Listening]2.|[对不起]1。[我在听]2。
+190|din|[They searched]1 [this room]2 [for days]3. [Then]4 [they suspected the girl]5.|[他们]1[把这间教室]2[搜查了]1[好几天]3。[然后]4[他们怀疑那个女孩]5。
+200|din|[Her best friend]1 [blamed her]2 [the loudest]3.|[她最好的朋友]1[责怪她]2[最大声]3。
+210|jun*|[Kavitha]1 [stopped writing]2. [She looked at]3 [Aiman]4, and [he looked at his shoes]5.|[卡薇塔]1[停下了笔]2。[她看着]3[艾曼]4，[他看着自己的鞋子]5。
+220|kavi|[Did]1 [the girl]2 [take it]3?|[是那个女孩]2[拿]3的[吗]1？
+230|din|[No]1. [She was honest]2. [I know it]3, because [I know]3 [where the envelope was]4.|[不是]1。[她很诚实]2。[我知道]3，因为[我知道]3[信封在哪里]4。
+240|jun*|[We breathed]1 very quietly. [Dust]2 [moved slowly]3 [in the sunlight]4.|[我们]1轻轻地[呼吸]1。[灰尘]2[在阳光里]4[慢慢地飘]3。
+250|din|[One evening]1, [I found it]2 [on the table]3. [I wanted]4 [to protect it]5.|[有一天傍晚]1，[我在桌子上]3[看见了它]2。[我想]4[保护它]5。
+260|din|So [I put it]1 [in the box]2, [under the lid]3, and [I locked it]4.|所以[我把它放]1[在箱子里]2，[在盖子下面]3，[再把箱子锁上]4。
+270|din|[That night]1 [my mother was ill]2. [I went home]3 [to the village]4. [I left no note]5.|[那天晚上]1[我妈妈病了]2。[我回]3[乡下]4[去了]3。[我没有留下字条]5。
+280|mei|And [when you came back]1?|[您回来的时候]1呢？
+290|din|[The club]1 [was finished]2. [She threw]3 [the key]4 [on this floor]5. [I picked it up]6.|[社团]1[已经没有了]2。[她把]3[钥匙]4[丢在这地板上]5。[我把它捡起来]6了。
+300|kavi|[Why]1 [didn't you explain]2?|[您]2[为什么]1[不解释]2？
+310|din|[I was]1 [twenty-three]2. [It was]3 [my first month]4. [They were looking for]5 [a thief]6.|[我]1[二十三岁]2。[那是]3[我的第一个月]4。[他们正在找]5[一个小偷]6。
+320|din|[I said]1: [tomorrow]2. [Every day]3, [tomorrow]2. And [then]4 [it was forty years]5.|[我说]1：[明天]2吧。[每一天]3都说[明天]2。[然后]4，[四十年过去了]5。
+325|din|[I had]1 [to choose]2. [I chose]2 [my job]3.|[我必须]1[选择]2。[我选择了]2[我的工作]3。
+330|jun~|[Nobody]1 [stole anything]2. [Nobody]1 [lied]3. [They all]4 [misunderstood]5.|[没有人]1[偷东西]2。[没有人]1[说谎]3。[他们全都]4[误会了]5。
+340|jun~|And [it was enough]1 [to break a girl's life in two]2.|可是[它已经足够]1[把一个女孩的生活分成两半]2。
+350|mei|Pak Din, [this girl]1... [does she know]2 that [you must turn the key twice]3?|丁伯伯，[这个女孩]1……[她知道]2[钥匙要转两次]3吗？
+360|jun*|[He looked at]1 [Mei Ling]2, and [slowly]3 [he took off]4 [his cap]5.|[他看着]1[美玲]2，[慢慢地]3[脱下]4[帽子]5。
+370|din|[She]1 [is very clever]2. [The girl]3 [with the notebook]4.|[这个]1[拿笔记本的]4[女孩]3，[真聪明]2。
+== sc05
+010|jun*|[We walked]1 [to the principal's office]2 [together]3. [It was]4 [the same corridor]5.|[我们一起]3[走]1[去校长的办公室]2。[还是]4[同一条走廊]5。
+020|jun*|[At the door]1, [Pak Din's hand]2 [went up]3. [It stayed there]4.|[在门口]1，[丁伯伯的手]2[举起来]3。[它停在那里]4。
+030|din|[Forty years]1, and [I cannot knock]2 [on a door]3.|[四十年了]1，[我]2还是[不敢敲]2[一扇门]3。
+040|jun~|[I know that hand]1. [It was mine]2 [yesterday]3.|[我认得那只手]1。[昨天]3[它是我的]2。
+050|aiman|[Shall I]1 [do it]2? [I am good at]3 [moving first]4.|[要不要我]1[来]2？[我很会]3[先冲]4。
+060|jun|[No]1. [It is]2 [his voice]3. Pak Din, [take your time]4.|[不]1。[那是]2[他自己的声音]3。丁伯伯，[慢慢来]4。
+070|jun|But [you have]1 [five minutes]2.|可是[您只有]1[五分钟]2。
+080|jun*|[At last]1 [he laughed]2, [and his hand]3 [did the rest]4.|[他终于]1[笑了]2，[然后他的手]3[自己敲了下去]4。
+090|rohana|[Come in]1. [Oh]2. [Pak Din]3.|[进来]1。[噢]2。[丁伯伯]3。
+100|din|Puan. [In 1987]1 [I moved your envelope]2. [It is still]3 [in the box]4.|校长。[一九八七年]1，[我动了您的信封]2。[它还]3[在箱子里]4。
+110|din|[You did not lose it]1. [You did not take it]2. [I knew]3, and [I said nothing]4.|[您没有弄丢它]1。[您也没有拿]2。[我知道]3，[我却什么也没说]4。
+120|jun*|[Puan Rohana]1 [sat down]2 [very slowly]3.|[罗哈娜校长]1[很慢很慢地]3[坐下]2。
+130|rohana|[Under the lid]1?|[在盖子下面]1？
+140|din|[Under the lid]1. [I wanted]2 [to keep it safe]3.|[在盖子下面]1。[我想]2[好好保管它]3。
+150|rohana|[I was fourteen]1. [They searched]2 [my bag]3 [in front of my class]4.|[我那时十四岁]1。[他们]2[在全班同学面前]4[搜查]2[我的书包]3。
+160|rohana|[My best friend]1 [asked me]2 [one thing]3: “[How much]4 [did you spend]5?”|[我最好的朋友]1[问了我]2[一句话]3：“[你花了]5[多少]4？”
+165|rohana|[We argued]1. [I walked away]2. [I never told him]3 [how much it hurt]4.|[我们争吵了]1。[我走开了]2。[我从来没有告诉他]3[那有多痛]4。
+170|jun*|[She said it]1 [without a tear]2. [That]3 [was worse]4.|[她说这些话时]1[没有眼泪]2。[那]3[更让人难过]4。
+180|din|[I do not ask you]1 [to forgive me]2.|[我不求您]1[原谅我]2。
+190|rohana|[Good]1. [Because]2 [I do not know]3 [if I can]4.|[很好]1。[因为]2[我不知道]3[我能不能]4。
+200|rohana|[Your teacher]1 [asked me]2 [about that box]3. [I said]4 [nobody knew]5.|[你们的老师]1[问过我]2[那个箱子的事]3。[我说]4[没有人知道]5。
+210|rohana|[That]1 [was not honest]2. So [I kept]3 [a secret]4 [too]5.|[那]1[不诚实]2。所以[我也]5[藏着]3[一个秘密]4。
+220|aiman|[One]1.|[一]1。
+230|mei|Aiman!|艾曼！
+240|rohana|[One what]1?|[一什么]1？
+250|jun|[One honest thing]1, Puan. [We are]2 [counting them]3.|校长，是[一件诚实的事]1。[我们在]2[数]3。
+260|jun*|[For a second]1, [I saw]2 [the girl from 1987]3. [She almost smiled]4.|[有一秒钟]1，[我看见了]2[一九八七年的那个女孩]3。[她差点笑了]4。
+270|din|[This]1 [belongs to]2 [you]3.|[这]1[是]2[您]3[的]2。
+280|jun*|[He put]1 [the small key]2 [on her desk]3. [His belt]4 [looked empty]5 [without it]6.|[他把]1[小钥匙]2[放在她的桌子上]3。[没有了它]6，[他的腰带]4[看起来空空的]5。
+290|kavi|Puan, [can we open]1 [the box]2 [now]3?|校长，[现在]3[我们可以打开]1[箱子]2了吗？
+300|rohana|[Not yet]1. [I have waited]2 [forty years]3. [I need]4 [a few more days]5.|[还不行]1。[我等了]2[四十年]3。[我还需要]4[几天]5。
+310|jun*|[She opened]1 [a drawer]2. [Under some old papers]3 [there was]4 [half a photograph]5.|[她打开]1[抽屉]2。[一些旧纸下面]3[有]4[半张照片]5。
+320|rohana|[I will not open it]1 [without my best friend]2. [It is]3 [our box]4.|[没有我最好的朋友]2，[我不会打开它]1。[它是]3[我们的箱子]4。
+330|jun*|[In the photograph]1, [a boy]2 [was laughing]3. [He had]4 [a big lock]5 [in his hands]6.|[照片里]1，[一个男孩]2[在笑]3。[他手里]6[拿着]4[一把大锁]5。
+340|mei|[Where is he now]1, Puan?|校长，[他现在在哪里]1？
+350|rohana|[I never looked for him]1. [I was]2 [too proud]3.|[我从来没有找过他]1。[我]2[太骄傲了]3。
+360|jun*|[Outside]1, [Aiman]2 [pulled out]3 [the white envelope]4 and [held it out]5 [to me]6.|[在外面]1，[艾曼]2[拉出]3[那个白色信封]4，[递]5[给我]6。
+370|aiman|[Ninety ringgit]1. [You look after it]2 [from now on]3, Mr Bank.|[九十令吉]1。银行先生，[从现在起]3[你来照顾它]2。
+380|jun|[You trust me]1?|[你信任我]1？
+390|aiman|[I counted]1. [Three things]2. [One to them]3, [one to me]4, [one to Pak Din]5.|[我数过了]1。[三件]2。[一件对他们说]3，[一件对我说]4，[一件对丁伯伯说]5。
+400|aiman|[Lose it]1, and [I will shout]2.|[你要是弄丢了]1，[我就大喊]2。
+410|jun*|[The envelope]1 [was warm]2 [from his pocket]3. [This time]4 [I could look at his face]5.|[信封]1[在他的口袋里]3[捂得很暖]2。[这一次]4，[我敢看他的脸了]5。
+415|jun*|[Behind him]1, [Kavitha clapped]2. [Mei Ling clapped]3 [too]4, [very softly]5.|[在他身后]1，[卡薇塔鼓起掌来]2。[美玲]3[也]4[轻轻地]5[鼓起掌来]3。
+420|jun~|But [that boy]1 [with the lock]2... [I compared him]3 [with every face I knew]4.|可是，[那个]1[拿着锁的]2[男孩]1……[我把他]3和[我认识的每张脸]4[比较]3。
+430|jun~|[Where]1 [have I seen]2 [those eyes]3?|[那双眼睛]3，[我]2[在哪里]1[见过]2呢？
+

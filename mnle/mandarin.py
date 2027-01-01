@@ -83,6 +83,9 @@ def reading(word, text="", start=0):
     for phrase, part, syl in reviewed()["context"]:
         if part == word and any(m.start() + phrase.index(part) == start for m in re.finditer(phrase, text)):
             return syl.split(), None
+    for pattern, syl in reviewed()["pattern"]:
+        if any(m["x"] == word and m.start("x") == start for m in re.finditer(pattern, text)):
+            return syl.split(), None
     fixed = reviewed()["words"].get(word) or reviewed()["single"].get(word)
     if fixed:
         return fixed.split(), None

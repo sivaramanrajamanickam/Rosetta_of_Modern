@@ -54,7 +54,7 @@ key,钥匙,1
 draw,画,1
 shiny,亮,1
 cover,盖住,1
-afraid,害怕,1
+afraid,害怕/怕,1
 apologise,道歉,1
 worry,担心,1
 borrow,借,1
@@ -84,7 +84,7 @@ write down,写下,1
 belong to,是…的,1
 for years,好多年,1
 all the time,一直,1
-hold out,递来,1
+hold out,递来/递过去/递给,1
 read aloud,大声朗读,1
 budget,预算,2
 spend,花/花费,2
@@ -93,7 +93,7 @@ cost,花费/要花/费用,2
 price,价格/价钱,2
 cheap,便宜,2
 expensive,贵,2
-afford,负担得起/买得起,2
+afford,负担得起/买得起/负担不起,2
 compare,比较,2
 choose,选择/选,2
 receipt,收据,2
@@ -132,3 +132,5 @@ strong,结实,2
 warm,暖,2
 alone,独自,2
 protect,保护,3
+might,可能/也许,4
+without,没有/不用,4

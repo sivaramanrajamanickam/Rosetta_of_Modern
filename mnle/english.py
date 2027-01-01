@@ -10,7 +10,7 @@ WORD = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*")
 FIXED = {
     "left": "left", "lost": "lost", "locked": "locked", "found": "find", "saw": "see", "felt": "feel",
     "bigger": "big", "me": "i", "my": "my", "is": "be", "are": "be", "was": "be", "were": "be", "am": "be",
-    "has": "have", "had": "have", "did": "do", "does": "do", "better": "good", "best": "good",
+    "has": "have", "had": "have", "did": "do", "does": "do", "better": "good", "best": "good", "worse": "bad", "worst": "bad",
     "news": "news", "goods": "goods", "outing": "outing", "kilogramme": "kilogram", "tiring": "tiring", "his": "his", "her": "her", "us": "we", "them": "they", "him": "he",
 }
 # Malaysian schools use British spelling. Both spellings count as one word.

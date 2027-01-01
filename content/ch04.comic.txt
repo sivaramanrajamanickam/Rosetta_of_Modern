@@ -1,0 +1,174 @@
+# The pictures of Chapter 4. The format is explained at the top of ch01.comic.txt.
+== sc01 office day
+010|wide|rohana 1120< hips neutral; jun 260 hold worried; mei 520 idle worried; kavi 780 idle surprised
+020|close|rohana . hips neutral
+040|wide|rohana 1240< idle neutral; jun 300 idle worried; mei 540 idle neutral; kavi 780 idle neutral
+050|close|jun . think sad
+060|close|rohana . point neutral
+070|close|jun . think worried
+080|two|jun 560 point neutral; rohana 1060< idle neutral; -mei; -kavi
+100|close|jun . shrug worried
+110|close|rohana . hold surprised
+120|show key
+130|two|mei 700 hold neutral; rohana 1160< think worried; -jun
+140|close|rohana . think sad
+150|two|kavi 660 wave happy; -mei
+170|close|kavi . point think
+180|wide|rohana 1240 think sad; kavi 660 idle worried; jun 260 idle worried; mei 460 idle think
+190|close|rohana . block neutral
+200|two|mei 760 shrug surprised; -kavi; -jun
+210|close|rohana 1200< hips neutral
+220|two|mei . idle worried; rohana . point neutral
+240|two|kavi 720 cheer angry; -mei
+250|close|rohana . idle neutral
+260|two|rohana . point think; kavi . idle sad
+270|wide|rohana 1240< wave neutral; kavi 720 idle sad; mei 480 idle surprised; jun 240 idle sad
+-- corridor day
+280|wide|mei 800 think surprised; jun 420 idle neutral; kavi 1160< idle sad; -rohana
+290|close|mei . point surprised
+300|two|kavi . shrug neutral
+310|show lock
+320|close|mei . point think
+330|group|kavi . fall surprised; mei . point surprised; jun . idle surprised||TOK!
+340|close|jun . think surprised
+== sc02 bus evening
+010|wide|jun 360 idle sad; mei 800 idle sad; kavi 1240< idle worried
+020|close|kavi . hold worried||BEEP BEEP
+025|wide|kavi . think sad
+030|two|kavi . shrug neutral; mei . idle neutral
+050|close|jun . sorry worried
+060|close|mei . hips neutral
+070|close|jun . think worried
+080|show key
+090|two|jun . point worried; mei . idle neutral
+100|close|kavi . point think
+110|two|jun . sorry sad; kavi 820< idle think; -mei
+120|two|mei 820< idle think; -kavi
+130|close|jun . idle sad
+150|wide|jun . idle sad; mei . idle sad; kavi 1240< idle sad||VROOM
+160|close|mei . hold sad
+180|two|jun . sorry sad; mei . idle sad
+190|close|mei . hips neutral
+200|close|jun . think surprised
+210|close|kavi . sorry sad
+230|group|mei . point neutral; jun . idle neutral; kavi . shrug worried
+240|two|jun . hold worried; mei . idle think
+260|close|jun . hold sad
+270|two|kavi 860< point surprised; -mei
+280|close|jun . idle neutral
+290|two|mei 860< idle neutral; -kavi
+300|close|kavi 1180 cheer laugh
+310|wide|mei 1000< wave neutral; jun 620 walk happy; kavi 1300 idle happy
+== sc03 home night
+010|wide|jun 620 idle sad||CRACK!
+020|show coins
+-- field morning
+030|wide|aiman 1120 kick angry; jun 320 hold worried|ball
+040|close|jun . think worried
+045|two|jun 520 hold worried; aiman . idle angry
+050|wide|aiman . kick angry|ball|THUD!
+060|two|jun . hold worried; aiman 1000< hips angry|none
+080|close|aiman . point neutral
+090|close|jun . hold worried
+100|close|aiman . hips angry
+110|close|jun . think worried
+120|two|aiman . punch angry; jun . block surprised
+130|show coins|||CLINK!
+140|wide|jun 620 fall worried; aiman 1000< fall neutral
+160|close|aiman . fall sad
+180|two|aiman . fall sad; jun . fall sad
+190|close|aiman . punch angry
+200|close|jun . think sad
+210|two|jun . sorry sad; aiman . idle sad
+220|close|aiman . point neutral
+230|close|jun . sorry worried
+240|two|aiman . think surprised
+250|close|aiman . shrug neutral
+260|wide|jun 620 idle laugh; aiman 1000< hips laugh
+270|close|jun . sorry worried
+280|close|aiman . hips neutral
+290|two|jun . shrug worried; aiman . idle neutral
+300|close|aiman . point happy
+310|wide|aiman 1000< hold neutral; jun 620 hold happy|none|RING!
+320|close|aiman . wave neutral
+330|close|jun . idle happy
+== sc04 room9 day
+010|wide|din 1260< idle neutral; jun 240 idle worried; mei 480 hold neutral; aiman 720 idle sad; kavi 960 hold neutral|box
+020|two|din . fall neutral; kavi . idle neutral|boards
+030|close|jun . think worried
+040|two|jun 820 sorry worried; din 1260< idle surprised; -mei; -kavi; -aiman|box
+050|close|aiman 640 point neutral
+060|two|din . shrug surprised; aiman . point neutral; -jun
+080|close|aiman . sorry sad
+090|close|din . idle happy
+100|two|mei 760 point worried; -aiman
+110|wide|din . idle surprised; mei . idle worried||TINK
+115|show fan
+120|close|din . think sad
+130|wide|din 1240< point sad; jun 220 idle think; mei 460 hold think; aiman 700 idle think; kavi 940 hold think|box
+140|show envelope
+150|show key
+160|two|aiman 760 cheer surprised; mei 1060< block neutral; -din; -jun; -kavi
+180|close|aiman . sorry neutral
+190|close|din 1240< think sad; -aiman; -mei
+210|group|kavi 1000< hold worried; aiman 620 sorry sad; mei 300 idle sad; -din
+220|two|kavi 800 point worried; din 1240< idle sad; -aiman; -mei
+240|wide|jun 300 idle surprised; mei 540 idle surprised; kavi 800 idle surprised; din 1240< idle sad|box
+250|show envelope
+260|show box|||CLICK
+270|close|din . idle sad
+280|two|mei . hold worried; -kavi; -jun
+290|show key
+300|two|kavi 820 shrug sad; -mei
+310|close|din . sorry sad
+320|close|din . shrug sad
+330|close|jun 420 think surprised; -kavi
+350|two|mei 820 point think; din . idle surprised; -jun
+360|wide|mei 760 hold think; jun 320 idle surprised; aiman 540 idle surprised; kavi 980 idle surprised; din 1280< hold sad|box
+370|close|din . point happy
+== sc05 corridor day
+010|wide|din 980 walk worried; jun 760 walk neutral; mei 540 walk neutral; kavi 320 walk neutral; aiman 1200 walk neutral
+020|two|din 1080 punch worried; jun 760 idle worried; -mei; -kavi; -aiman
+030|close|din . idle sad
+040|close|jun . think sad
+050|two|aiman 820 power happy; din . idle worried; -jun
+060|two|jun 760 block neutral; -aiman
+070|close|jun . point happy
+080|two|din . punch laugh; jun . idle happy||KNOCK KNOCK
+-- office day
+090|wide|rohana 1180< idle surprised; din 820 sorry worried; jun 300 idle worried; mei 540 idle worried
+100|close|din . sorry sad
+110|two|din . sorry sad; rohana . idle surprised
+120|close|rohana . think sad
+130|show envelope
+140|two|din . sorry sad; rohana . think sad
+150|close|rohana . idle sad
+160|close|rohana . think sad
+170|two|jun 760 idle sad; rohana . idle sad; -din; -mei
+180|two|din 820 sorry sad; -jun
+190|close|rohana . idle neutral
+200|two|rohana . hold neutral
+220|close|aiman 560 point neutral
+230|two|mei 300 block surprised; aiman . idle surprised
+240|close|rohana . shrug surprised
+250|two|jun 760 sorry neutral; rohana . idle neutral; -aiman; -mei; -din
+260|close|rohana . idle happy
+270|two|din 860 hold neutral; rohana . idle neutral; -jun
+280|show key
+290|two|kavi 800 cheer happy; -din
+300|close|rohana . block neutral
+310|show photo
+320|close|rohana . hold sad
+330|show photo
+340|two|mei 800 point think; rohana . hold sad; -kavi
+350|close|rohana . think sad
+-- corridor evening
+360|wide|aiman 980< hold neutral; jun 560 idle surprised; mei 240 idle happy; kavi 1300< idle happy; -rohana
+370|show envelope
+380|close|jun . shrug surprised
+390|two|aiman . point happy; jun . idle happy
+400|close|aiman . hips laugh
+410|two|jun . hold happy; aiman . idle happy
+415|group|kavi . cheer laugh; mei . cheer happy; aiman . idle happy; jun . hold happy||CLAP CLAP!
+420|close|jun . think think
+430|show photo

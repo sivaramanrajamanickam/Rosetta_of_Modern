@@ -414,7 +414,7 @@
    "name": "Uncle Goh",
    "zh": "吴叔叔",
    "form": "Shopkeeper",
-   "age": 70,
+   "age": 57,
    "role": "The locksmith",
    "look": {
     "skin": "#efc49a",
@@ -433,6 +433,45 @@
    "goal": "To see every old lock opened by its own key",
    "fear": "That nobody will learn his trade",
    "catch": "",
+   "own": true,
+   "past": "His full name is Goh Ah Seng. He was a pupil of St Aidan’s in 1987 and blamed his best friend for the missing money. His hair turned white early.",
+   "voice": {
+    "pitch": 0.74,
+    "rate": 0.84,
+    "g": "m"
+   }
+  },
+  "rohana": {
+   "name": "Puan Rohana",
+   "zh": "罗哈娜校长",
+   "form": "Staff",
+   "age": 54,
+   "role": "The principal",
+   "look": {
+    "skin": "#d2a077",
+    "hair": "tudung",
+    "scarf": "#c9b6e4",
+    "hairColor": "#33251f",
+    "outfit": "teacher",
+    "accent": "#6d4aa8",
+    "eyes": "#33241c",
+    "glasses": true
+   },
+   "voice": {
+    "pitch": 0.88,
+    "rate": 0.88,
+    "g": "f"
+   },
+   "person": "Small, calm and exact. People go quiet when she speaks. She hides an old hurt behind good manners.",
+   "strong": "Fair and careful",
+   "weak": "Too proud to ask",
+   "likes": "Strong tea, old books",
+   "goal": "To keep both schools safe, and to stop thinking about 1987",
+   "fear": "Being called a thief again",
+   "catch": "",
+   "past": "She was a pupil of St Clare’s in 1987 and kept the key of the first club in Room 9. The club’s money disappeared and everybody blamed her. Three years ago she came back as the principal.",
+   "ties": "Pak Din knew the truth and was silent. Uncle Goh was her best friend.",
+   "talk": "Short, polite, complete sentences. She never raises her voice.",
    "own": true
   }
  }

@@ -1,0 +1,9 @@
+# The format is explained at the top of ch01.quiz.txt.
+ask|sc01-260,sc01-310|Why is “turn the key twice” a real clue?|Nobody told the principal this, so she must know the lock.|It is written on the box.|The locksmith told everybody.|Pak Din says it every day.
+ask|sc02-130,sc02-140|Why did Jun Wei say nothing about the key?|He was afraid to lose his first good friends.|He wanted to keep the money.|He forgot about it.|Pak Din told him to be quiet.
+ask|sc03-120,sc03-300|What does Aiman want more than forty ringgit?|A reason, and honest words|A new ball|An expensive present|A letter from the principal
+ask|sc04-260,sc04-270|What did Pak Din do with the envelope in 1987?|He locked it in the box and left no note.|He took it home to his mother.|He gave it to the principal.|He lost it in the corridor.
+ask|sc04-310,sc04-325|Why did Pak Din not explain it later?|He was new and afraid to lose his job.|He did not know who was blamed.|He wanted the money.|He could not find the key.
+ask|sc05-360,sc05-390|How does Aiman show that he trusts Jun Wei again?|He gives him the club's money to look after.|He buys him lunch.|He gives him the small key.|He writes him a letter.
+say|sc02-190,sc03-280,sc05-390
+write|misunderstand,explain,forgive|Write about a misunderstanding between two friends. What happened? How did they repair it?

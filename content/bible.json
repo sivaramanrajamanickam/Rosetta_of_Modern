@@ -29,7 +29,8 @@
   "kavi",
   "salmah",
   "din",
-  "goh"
+  "goh",
+  "rohana"
  ],
  "fixed_names": {
   "Jun Wei": "俊伟",
@@ -44,9 +45,11 @@
   "St Clare's": "圣克莱尔",
   "Class 1 Amanah": "中一诚信班",
   "1987": "一九八七",
-  "Uncle Goh": "吴叔叔"
+  "Uncle Goh": "吴叔叔",
+  "Puan Rohana": "罗哈娜校长"
  },
  "places": {
+  "office": "The principal's office",
   "corridor": "Main corridor, St Aidan's",
   "class_1a": "Class 1 Amanah, upstairs",
   "room_9": "Room 9, the end of the oldest corridor",
@@ -114,6 +117,11 @@
   }
  },
  "knowledge": {
+  "k_turn_twice": "The lock of the box only opens when the key is turned twice",
+  "k_box_goes": "The principal wants the box in the storeroom on Monday and nobody may open it",
+  "k_1987_truth": "In 1987 Pak Din put the club's envelope in the box to protect it and left no note, and a girl was blamed",
+  "k_girl": "Puan Rohana is the girl who was blamed in 1987",
+  "k_boy_photo": "Her best friend is a boy with a big lock in half a photograph",
   "k_din_took_it": "Pak Din took the notebook so that nobody would read Jun Wei's secret before Jun Wei could say it himself",
   "k_din_silent": "In 1987 Pak Din knew something, stayed silent, and is still sorry about it",
   "k_din_oils": "Pak Din is the person who still oils the lock of the box",
@@ -143,7 +151,8 @@
    "id": "t_pakdin",
    "question": "Why did Pak Din hide the key?",
    "opened": "sc05",
-   "resolve_in": 4
+   "resolve_in": 4,
+   "resolved": "ch04"
   },
   {
    "id": "t_notebook",
@@ -184,19 +193,27 @@
    "id": "t_1987",
    "question": "What did Pak Din not say in 1987?",
    "resolve_in": 4,
-   "opened": "ch03"
+   "opened": "ch03",
+   "resolved": "ch04"
   },
   {
    "id": "t_aiman",
    "question": "Will Aiman trust Jun Wei again?",
    "resolve_in": 4,
-   "opened": "ch03"
+   "opened": "ch03",
+   "resolved": "ch04"
   },
   {
    "id": "t_principal",
    "question": "What does the principal know about 1987?",
    "resolve_in": 5,
    "opened": "ch03"
+  },
+  {
+   "id": "t_boy",
+   "question": "Who is the boy with the lock in the photograph?",
+   "resolve_in": 5,
+   "opened": "ch04"
   }
  ],
  "chapters": [
@@ -1035,8 +1052,325 @@
     "en": "A Misunderstanding",
     "zh": "一场误会"
    },
-   "status": "planned",
-   "aim": "Feelings, explaining, apologising and reported speech."
+   "status": "draft",
+   "grammar": [
+    "Past simple",
+    "Reported speech with said and told"
+   ],
+   "standards": [],
+   "standards_zh": [
+    "1.1.1",
+    "3.1.1",
+    "3.1.2"
+   ],
+   "file": "ch04.txt",
+   "idea": "The principal heard the number 1987 and wants the box gone by Monday. She knows something that only an owner of the key can know. Jun Wei learns that saying sorry with money or paper is not enough, and earns Aiman's trust one honest thing at a time. Pak Din tells what he hid for forty years: he moved the club's money to protect it, left no note, and a girl was blamed. That girl is the principal. Plot chosen by Claude.",
+   "scenes": [
+    {
+     "id": "sc01",
+     "title": {
+      "en": "Turn It Twice",
+      "zh": "转两次"
+     },
+     "day": 4,
+     "time": "16:40",
+     "place": "office",
+     "cast": [
+      "rohana",
+      "jun",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "The principal wants the box gone, and she gives away that she knows it.",
+     "events": "The principal calls the three friends into her office and asks who said 1987. Jun Wei answers this time. She learns that Pak Din kept the key. She forbids them to open the box: on Monday it goes to the storeroom. Before they leave she warns them that the lock only opens when the key is turned twice. Mei Ling notices that nobody ever told them that.",
+     "needs": {
+      "jun.secret": "told to the club"
+     },
+     "introduces": [],
+     "sets": {
+      "story.year": "2027",
+      "box_1987.plan": "storeroom on Monday, nobody may open it"
+     },
+     "learns": {
+      "rohana": [
+       "k_key_1987",
+       "k_box"
+      ],
+      "jun": [
+       "k_turn_twice",
+       "k_box_goes"
+      ],
+      "mei": [
+       "k_turn_twice",
+       "k_box_goes"
+      ],
+      "kavi": [
+       "k_turn_twice",
+       "k_box_goes"
+      ]
+     },
+     "uses": {
+      "mei": [
+       "k_key_1987"
+      ]
+     },
+     "words": [
+      "locked",
+      "belong to",
+      "reporter",
+      "clue",
+      "storeroom",
+      "meet",
+      "might",
+      "afford",
+      "introduce",
+      "organise",
+      "choose",
+      "plug"
+     ],
+     "picture": {
+      "alt": "The principal stands at her window. Jun Wei, Mei Ling and Kavitha stand in front of her desk."
+     }
+    },
+    {
+     "id": "sc02",
+     "title": {
+      "en": "Both Are Facts",
+      "zh": "两个都是事实"
+     },
+     "day": 4,
+     "time": "17:20",
+     "place": "bus_stop",
+     "cast": [
+      "jun",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "Jun Wei explains himself, and learns that a friend can be angry and still be a friend.",
+     "events": "Aiman does not answer his phone. Jun Wei apologises, and Mei Ling asks him to explain it from the beginning. He says that he was afraid to lose them. Mei Ling is angry and still his friend. Kavitha is ashamed that she blamed Aiman without evidence. Jun Wei writes a message to Aiman, reads it aloud and deletes it. He will talk to him tomorrow.",
+     "needs": {
+      "aiman.trusts_jun": "no"
+     },
+     "introduces": [],
+     "sets": {
+      "mei.feels": "angry and still a friend"
+     },
+     "learns": {},
+     "uses": {
+      "jun": [
+       "k_key_1987"
+      ]
+     },
+     "words": [
+      "apologise",
+      "explain",
+      "lose",
+      "lend",
+      "trust",
+      "evidence",
+      "missing",
+      "receipt",
+      "read aloud",
+      "cover",
+      "at once",
+      "without"
+     ],
+     "picture": {
+      "alt": "Three friends stand at the bus stop in the evening light. Nobody smiles."
+     }
+    },
+    {
+     "id": "sc03",
+     "title": {
+      "en": "Forty Ringgit in Coins",
+      "zh": "四十令吉的硬币"
+     },
+     "day": 5,
+     "time": "07:00",
+     "place": "field",
+     "cast": [
+      "jun",
+      "aiman"
+     ],
+     "purpose": "Aiman does not want money, he wants a reason.",
+     "events": "Jun Wei breaks his money box and brings Aiman forty ringgit in coins. Aiman thinks that Jun Wei wants to buy his friendship and is angrier. The bag opens and they collect the coins together. Aiman tells him that his own team once hid the truth from him for three weeks. Jun Wei gives the real reason: he was afraid that Aiman would shout. Aiman forgives him, but trust will take longer: one honest thing at a time.",
+     "needs": {
+      "aiman.trusts_jun": "no"
+     },
+     "introduces": [],
+     "sets": {
+      "aiman.forgave_jun": "yes"
+     },
+     "learns": {},
+     "uses": {},
+     "words": [
+      "save",
+      "coin",
+      "hold out",
+      "collect",
+      "forgive",
+      "suspect",
+      "alone",
+      "lesson",
+      "borrow",
+      "practise",
+      "compare"
+     ],
+     "picture": {
+      "alt": "On the wet field, Jun Wei and Aiman collect coins from the grass."
+     }
+    },
+    {
+     "id": "sc04",
+     "title": {
+      "en": "What Pak Din Did Not Say",
+      "zh": "丁伯伯没有说的话"
+     },
+     "day": 5,
+     "time": "14:40",
+     "place": "room_9",
+     "cast": [
+      "din",
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "Pak Din tells the truth about 1987.",
+     "events": "The friends stand in front of Pak Din. Jun Wei tells him at once that the others and the principal know about the key. Aiman apologises for calling him a thief. Pak Din tells them about the club of 1987, the hundred ringgit and the girl who kept the key. He put the envelope in the box to protect it, went home to his sick mother and left no note. When he came back, the club was finished. He was new and afraid, and he said nothing for forty years. Mei Ling asks if the girl knows that the key must be turned twice.",
+     "needs": {
+      "aiman.forgave_jun": "yes",
+      "box_1987.place": "room_9"
+     },
+     "introduces": [],
+     "sets": {
+      "din.secret": "told to the club"
+     },
+     "learns": {
+      "din": [
+       "k_box_goes",
+       "k_1987_truth"
+      ],
+      "aiman": [
+       "k_box_goes",
+       "k_1987_truth",
+       "k_turn_twice"
+      ],
+      "jun": [
+       "k_1987_truth"
+      ],
+      "mei": [
+       "k_1987_truth"
+      ],
+      "kavi": [
+       "k_1987_truth"
+      ]
+     },
+     "uses": {
+      "mei": [
+       "k_turn_twice",
+       "k_box_goes"
+      ],
+      "din": [
+       "k_jun_knows"
+      ]
+     },
+     "words": [
+      "loose",
+      "board",
+      "screw",
+      "search",
+      "envelope",
+      "protect",
+      "lid",
+      "honest",
+      "misunderstand",
+      "dust",
+      "at least",
+      "enough"
+     ],
+     "picture": {
+      "alt": "Pak Din sits beside the box in Room 9 and talks. The four friends listen."
+     }
+    },
+    {
+     "id": "sc05",
+     "title": {
+      "en": "Half a Photograph",
+      "zh": "半张照片"
+     },
+     "day": 5,
+     "time": "15:30",
+     "place": "office",
+     "cast": [
+      "din",
+      "rohana",
+      "jun",
+      "aiman",
+      "mei",
+      "kavi"
+     ],
+     "purpose": "Pak Din says it to the right person, and the box gets a second owner.",
+     "events": "Pak Din cannot knock. Jun Wei gives him back his own words: you have five minutes. He tells Puan Rohana that the envelope is in the box and that he knew she was honest. She remembers how her best friend blamed her, and she does not know if she can forgive. She admits that she kept a secret too. Pak Din gives her the key. She will not open the box without her best friend, and shows half a photograph of a boy with a big lock. Aiman gives Jun Wei the club's envelope to look after. Jun Wei has seen the boy's eyes before.",
+     "needs": {
+      "din.secret": "told to the club",
+      "envelope.holder": "aiman"
+     },
+     "introduces": [],
+     "sets": {
+      "box_1987.plan": "Puan Rohana will open it only with her best friend",
+      "small_key.holder": "rohana",
+      "envelope.holder": "jun",
+      "aiman.trusts_jun": "yes, he lets him look after the money"
+     },
+     "learns": {
+      "rohana": [
+       "k_1987_truth"
+      ],
+      "din": [
+       "k_girl",
+       "k_boy_photo"
+      ],
+      "jun": [
+       "k_girl",
+       "k_boy_photo"
+      ],
+      "aiman": [
+       "k_girl",
+       "k_boy_photo"
+      ],
+      "mei": [
+       "k_girl",
+       "k_boy_photo"
+      ],
+      "kavi": [
+       "k_girl",
+       "k_boy_photo"
+      ]
+     },
+     "uses": {
+      "din": [
+       "k_1987_truth"
+      ]
+     },
+     "words": [
+      "secret",
+      "spend",
+      "strong",
+      "warm",
+      "at last",
+      "important",
+      "expensive",
+      "argue",
+      "clap",
+      "visit",
+      "poster"
+     ],
+     "picture": {
+      "alt": "Pak Din holds out a small key to Puan Rohana across her desk."
+     }
+    }
+   ]
   },
   {
    "no": 5,
