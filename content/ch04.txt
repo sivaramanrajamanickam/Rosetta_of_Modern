@@ -1,4 +1,4 @@
-# Chapter 4. Written by the generator from the teacher's idea. The format is explained at the top of ch01.txt.
+# Chapter 4. Written by Claude. The format is explained at the top of ch01.txt.
 == sc01
 010|jun*|[Nobody]1 [answered]2 [the principal]3.|[没有人]1[回答]2[校长]3。
 020|jun*|[Puan Rohana]1 is [a small woman]2, but [the whole corridor]3 [waited for her]4.|[罗哈娜校长]1[个子很小]2，可是[整条走廊]3都[在等她说话]4。
@@ -36,11 +36,11 @@
 330|jun*|[Kavitha's pen]1 [fell on the floor]2. [That]3 was [a real clue]4.|[卡薇塔的笔]1[掉在地上]2。[那]3是[一条真正的线索]4。
 340|jun~|[She has opened it]1 [before]2. [She has opened it]1 [with her own hand]3.|[她]1[以前]2[打开过它]1。[她亲手]3[打开过它]1。
 == sc02
-010|jun*|[At the bus stop]1, [nobody]2 [sat down]3.|[在巴士站]1，[没有人]2[坐下]3。
-020|jun*|[Kavitha]1 [called]2 [Aiman]3 [four times]4. [Four times]4, [nobody answered]5.|[卡薇塔]1[打了四次]4[电话]2给[艾曼]3。[四次]4都[没有人接]5。
-025|jun*|[She read]1 [the same poster]2 [three times]3, because [nobody spoke]4.|[她把同一张海报]2[看了]1[三遍]3，因为[没有人说话]4。
+010|jun*|[At the bus stop]1, [we all stayed]2 [on our feet]3.|[在巴士站]1，[我们都]2[站着]3。
+020|jun*|[Kavitha]1 [called]2 [Aiman]3 [four times]4. [Four times]4, [no answer]5.|[卡薇塔]1[打了四次]4[电话]2给[艾曼]3。[四次]4都[没有回答]5。
+025|jun*|[She read]1 [the same poster]2 [three times]3, because [we were all silent]4.|[她把同一张海报]2[看了]1[三遍]3，因为[我们都很安静]4。
 030|kavi|[His phone]1 is [on]2. [He]3 is [off]4.|[他的手机]1[开着]2。[他这个人]3[关机了]4。
-040|jun*|[It was]1 [a good joke]2. [Nobody]3 [laughed]4.|[那是]1[一个好笑话]2。[没有人]3[笑]4。
+040|jun*|[It was]1 [a good joke]2. [We were too sad]3 [to laugh]4.|[那是]1[一个好笑话]2。[我们难过得]3[笑不出来]4。
 050|jun|Mei Ling. Kavitha. [I want]1 [to apologise]2 [properly]3.|美玲，卡薇塔。[我想]1[好好地]3[道歉]2。
 060|mei|[Then]1 [explain it]2 [first]3. [From the beginning]4.|[那么]1，[先]3[解释]2。[从头说起]4。
 070|jun~|[From the beginning]1. [In English]2. [Without]3 [the notebook]4.|[从头说起]1。[用英语]2。[没有]3[笔记本]4。
@@ -114,7 +114,7 @@
 070|aiman|[One honest thing]1. [He is paying me back]2.|[一件诚实的事]1。[他在还我]2。
 080|aiman|And now [it is my turn]1. [I called you]2 [a thief]3. [I apologise]4, Pak Din.|现在[轮到我了]1。[我说您是]2[小偷]3。丁伯伯，[我向您道歉]4。
 090|din|[Move first]1, [say sorry later]2. [At least]3 [you say it]4.|[先冲]1，[后说对不起]2。[至少]3[你说了]4。
-100|mei|Pak Din, [the box]1 [goes to the storeroom]2 [on Monday]3. [Nobody may open it]4.|丁伯伯，[星期一]3[箱子]1[要搬去储藏室]2。[谁也不可以打开它]4。
+100|mei|Pak Din, [the box]1 [goes to the storeroom]2 [on Monday]3. [We may not open it]4.|丁伯伯，[星期一]3[箱子]1[要搬去储藏室]2。[我们不可以打开它]4。
 110|jun*|[Pak Din]1 [put down]2 [his screwdriver]3. [One screw]4 [rolled across the floor]5.|[丁伯伯]1[放下]2[螺丝刀]3。[一颗螺丝]4[滚过地板]5。
 115|jun*|[Mei Ling]1 [pulled out]2 [the plug of the fan]3. [Now]4 [we could hear]5 [every word]6.|[美玲]1[拔掉]2[风扇的插头]3。[现在]4[我们听得见]5[每一个字]6。
 120|din|[Then]1 [I have waited]2 [too long]3. [Sit]4, children.|[那么]1，[我等得]2[太久了]3。孩子们，[坐]4。

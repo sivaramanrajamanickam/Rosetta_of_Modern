@@ -4,6 +4,7 @@ import re
 import shutil
 
 import pytest
+from wordfreq import zipf_frequency
 
 from mnle import build, comic, coverage, curriculum, generate, next_chapter, pairs, practice, schedule, story, textbooks
 from mnle.english import find_lexeme, lemma, tokenize
@@ -181,7 +182,7 @@ def test_generator_corrects_once():
 
 def test_the_writer_is_told_the_facts():
     text = generate.make_prompt(PLAN["scene"], BIBLE, CAST, "", ["budget"], [], STORY.state)
-    assert '"money.left": "90"' in text and "That small key has 1987 on it" in text
+    assert '"money.left": "50"' in text and "That small key has 1987 on it" in text
 
 
 # ---- package ----
@@ -253,13 +254,13 @@ def test_a_plan_that_fits_the_story_passes_and_gets_every_weak_word():
 
 def test_a_plan_that_breaks_the_story_is_refused():
     p = outline()
-    p["scenes"][0]["needs"] = {"box_1987.state": "open"}
+    p["scenes"][0]["needs"] = {"box_1987.state": "lost"}
     p["scenes"][1]["uses"] = {"goh": ["k_key_1987"]}
     p["scenes"][2]["day"] = 1
     p["threads"]["answered"] = []
     p["new_words"] = [{"word": "zebra", "zh": "zebra"}]
     text = "\n".join(next_chapter.check_plan(p, STORY))
-    for part in ("needs box_1987.state = open", "before learning it", "already at", "must be answered in this chapter", "'zebra' is not in the list", "needs a Mandarin meaning"):
+    for part in ("needs box_1987.state = lost", "before learning it", "already at", "must be answered in this chapter", "'zebra' is not in the list", "needs a Mandarin meaning"):
         assert part in text
 
 
@@ -409,3 +410,50 @@ def test_a_broken_question_stops_the_build(tmp_path, monkeypatch):
     errors = practice.load("ch01", segments, [{"word": "budget", "chapter": 2}])[1]
     assert len(errors) == 4 and "no line ch01-sc09-999" in errors[0]
     assert practice.load("ch07", segments, [])[1] == []  # a chapter without questions still has word tasks
+
+
+# ---- what the writing of Chapters 4 to 6 taught ----
+def written_chapters():
+    targets, state, out = coverage.load_targets(), None, {}
+    for ch in BIBLE["chapters"]:
+        if "file" in ch:
+            out[ch["no"]] = r = build.process(ch, BIBLE, CAST, targets, state)
+            state = r["state"]
+    return targets, out
+
+
+TARGETS, WRITTEN = written_chapters()
+FOUND = {no: r["found"] for no, r in WRITTEN.items()}
+
+
+def test_people_in_a_picture_keep_their_distance_and_furniture_stays_behind():
+    scenes, lines = [{"id": "sc01", "cast": ["jun"], "place": "room_9", "time": "07:15"}], {"sc01": ["010", "020"]}
+    cast = story.load_characters()
+    _, errors = comic.read("== sc01 room9 day\n010|wide|jun 400 idle sad; mei 500 idle sad", scenes, lines, cast)
+    assert any("on top of each other" in e for e in errors)
+    beats, errors = comic.read("== sc01 keyshop day\n010|wide|jun 400 idle sad|counter\n-- street day\n020|wide|jun . walk sad", scenes, lines, cast)
+    assert errors == [] and beats["sc01"][0]["things"] == ["counter"] and beats["sc01"][1]["things"] == []
+
+
+def test_particles_and_verbs_get_their_spoken_reading():
+    read = lambda text: "".join(t["pinyin"] for t in annotate(text)[0])
+    for text, sound in {"他很慢很慢地坐下": "mànde", "你做得到": "zuòdedào", "我在数": "shǔ", "他在还我": "huán", "他还在": "hái", "球弹了回来": "tán", "一行字": "háng", "我看得见": "kàndejiàn", "那只手": "zhī"}.items():
+        assert sound in read(text), (text, read(text))
+
+
+def test_every_chapter_gives_all_its_weak_words_back():
+    for no in (4, 5, 6):
+        before = {n: FOUND[n] for n in FOUND if n < no}
+        weak = schedule.boost(schedule.scores([t for t in TARGETS if t["chapter"] < no], before, no - 1, lambda w: zipf_frequency(w, "en")))
+        assert [w for w in weak if w not in FOUND[no]] == []
+
+
+def test_no_chapter_repeats_a_favourite_word():
+    assert [n for r in WRITTEN.values() for n in r["flags"]["style"]] == []
+
+
+def test_no_drawing_has_the_same_attribute_twice():
+    js = (story.CONTENT.parent / "site" / "comic.js").read_text(encoding="utf-8")
+    for tag in re.findall(r"<\w+[^<>]*>", js):  # a browser refuses such a drawing and shows nothing
+        names = re.findall(r"\s([a-z-]+)=", tag)
+        assert len(names) == len(set(names)), tag

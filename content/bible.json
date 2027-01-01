@@ -20,7 +20,11 @@
    "girlfriend",
    "stupid",
    "idiot"
-  ]
+  ],
+  "repeats": {
+   "nobody": 6,
+   "suddenly": 2
+  }
  },
  "characters": [
   "jun",

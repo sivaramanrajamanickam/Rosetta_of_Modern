@@ -151,7 +151,7 @@
 185|close|aiman . power neutral
 190|show notebook
 200|two|rohana . hold neutral; goh . idle happy
-210|show newnote
+210|show page
 220|close|rohana . hold happy
 230|two|aiman . cheer laugh; goh . idle laugh
 240|wide|mei . hold happy; rohana . idle happy; goh . idle happy; aiman . cheer laugh; kavi . cheer happy; salmah . idle happy

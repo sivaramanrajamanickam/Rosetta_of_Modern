@@ -295,7 +295,7 @@ async function deskWords(page) {
 }
 /* Rules: what Gemini is told with every job. Claude adds to them; the teacher can too. */
 async function deskRules(page) {
-  const n = await api('/api/next'), WHO = { plan: 'For planning', write: 'For writing', both: 'For planning and writing' }, msg = el('p', { className: 'msg' }); msg.setAttribute('role', 'status');
+  const n = await api('/api/next'), WHO = { plan: 'For planning', write: 'For writing', both: 'For planning and writing', pictures: 'For the pictures' }, msg = el('p', { className: 'msg' }); msg.setAttribute('role', 'status');
   const save = async d => { await api('/api/rules', 'POST', d); await desk(); };
   const edit = (r = { id: '', for: 'write', rule: '', why: '' }) => { const pick = el('select', { name: 'for' }, ...Object.entries(WHO).map(([value, textContent]) => el('option', { value, textContent }))); pick.value = r.for;
     return form([field('Rule', el('textarea', { name: 'rule', required: true, maxLength: 600, value: r.rule })), field('Why', el('input', { name: 'why', maxLength: 300, value: r.why })), field('When', pick)], 'Save the rule', d => save({ ...d, id: r.id || 'teacher-' + Date.now().toString(36) })); };

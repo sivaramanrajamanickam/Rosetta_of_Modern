@@ -83,8 +83,8 @@ test('Claude plans, has Gemini write, corrects and teaches, but cannot approve',
   const due = B.bible.threads.filter(t => !t.resolved && t.resolve_in <= B.chapter).map(t => t.id);
   const scenes = [1, 2, 3, 4].map(i => ({ id: `sc0${i}`, title: { en: 'A', zh: '甲' }, day: B.state.clock[0] + 1, time: `1${i}:00`, place: 'room_9', cast: ['jun', 'mei'], purpose: 'p', events: 'e', needs: {}, introduces: [], sets: {}, learns: {}, uses: {}, words: [] }));
   const plan = { title: { en: 'T', zh: '题' }, grammar: [], threads: { answered: due, opened: [] }, new_words: [{ word: B.new_words[0], zh: '新词' }], scenes };
-  const broken = structuredClone(plan); broken.scenes[0].needs = { 'box_1987.state': 'open' }; broken.scenes[2].day = 1; broken.threads.answered = [];
-  const no = await use('save_plan', { plan: broken }); assert.ok(no.bad); for (const x of ['needs box_1987.state = open', 'already at', 'must be answered']) assert.ok(no.text.includes(x), x);
+  const broken = structuredClone(plan); broken.scenes[0].needs = { 'box_1987.state': 'lost' }; broken.scenes[2].day = 1; broken.threads.answered = [];
+  const no = await use('save_plan', { plan: broken }); assert.ok(no.bad); for (const x of ['needs box_1987.state = lost', 'already at', 'must be answered']) assert.ok(no.text.includes(x), x);
   assert.ok((await use('save_plan', { plan: {} })).bad);
   const saved = JSON.parse((await use('save_plan', { plan })).text); assert.equal(Object.values(saved.words).flat().length, B.boosted.length + 1);
   assert.ok(!(await use('save_rule', { id: 'humour', for: 'write', rule: 'One small joke in every scene.' })).bad);

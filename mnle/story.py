@@ -108,6 +108,10 @@ def check_chapter(chapter, segments, bible, characters, state=None):
         catch = characters[who].get("catch", "").lower().rstrip(".!?")
         if catch and text.count(catch) > bible["limits"]["catchphrase_uses_per_chapter"]:
             errors.append(f"{who}: the catchphrase is used too often")
+    for word, most in bible["limits"].get("repeats", {}).items():
+        n = len(re.findall(rf"\b{word}\b", text))
+        if n > most:
+            notes.append(f"{segments[0].id}: '{word}' is used {n} times in this chapter, the limit is {most}")
     for t in bible["threads"]:
         if "resolved" not in t and t["resolve_in"] < chapter["no"]:
             errors.append(f"{t['id']}: should be answered by chapter {t['resolve_in']}, but it is still open")

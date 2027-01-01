@@ -1,7 +1,7 @@
-# Chapter 5. Written by the generator from the teacher's idea. The format is explained at the top of ch01.txt.
+# Chapter 5. Written by Claude. The format is explained at the top of ch01.txt.
 == sc01
-010|jun*|[On Monday]1, [the box]2 [was still in Room 9]3. [Nobody]4 [came to take it]5.|[星期一]1，[箱子]2[还在九号教室里]3。[没有人]4[来搬走它]5。
-015|jun*|[Puan Rohana]1 [walked past the open door]2 [every morning]3. [She looked in]4, but [she never came in]5.|[罗哈娜校长]1[每天早上]3[走过开着的门]2。[她往里面看]4，[却从来没有进来]5。
+010|jun*|[On Monday]1, [the box]2 [was still in Room 9]3. [The storeroom]4 [had to wait]5.|[星期一]1，[箱子]2[还在九号教室里]3。[储藏室]4[只好等一等]5。
+015|jun*|[That morning]1, [Puan Rohana]2 [walked past the open door]3. [She looked in]4, but [she did not come in]5.|[那天早上]1，[罗哈娜校长]2[走过开着的门]3。[她往里面看]4，[却没有进来]5。
 020|jun*|[Mei Ling]1 [put]2 [a drawing]3 [on the table]4. [A boy]5. [A laugh]6. [A big lock]7.|[美玲]1把[一张画]3[放]2[在桌子上]4。[一个男孩]5。[一张笑脸]6。[一把大锁]7。
 030|mei|[I drew]1 [the photograph]2 [from memory]3. [I might be wrong]4 [about the ears]5.|[我凭记忆]3[画了]1[那张照片]2。[耳朵]5[可能画得不对]4。
 040|aiman|[We must find him]1 [at once]2! [Before the exhibition]3!|[我们必须马上]2[找到他]1！[在展览以前]3！
@@ -26,7 +26,7 @@
 230|kavi|[I will interview him]1! [I have]2 [twenty questions]3!|[我来采访他]1！[我有]2[二十个问题]3！
 240|jun~|[Twenty questions]1. [He will close]2 [like a door]3.|[二十个问题]1。[他会像一扇门]3[一样关上]2。
 250|jun|[Can I]1... [can I talk to him]2?|[我可以]1……[我可以跟他谈]2吗？
-260|jun*|[They all]1 [looked at me]2. [Nobody]3 [laughed]4.|[他们全都]1[看着我]2。[没有人]3[笑]4。
+260|jun*|[They all]1 [looked at me]2. [They did not laugh]3.|[他们全都]1[看着我]2。[他们没有笑]3。
 270|kavi|[You]1 [want]2 [to talk]3? [To a stranger]4? [In a shop]5?|[你]1[想]2[说话]3？[跟陌生人]4？[在店里]5？
 280|jun|[I know]1 [how it feels]2 [to say nothing]3.|[我知道]1[什么也不说]3[是什么感觉]2。
 290|mei|[Then]1 [it must be you]2.|[那么]1，[一定要你去]2。
@@ -111,7 +111,7 @@
 020|jun*|[We had decorated]1 [Room 9]2 [with old things]3 and [paper flowers]4.|[我们用旧东西]3和[纸花]4[布置了]1[九号教室]2。
 030|aiman|[Welcome, guests]1! [Turn left]2 [at the old bell]3! [Do not feed]4 [the reporter]5!|[欢迎各位客人]1！[在旧铃铛那里]3[向左转]2！[请不要喂]4[那位记者]5！
 040|kavi|[Good morning, parents]1! [This is live news]2 [from 1987]3!|[各位家长，早上好]1！[这里是]2[一九八七年的]3[现场新闻]2！
-045|kavi|[Welcome]1 to [the event of the year]2! [Nobody paid me]3 [to say that]4!|[欢迎来到]1[今年最精彩的活动]2！[没有人付钱]3[叫我这样说]4！
+045|kavi|[Welcome]1 to [the event of the year]2! [I was not paid]3 [to say that]4!|[欢迎来到]1[今年最精彩的活动]2！[我不是收了钱]3[才这样说的]4！
 050|jun*|[Mei Ling]1 [explained]2 [her old bell]3. [She looked confident]4. [She did not make one mistake]5.|[美玲]1[解释了]2[她的旧铃铛]3。[她看起来很自信]4。[她一个错误也没有]5。
 052|jun*|[Only I]1 [could see]2 [her fingers]3. [They held]4 [the pen]5 [very hard]6.|[只有我]1[看得见]2[她的手指]3。[它们]4[紧紧地]6[握着]4[笔]5。
 055|salmah|[Your turn]1, Jun Wei. [One important thing]2: [talk to one person]3, [not to a crowd]4.|俊伟，[轮到你了]1。[有一件重要的事]2：[对一个人说]3，[不要对一群人说]4。
@@ -137,13 +137,13 @@
 250|jun*|There was [only one thing left]1. [The box]2, [on the last table]3, [still locked]4.|[只剩一样东西]1了。[箱子]2[在最后一张桌子上]3，[还锁着]4。
 260|jun*|[Puan Rohana]1 [stood beside it]2 [alone]3, [with the small key]4 [in her hand]5.|[罗哈娜校长]1[独自]3[站在它旁边]2，[手里]5[拿着小钥匙]4。
 270|rohana|[Dear guests]1, [I cannot present]2 [this box]3. [It needs]4 [two people]5.|[各位客人]1，[我不能介绍]2[这个箱子]3。[它需要]4[两个人]5。
-280|jun*|[I looked at]1 [the door]2. [Nobody]3.|[我看着]1[门口]2。[没有人]3。
+280|jun*|[I looked at]1 [the door]2. [It was empty]3.|[我看着]1[门口]2。[那里空空的]3。
 290|jun~|[He makes keys]1, [not promises]2. [He told us that]3.|[他做的是钥匙]1，[不是诺言]2。[他跟我们说过]3。
 300|jun*|And [then]1, [in the corridor]2, [I heard keys]3. [Pak Din]4 was [already in the room]5.|[就在那时]1，[走廊里]2[传来钥匙声]3。可是[丁伯伯]4[已经在教室里]5了。
 == sc05
 010|jun*|[Uncle Goh]1 [stood at the door]2. [He had combed]3 [his white hair]4.|[吴叔叔]1[站在门口]2。[他梳过]3[他的白头发]4。
 020|goh|[The road was]1 [very long]2 [today]3.|[今天]3[这条路]1[真长]2。
-030|jun*|[Nobody moved]1. [Two old friends]2 [looked at each other]3 [across forty years]4.|[没有人动]1。[两个老朋友]2[隔着四十年]4[看着对方]3。
+030|jun*|[Everybody stopped moving]1. [Two old friends]2 [looked at each other]3 [across forty years]4.|[每个人都停住了]1。[两个老朋友]2[隔着四十年]4[看着对方]3。
 040|rohana|[You are late]1, Ah Seng.|阿成，[你迟到了]1。
 050|goh|[I know]1. [I asked you]2 [the wrong question]3, Ana. [I did not ask]4 [if you were hurt]5.|[我知道]1。安娜，[我问了你]2[一个不对的问题]3。[我没有问]4[你有没有受伤]5。
 060|goh|[You were honest]1, and [I did not trust you]2. [I am sorry]3.|[你很诚实]1，[我却不信任你]2。[对不起]3。
@@ -183,4 +183,3 @@
 370|jun*|[I looked at]1 [the map]2. [One green line]3 [went into the forest]4. [At the end of it]5 was [a small cross]6.|[我看着]1[地图]2。[一条绿色的线]3[一直通进森林]4。[它的尽头]5是[一个小叉]6。
 380|jun~|[A hundred ringgit]1. [A map]2. [A friend]3 [who did not come back]4.|[一百令吉]1。[一张地图]2。[一个]3[没有回来的]4[朋友]3。
 390|aiman|[So]1... [when do we leave]2?|[那么]1……[我们什么时候出发]2？
-

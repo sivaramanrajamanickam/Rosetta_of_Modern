@@ -1,17 +1,137 @@
 {
- "about": "Rules for the AI that writes drafts (Gemini). Claude keeps this list: after every review a repeated mistake becomes a rule. 'for' says who reads it: plan, write or both.",
+ "about": "Rules for the AI that writes drafts (Gemini). Claude keeps this list: after every review a mistake becomes a rule. 'for' says who reads it: plan, write, both, or pictures for the person who writes the picture script.",
  "rules": [
-  {"id": "facts", "for": "both", "rule": "Use only facts from the story. Never invent a number, a place, a thing that was found or an event that already happened. Count money from the facts.", "why": "A trial draft said RM5 was left when the club had RM90."},
-  {"id": "reason", "for": "both", "rule": "Nobody guesses the answer. A person suspects, blames or decides only after the reader has seen the reason in an earlier line.", "why": "A trial draft let Jun Wei name Pak Din before any clue."},
-  {"id": "source", "for": "write", "rule": "Say only what the people have seen or heard themselves. If somebody found a thing on the floor, do not say later that it was on a person.", "why": "A trial draft moved the oil from the floor to Pak Din's hands."},
-  {"id": "answer", "for": "write", "rule": "Each line answers the line before it or acts on it. A new topic needs a cause.", "why": "Drafts jumped between topics to fit words in."},
-  {"id": "word", "for": "write", "rule": "A practice word must do a job in its sentence. Do not build a line only to hold a word, and do not use the same practice word in two lines next to each other. Leave it out if it does not fit.", "why": "'I had to choose between truth and my fear' was written only for the word."},
-  {"id": "strength", "for": "both", "rule": "Every taught word has a strength from 0 to 100, counted by code: up to 50 for being read 6 times, 30 for appearing in 3 chapters and 20 for being recent. The practice words you get are the weakest ones. Bring each back at least once, in a new situation and not in a copy of an old sentence. If a word fits naturally twice in the scene, use it twice, some lines apart.", "why": "Repetition in new situations is how the story teaches. The code counts again after writing."},
-  {"id": "show", "for": "write", "rule": "Show a feeling with something the body or hands do in this place. Do not repeat 'my heart' or 'my hands were cold' in the chapter.", "why": "Almost every scene ended with a cold heart."},
-  {"id": "voice", "for": "write", "rule": "Each person sounds different. Aiman is loud and jokes. Mei Ling is exact and asks questions. Kavitha speaks like a reporter. Jun Wei speaks in short, simple sentences but thinks in full ones. Pak Din speaks slowly, with few words. Puan Salmah asks before she tells.", "why": "Drafts gave everybody the same voice."},
-  {"id": "thought", "for": "write", "rule": "Give Jun Wei a real inner argument in two or three places: two or three thoughts one after the other that disagree with each other.", "why": "The teacher asked for a story carried mainly by monologue and dialogue."},
-  {"id": "turn", "for": "plan", "rule": "In every scene somebody wants something, something stops them, and the scene ends in a different place from where it started.", "why": "Scenes that only pass on information are dull."},
-  {"id": "mandarin", "for": "write", "rule": "Write each Mandarin line as a Malaysian Chinese speaker would say it to a 13-year-old. Do not follow the English word order. Read it alone: it must be a complete, correct sentence.", "why": "A draft joined two versions of one sentence: 我羞愧得什么也没说想保持沉默."},
-  {"id": "groups", "for": "write", "rule": "Colour whole meaning units, and give every noun, verb and time phrase that has a partner a group.", "why": "Weak pupils learn from phrases that match."}
+  {
+   "id": "facts",
+   "for": "both",
+   "rule": "Use only facts from the story. Never invent a number, a place, a thing that was found or an event that already happened. Count money from the facts.",
+   "why": "A trial draft said RM5 was left when the club had RM90."
+  },
+  {
+   "id": "reason",
+   "for": "both",
+   "rule": "Nobody guesses the answer. A person suspects, blames or decides only after the reader has seen the reason in an earlier line.",
+   "why": "A trial draft let Jun Wei name Pak Din before any clue."
+  },
+  {
+   "id": "source",
+   "for": "write",
+   "rule": "Say only what the people have seen or heard themselves. If somebody found a thing on the floor, do not say later that it was on a person.",
+   "why": "A trial draft moved the oil from the floor to Pak Din's hands."
+  },
+  {
+   "id": "answer",
+   "for": "write",
+   "rule": "Each line answers the line before it or acts on it. A new topic needs a cause.",
+   "why": "Drafts jumped between topics to fit words in."
+  },
+  {
+   "id": "word",
+   "for": "write",
+   "rule": "A practice word must do a job in its sentence. Do not build a line only to hold a word, and do not use the same practice word in two lines next to each other. Leave it out if it does not fit.",
+   "why": "'I had to choose between truth and my fear' was written only for the word."
+  },
+  {
+   "id": "strength",
+   "for": "both",
+   "rule": "Every taught word has a strength from 0 to 100, counted by code: up to 50 for being read 6 times, 30 for appearing in 3 chapters and 20 for being recent. The practice words you get are the weakest ones. Bring each back at least once, in a new situation and not in a copy of an old sentence. If a word fits naturally twice in the scene, use it twice, some lines apart.",
+   "why": "Repetition in new situations is how the story teaches. The code counts again after writing."
+  },
+  {
+   "id": "show",
+   "for": "write",
+   "rule": "Show a feeling with something the body or hands do in this place. Do not repeat 'my heart' or 'my hands were cold' in the chapter.",
+   "why": "Almost every scene ended with a cold heart."
+  },
+  {
+   "id": "voice",
+   "for": "write",
+   "rule": "Each person sounds different. Aiman is loud and jokes. Mei Ling is exact and asks questions. Kavitha speaks like a reporter. Jun Wei speaks in short, simple sentences but thinks in full ones. Pak Din speaks slowly, with few words. Puan Salmah asks before she tells.",
+   "why": "Drafts gave everybody the same voice."
+  },
+  {
+   "id": "thought",
+   "for": "write",
+   "rule": "Give Jun Wei a real inner argument in two or three places: two or three thoughts one after the other that disagree with each other.",
+   "why": "The teacher asked for a story carried mainly by monologue and dialogue."
+  },
+  {
+   "id": "turn",
+   "for": "plan",
+   "rule": "In every scene somebody wants something, something stops them, and the scene ends in a different place from where it started.",
+   "why": "Scenes that only pass on information are dull."
+  },
+  {
+   "id": "mandarin",
+   "for": "write",
+   "rule": "Write each Mandarin line as a Malaysian Chinese speaker would say it to a 13-year-old. Do not follow the English word order. Read it alone: it must be a complete, correct sentence.",
+   "why": "A draft joined two versions of one sentence: 我羞愧得什么也没说想保持沉默."
+  },
+  {
+   "id": "groups",
+   "for": "write",
+   "rule": "Colour whole meaning units, and give every noun, verb and time phrase that has a partner a group.",
+   "why": "Weak pupils learn from phrases that match."
+  },
+  {
+   "id": "link",
+   "for": "plan",
+   "rule": "Before you plan, list what earlier chapters said, showed or joked about. Bring at least three of these things back with a new meaning. Never change an earlier fact. If a person said something that is not true, the story must show why they hid it.",
+   "why": "The principal said in Chapter 2 that nobody knew whose box it was. Chapter 4 had to show that she was hiding her own past."
+  },
+  {
+   "id": "calendar",
+   "for": "both",
+   "rule": "Count the days. Write the day of the last scene and of this one before you use 'every morning', 'yesterday', 'for weeks' or 'last month'. When a person remembers an event, check the place and the day in the earlier scene.",
+   "why": "Chapter 5 said 'every morning' when only one school morning had passed, and Chapter 6 put a talk from Room 9 into the office."
+  },
+  {
+   "id": "count",
+   "for": "both",
+   "rule": "Count people, objects and money again in every scene: who is there, who drives, what was spent and what is left.",
+   "why": "A draft had eight passengers in the van, but one of the eight was the driver."
+  },
+  {
+   "id": "meaning",
+   "for": "write",
+   "rule": "A practice word counts only when the Mandarin line says the meaning that is shown. Do not use the English word in another meaning in the same scene: strong tea is 浓茶, not 结实.",
+   "why": "Words such as strong, left, lost, meet and board looked practised, but pupils saw another meaning."
+  },
+  {
+   "id": "repeat",
+   "for": "write",
+   "rule": "Do not start narration again and again in the same way. 'Nobody' at most six times in a chapter. Say what the people do instead.",
+   "why": "Drafts of Chapters 4 to 6 used 'Nobody' up to 14 times."
+  },
+  {
+   "id": "whole",
+   "for": "write",
+   "rule": "Write Mandarin that divides into clear words. Say 他的意思, not 他的话, when 的话 can be misread, and say 我能听出分别, not 我听得出分别. Read the pinyin of each line before you accept it.",
+   "why": "The word divider joined 的话, 得出 and 上流 in the wrong place and showed wrong pinyin."
+  },
+  {
+   "id": "seen",
+   "for": "write",
+   "rule": "Do not describe clothes, a hat that comes off or a thing in the hand if the pictures cannot show it.",
+   "why": "Pak Din took off his cap in the text, but he wore it in the next picture."
+  },
+  {
+   "id": "numbers",
+   "for": "pictures",
+   "rule": "A number in a picture must be true at that moment. The envelope of 1987 never shows the money of the club.",
+   "why": "The envelope of 1987 was first drawn with RM200 on it."
+  },
+  {
+   "id": "space",
+   "for": "pictures",
+   "rule": "Keep 200 between two people. Furniture stays behind when the story moves to another place. The code checks both.",
+   "why": "Two people stood inside each other, and a shop counter followed them into the street."
+  },
+  {
+   "id": "state",
+   "for": "pictures",
+   "rule": "When an object changes, its picture changes too: an open box is never drawn locked again. Look at every picture once before you finish.",
+   "why": "After the key turned, the box was still drawn with its lock."
+  }
  ]
 }

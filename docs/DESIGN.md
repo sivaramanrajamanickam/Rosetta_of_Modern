@@ -105,6 +105,8 @@ The next chapter is planned from the facts, the knowledge of each person and the
 
 Claude is the editor and Gemini is the writer. Code counts words, chooses the weak ones and checks facts, because a model is not reliable at that. Claude chooses the plot, reads for sense, voice and natural Mandarin, and keeps the rules. The prompts are in `content/prompts/` and are filled by Python (`mnle/generate.py`) and by the app (`worker/mcp.js`), so there is one text for both.
 
+Writing Chapters 4 to 6 added rules on links, days, counting, word meaning, repeated openings, Mandarin word division and pictures. What code can check, code checks: people stand 200 apart, furniture stays behind when the story moves, `limits.repeats` in `bible.json` counts favourite words, and `patterns` in `data/readings.json` choose the reading of characters such as 得, 还 and 数.
+
 The connector speaks the Model Context Protocol at a secret address. Only a fingerprint of the address is stored. Drafts made there stay in the database until `accept` has run all checks (pinyin, word counts, groups) on a computer. The teacher approves chapters; no tool can do that.
 
 ## Practice and review

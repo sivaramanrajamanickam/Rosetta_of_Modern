@@ -1,7 +1,7 @@
-# Chapter 6. Written by the generator from the teacher's idea. The format is explained at the top of ch01.txt.
+# Chapter 6. Written by Claude. The format is explained at the top of ch01.txt.
 == sc01
 010|jun*|[The day after]1 [the exhibition]2, [Room 9]3 [was full of cups]4 and [paper flowers]5.|[展览]2[第二天]1，[九号教室]3里[都是杯子]4和[纸花]5。
-015|jun*|[After school]1, [the club met]2 again. [Nobody]3 [wanted to clean]4.|[放学后]1，[社团]2又[聚会]2了。[没有人]3[想打扫]4。
+015|jun*|[After school]1, [the club met]2 again. [We did not want to clean]3.|[放学后]1，[社团]2又[聚会]2了。[我们都不想打扫]3。
 020|jun*|[Ten people]1 [came in]2 [to say “well done”]3. [I said thank you]4 [ten times]5.|[十个人]1[走进来]2[说“做得好”]3。[我说了]4[十次]5[谢谢]4。
 030|jun~|[Three weeks ago]1, [one thank you]2 [was too heavy for me]3.|[三个星期前]1，[一句谢谢]2[对我来说都太重了]3。
 040|aiman|[Everybody here]1? [Good]2! [Quest Club]3, [the next event]4: [the waterfall]5!|[大家都到了吗]1？[很好]2！[探索社]3的[下一个活动]4：[瀑布]5！
@@ -18,7 +18,7 @@
 140|jun~|[I know]1 [this answer]2. [It has]3 [a true front]4 and [a hidden back]5.|[我认得]1[这个回答]2。[它]3[前面是真的]4，[后面藏着东西]5。
 150|jun|Puan, [may I]1 [ask you]2 [something]3?|校长，[我可以]1[问您]2[一件事]3吗？
 160|jun|Is it [the paper]1? Or [are you afraid of]2 [the map]3?|是因为[文件]1，还是[您害怕]2[那张地图]3？
-170|jun*|[Kavitha's mouth]1 [fell open]2. [Nobody]3 [asks a principal that]4.|[卡薇塔的嘴巴]1[张开了]2。[没有人]3[会这样问校长]4。
+170|jun*|[Kavitha's mouth]1 [fell open]2. [You do not ask]3 [a principal]4 [that]3.|[卡薇塔的嘴巴]1[张开了]2。[没有学生会这样问]3[校长]4。
 180|rohana|[Good question]1. [That is]2 [very annoying]3.|[问得好]1。[这]2[真叫人头疼]3。
 190|rohana|[For forty years]1 [I was angry]2 with [Ah Seng]3. [I never]4 [thought of Mariam]5.|[四十年来]1，[我]2[生阿成]3[的气]2。[我从来没有]4[想过玛丽安]5。
 200|rohana|[What if]1 [she waited]2 [for us]3 [at that waterfall]4?|[如果]1[她]2[在那个瀑布]4[等过]2[我们]3呢？
@@ -55,7 +55,7 @@
 200|aiman|[He succeeded]1! [My friend]2 [repaired a frog]3!|[他成功了]1！[我的朋友]2[修好了一只青蛙]3！
 202|jun*|[I returned]1 [the small light]2 [to Uncle Goh]3.|[我把]1[小灯]2[还给]1[吴叔叔]3。
 204|goh|[By the way]1, [that is forty ringgit]2.|[对了]1，[一共四十令吉]2。
-206|jun*|[Nobody spoke]1. [Then]2 [his shoulders]3 [started to shake]4. [It was his first joke]5 [since 1987]6.|[没有人说话]1。[然后]2[他的肩膀]3[抖了起来]4。[自从一九八七年以来]6，[这是他的第一个笑话]5。
+206|jun*|[The van]1 [was silent]2. [Then]3 [his shoulders]4 [started to shake]5. [It was his first joke]6 [since 1987]7.|[车里]1[一片安静]2。[然后]3[他的肩膀]4[抖了起来]5。[自从一九八七年以来]7，[这是他的第一个笑话]6。
 210|mei|[Seven thirty-two]1. [We have lost]2 [only twelve minutes]3.|[七点三十二分]1。[我们]2[只耽误了十二分钟]3。
 220|jun*|[During the drive]1, [Kavitha]2 [interviewed everybody]3.|[开车的期间]1，[卡薇塔]2[采访了每个人]3。
 230|kavi|[Uncle Goh]1, [introduce Mariam]2 [to our readers]3.|[吴叔叔]1，[请向读者]3[介绍玛丽安]2。
@@ -69,7 +69,7 @@
 == sc03
 010|jun*|[The trail]1 [began]2 [behind a small farm]3. [Trees]4 [closed over our heads]5.|[小径]1[从一个小农场后面]3[开始]2。[树]4[在我们头上合起来]5。
 015|salmah|[This hike]1 [takes two hours]2. [Drink water]3. [Stay together]4.|[这次远足]1[要两个小时]2。[记得喝水]3。[不要走散]4。
-020|salmah|[Rule one]1: [nobody walks alone]2. [Rule two]3: [we leave nothing]4 [in the forest]5.|[第一条规则]1：[谁也不可以独自走]2。[第二条规则]3：[我们不在森林里]5[留下任何东西]4。
+020|salmah|[Rule one]1: [do not walk alone]2. [Rule two]3: [we leave nothing]4 [in the forest]5.|[第一条规则]1：[不可以独自走]2。[第二条规则]3：[我们不在森林里]5[留下任何东西]4。
 030|aiman|[Rule three]1: [snacks]2 [every ten minutes]3!|[第三条规则]1：[每十分钟]3[吃点心]2！
 040|jun*|[I waited for him]1 [to run]2. But [Aiman]3 [stayed beside]4 [Uncle Goh's bad knees]5.|[我等着他]1[往前跑]2。可是[艾曼]3[留在]4[膝盖不好的吴叔叔]5[身边]4。
 050|goh|[You are too fast]1 [for a slow man]2, [boy]3.|[孩子]3，[对一个慢老头来说]2，[你太快了]1。
@@ -106,7 +106,7 @@
 020|jun*|[The two old friends]1 [stood at the edge]2 [in their wet shoes]3.|[两个老朋友]1[穿着湿鞋子]3[站在水边]2。
 030|goh|[Well]1, Ana. [We made it]2.|[好了]1，安娜。[我们到了]2。
 040|rohana|[At last]1.|[终于]1。
-050|jun*|[Nobody took]1 [a photograph]2. [Some things]3 [are better in your head]4.|[没有人拍]1[照片]2。[有些东西]3[留在脑子里更好]4。
+050|jun*|[We took]1 [no photographs]2. [Some things]3 [are better in your head]4.|[我们没有拍]1[照片]2。[有些东西]3[留在脑子里更好]4。
 060|mei|[Look behind the water]1. [There]2! [Do you see it]3? [A dark space]4 [in the rock]5.|[看看水的后面]1。[那里]2！[你们看见了吗]3？[石头中间]5[有一个黑黑的小洞]4。
 070|aiman|[I will go]1 [first]2!|[我]1[先]2[去]1！
 080|jun*|[He took one step]1. [Then]2 [he stopped]3, [all by himself]4.|[他走了一步]1。[然后]2[他]4[自己]4[停了下来]3。
@@ -141,7 +141,7 @@
 330|mei|Puan... [there is]1 [another paper]2 [in the tin]3.|校长……[铁盒里]3[还有]1[另一张纸]2。
 340|mei|[This paper]1 is [new]2.|[这张纸]1[是新的]2。
 == sc05
-010|jun*|[Nobody touched]1 [the sandwiches]2.|[没有人碰]1[那些三明治]2。
+010|jun*|[The sandwiches]1 [waited]2 [in Aiman's bag]3.|[三明治]1[在艾曼的背包里]3[等着]2。
 020|jun*|[The second paper]1 [was white and clean]2. [The ink]3 [was green]4.|[第二张纸]1[又白又干净]2。[墨水]3[是绿色的]4。
 030|kavi|[What]1 is [the date]2? [Read the date]3!|[日期]2[是什么时候]1？[快读日期]3！
 040|mei|[Last month]1.|[上个月]1。
@@ -161,7 +161,7 @@
 160|kavi|[No]1. [We need]2 [names]3, [dates]4 and [papers]5. [I love my job]6.|[还不是]1。[我们需要]2[名字]3、[日期]4和[文件]5。[我爱我的工作]6。
 170|rohana|[She is alone]1 [again]2. [She is still waiting]3 [for an answer]4.|[她]1[又]2[是一个人]1。[她还在等]3[一个回答]4。
 180|goh|[Then]1 [answer]2, Ana.|安娜，[那么]1就[回答]2吧。
-185|aiman|And [she needs support]1. [Nobody wins]2 [without a team]3.|而且[她需要支持]1。[没有球队]3，[谁也赢不了]2。
+185|aiman|And [she needs support]1. [You cannot win]2 [without a team]3.|而且[她需要支持]1。[没有球队]3，[你赢不了]2。
 190|jun*|[Mei Ling]1 [tore a page]2 [out of the blue notebook]3. [She never]4 [does that]5.|[美玲]1[从蓝色笔记本里]3[撕下一页]2。[她从来不]4[这样做]5。
 200|jun*|[Puan Rohana]1 [wrote]2 [for a long time]3. [Then]4 [she read it aloud]5.|[罗哈娜校长]1[写了]2[很久]3。[然后]4[她大声朗读出来]5。
 210|rohana|“[Dear Mariam]1. [I had no time for you]2. [That is the truth]3, and [I am sorry]4.”|“[亲爱的玛丽安]1。[我那时没有时间听你说]2。[那是事实]3，[对不起]4。”
@@ -175,16 +175,15 @@
 290|jun*|[Aiman's bag]1 [went home]2 [full of waste]3 [to recycle]4. [It smelled]5 [worse than his boots]6.|[艾曼的背包]1[装满了要回收的]4[垃圾]3[回家]2。[它]5[比他的球鞋还臭]6。
 300|salmah|[Good habits]1 [have a smell]2, Aiman.|艾曼，[好习惯]1[是有味道的]2。
 310|jun*|[On the way down]1, [Mei Ling]2 [walked beside me]3.|[下山的路上]1，[美玲]2[走在我旁边]3。
-320|mei|[In the office that day]1, [you asked her]2 [if she was afraid]3. [How]4 [did you dare]5?|[那天]1[你问她]2[是不是害怕]3。[你]5[怎么]4[敢]5？
+320|mei|[In Room 9 that day]1, [you asked her]2 [if she was afraid]3. [How]4 [did you dare]5?|[那天在九号教室]1，[你问她]2[是不是害怕]3。[你]5[怎么]4[敢]5？
 330|jun|[I did not dare]1. [I just]2 [could not watch it]3 [any more]4.|[我不敢]1。[我只是]2[不能]3[再]4[看下去]3了。
 340|mei|[That is]1 [the same thing]2, Jun Wei.|俊伟，[那]1[是一样的]2。
 350|jun*|[We came out of the forest]1. [A new sign]2 [stood beside the farm]3. [It was not there]4 [this morning]5.|[我们走出了森林]1。[农场旁边]3[立着一块新牌子]2。[今天早上]5[它还不在那里]4。
 360|kavi|“[Work starts here]1 [in thirty days]2.”|“[三十天后]2，[这里开始施工]1。”
-370|jun*|[Eight people]1 [read one line]2. [Nobody was silent]3 [for long]4.|[八个人]1[读着一行字]2。[没有人]3[沉默]3[很久]4。
+370|jun*|[Eight people]1 [read one line]2. [We were not silent]3 [for long]4.|[八个人]1[读着一行字]2。[我们没有安静]3[多久]4。
 375|salmah|[At least]1 [now we know]2 [the last day]3.|[至少]1[现在我们知道]2[最后一天是哪一天]3。
 380|aiman|[Thirty days]1. [Last time]2 [we had only three weeks]3.|[三十天]1。[上次]2[我们只有三个星期]3。
 382|aiman|[We must do something]1 [at once]2!|[我们必须马上]2[做点什么]1！
 384|mei|[We know how]1 [to organise an exhibition]2. And [we can present]3 [real evidence]4.|[我们知道怎么]1[办展览]2。[我们也可以呈现]3[真正的证据]4。
 386|rohana|[First]1, [I am going to]2 [make some calls]3. [I am a principal]4. [People answer me]5.|[首先]1，[我要去]2[打几个电话]3。[我是校长]4。[他们会回答我]5。
 390|jun~|[In 1987]1 [nobody listened to]2 [a quiet girl]3. [This year]4, [somebody will]5.|[一九八七年]1，[没有人听]2[一个安静的女孩说话]3。[今年]4，[会有人听]5。
-
