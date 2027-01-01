@@ -6,7 +6,7 @@ It is separate from English Quest Studio. It shares nothing at run time, no data
 
 ## What works now
 
-- **Chapter 1, "A New Team"** (131 lines), **Chapter 2, "The Budget"** (176 lines) and **Chapter 3, "The Missing Notebook"** (176 lines), in English, Mandarin and pinyin. They are drafts until the teacher approves them.
+- **Chapter 1, "A New Team"** (131 lines), **Chapter 2, "The Budget"** (176 lines), **Chapter 3, "The Missing Notebook"** (176 lines), **Chapter 4, "A Misunderstanding"** (187 lines), **Chapter 5, "The Exhibition"** (179 lines) and **Chapter 6, "Behind the Water"** (183 lines), in English, Mandarin and pinyin. They are drafts until the teacher approves them.
 - **Word strength**: every taught word has a score from 0 to 100. The weakest words go into the plan of the next chapter first.
 - **Next chapter**: from the teacher's idea, the engine plans and writes a chapter that agrees with the story so far.
 - **Matching by meaning**: tap a phrase and the same meaning lights up in both languages, also when the word order changes or a phrase is split ("turn it off").
