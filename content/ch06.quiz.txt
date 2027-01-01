@@ -1,0 +1,9 @@
+# The format is explained at the top of ch01.quiz.txt.
+ask|sc01-190,sc01-200|Why is Puan Rohana afraid of the map?|Perhaps Mariam waited for them at the waterfall.|The forest is full of snakes.|She has lost the key.|Her mother says no.
+ask|sc02-110,sc02-160|How does Jun Wei repair the van?|He hears that something is loose and pushes in a plug.|He buys new oil.|He asks a driver on the road.|He kicks it three times.
+ask|sc03-170,sc03-200|What is strange about the trees?|The biggest ones have red crosses on them.|They have no leaves.|Somebody has written names on them.|They are full of yellow birds.
+ask|sc04-230,sc04-240|Why did Mariam not go on the trip with her friends?|She could not pay, and she was too proud to say it.|She was angry with Pak Din.|She did not like forests.|She wanted to keep the money.
+ask|sc05-070,sc05-100|How do they know that Mariam still comes here?|The second paper is new, and she writes that she comes every year.|They see her behind the trees.|The farmer tells them.|Her name is on the new sign.
+ask|sc05-340|Why does Mei Ling say “That is the same thing”?|To act because you cannot only watch is also brave.|Jun Wei told her a lie.|Both of them were afraid of the water.|She did not hear his answer.
+say|sc02-170,sc04-240,sc05-390
+write|waste,forest,support|The forest has thirty days. Write three sentences to the principal. What can your school do?

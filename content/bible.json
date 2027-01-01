@@ -51,6 +51,8 @@
   "Ah Seng": "阿成"
  },
  "places": {
+  "forest_trail": "The forest trail",
+  "waterfall": "The waterfall",
   "key_shop": "Uncle Goh's key shop",
   "office": "The principal's office",
   "corridor": "Main corridor, St Aidan's",
@@ -62,6 +64,18 @@
   "field": "The football field"
  },
  "objects": {
+  "van": {
+   "en": [
+    "van"
+   ],
+   "owner": "school"
+  },
+  "tin": {
+   "en": [
+    "tin"
+   ],
+   "owner": "mariam"
+  },
   "trip_map": {
    "en": [
     "waterfall"
@@ -126,6 +140,11 @@
   }
  },
  "knowledge": {
+  "k_late": "Mariam tried to tell Rohana something in 1987, and Rohana said: later",
+  "k_crosses": "Somebody has painted red crosses on the biggest trees in the forest",
+  "k_mariam_why": "Mariam left because her father lost his work, and she could not pay for the trip",
+  "k_mariam_now": "Mariam still comes to the waterfall every year and fights for the trees alone",
+  "k_sign": "A sign says that work starts at the forest in thirty days",
   "k_goh_boy": "Uncle Goh is the boy in the photograph",
   "k_goh_sorry": "Uncle Goh blamed Rohana in 1987 because he wanted somebody to blame",
   "k_wet": "Rain from the roof destroyed the photographs",
@@ -237,7 +256,20 @@
    "id": "t_mariam",
    "question": "What is behind the water, and what happened to Mariam?",
    "resolve_in": 6,
-   "opened": "ch05"
+   "opened": "ch05",
+   "resolved": "ch06"
+  },
+  {
+   "id": "t_forest",
+   "question": "Who wants to cut the forest, and can the club stop it in thirty days?",
+   "resolve_in": 8,
+   "opened": "ch06"
+  },
+  {
+   "id": "t_reply",
+   "question": "Will Mariam answer the letter and come to Room 9?",
+   "resolve_in": 7,
+   "opened": "ch06"
   }
  ],
  "chapters": [
@@ -1741,6 +1773,414 @@
      ],
      "picture": {
       "alt": "Puan Rohana and Uncle Goh turn the small key together."
+     }
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "title": {
+    "en": "Behind the Water",
+    "zh": "水的后面"
+   },
+   "status": "draft",
+   "grammar": [
+    "Past simple",
+    "Past continuous"
+   ],
+   "standards": [],
+   "standards_zh": [
+    "1.1.1",
+    "3.1.1",
+    "3.1.2"
+   ],
+   "file": "ch06.txt",
+   "idea": "The trip that never happened happens at last, forty years late. Behind the waterfall the friends find out why Mariam left: she was ashamed that she had no money, and everybody was too busy to listen. A second, new paper shows that she still comes, and that the forest is in danger. Jun Wei asks a question that nobody dares to ask, and the new problem is already visible on the trees. Plot chosen by Claude.",
+   "scenes": [
+    {
+     "id": "sc01",
+     "title": {
+      "en": "Signed by a Parent",
+      "zh": "家长签名"
+     },
+     "day": 23,
+     "time": "14:30",
+     "place": "room_9",
+     "cast": [
+      "jun",
+      "aiman",
+      "kavi",
+      "salmah",
+      "goh",
+      "mei",
+      "rohana"
+     ],
+     "purpose": "Puan Rohana is afraid of the map, and Jun Wei asks her the question that nobody asks.",
+     "events": "The day after the exhibition they plan the trip with the hundred ringgit. Puan Rohana hides behind her work. Jun Wei asks if she is afraid of the map. She admits it: what if Mariam waited for them? Puan Salmah gives her own advice back to her. Every traveller needs a form signed by a parent, also the principal.",
+     "needs": {
+      "old_money": "100",
+      "goh.and_rohana": "talking again"
+     },
+     "introduces": [
+      "van"
+     ],
+     "sets": {
+      "rohana.goes_on_trip": "yes",
+      "old_money": "0"
+     },
+     "learns": {},
+     "uses": {
+      "jun": [
+       "k_map",
+       "k_mariam"
+      ],
+      "goh": [
+       "k_map"
+      ]
+     },
+     "words": [
+      "event",
+      "waterfall",
+      "adventure",
+      "decorate",
+      "cost",
+      "since",
+      "take your time",
+      "important",
+      "part",
+      "might",
+      "all the time",
+      "at once",
+      "visit"
+     ],
+     "picture": {
+      "alt": "Puan Rohana folds the old map while the club plans the trip."
+     }
+    },
+    {
+     "id": "sc02",
+     "title": {
+      "en": "The Green Frog",
+      "zh": "绿青蛙"
+     },
+     "day": 27,
+     "time": "07:20",
+     "place": "bus_stop",
+     "cast": [
+      "jun",
+      "kavi",
+      "aiman",
+      "din",
+      "salmah",
+      "rohana",
+      "goh",
+      "mei"
+     ],
+     "purpose": "Jun Wei repairs the delay, and on the road they learn that Mariam tried to speak.",
+     "events": "The old van does not start, and Puan Rohana wants to take it as a sign. Jun Wei hears that something is loose. Uncle Goh lends him his small light, and he pushes in a plug. On the road Kavitha interviews Uncle Goh about Mariam. Puan Rohana remembers that she told Mariam: later.",
+     "needs": {
+      "rohana.goes_on_trip": "yes"
+     },
+     "introduces": [],
+     "sets": {
+      "van.state": "repaired"
+     },
+     "learns": {
+      "jun": [
+       "k_late"
+      ],
+      "aiman": [
+       "k_late"
+      ],
+      "mei": [
+       "k_late"
+      ],
+      "kavi": [
+       "k_late"
+      ],
+      "rohana": [
+       "k_late"
+      ],
+      "goh": [
+       "k_late"
+      ],
+      "din": [
+       "k_late"
+      ],
+      "salmah": [
+       "k_late"
+      ]
+     },
+     "uses": {
+      "goh": [
+       "k_mariam"
+      ]
+     },
+     "words": [
+      "passenger",
+      "picnic",
+      "turn off",
+      "turn on",
+      "delay",
+      "borrow",
+      "lend",
+      "during",
+      "introduce",
+      "problem",
+      "succeed",
+      "meet"
+     ],
+     "picture": {
+      "alt": "An old green van at the bus stop. Jun Wei looks under the seat with a small light."
+     }
+    },
+    {
+     "id": "sc03",
+     "title": {
+      "en": "Red Crosses",
+      "zh": "红色的叉"
+     },
+     "day": 27,
+     "time": "09:40",
+     "place": "forest_trail",
+     "cast": [
+      "salmah",
+      "aiman",
+      "jun",
+      "goh",
+      "mei",
+      "rohana",
+      "kavi",
+      "din"
+     ],
+     "purpose": "The forest is beautiful, and something is wrong in it.",
+     "events": "They hike slowly because of Uncle Goh's knees, and Aiman stays beside him. They see a rare hornbill, Mariam's bird. Then Mei Ling finds red crosses on the biggest trees. Kavitha photographs them as evidence, but she does not know of what. Farther on there is rubbish, and Aiman empties his bag to carry it.",
+     "needs": {
+      "van.state": "repaired"
+     },
+     "introduces": [],
+     "sets": {
+      "crosses": "seen on eight big trees"
+     },
+     "learns": {
+      "jun": [
+       "k_crosses"
+      ],
+      "aiman": [
+       "k_crosses"
+      ],
+      "mei": [
+       "k_crosses"
+      ],
+      "kavi": [
+       "k_crosses"
+      ],
+      "rohana": [
+       "k_crosses"
+      ],
+      "goh": [
+       "k_crosses"
+      ],
+      "din": [
+       "k_crosses"
+      ],
+      "salmah": [
+       "k_crosses"
+      ]
+     },
+     "uses": {
+      "rohana": [
+       "k_mariam"
+      ]
+     },
+     "words": [
+      "trail",
+      "hike",
+      "alone",
+      "look out",
+      "guest",
+      "rare",
+      "wildlife",
+      "shiny",
+      "evidence",
+      "strong",
+      "waste",
+      "environment"
+     ],
+     "picture": {
+      "alt": "On a forest trail, Mei Ling points at a red cross on a big tree."
+     }
+    },
+    {
+     "id": "sc04",
+     "title": {
+      "en": "The Tin",
+      "zh": "铁盒"
+     },
+     "day": 27,
+     "time": "11:10",
+     "place": "waterfall",
+     "cast": [
+      "goh",
+      "rohana",
+      "mei",
+      "aiman",
+      "din",
+      "jun"
+     ],
+     "purpose": "They read Mariam's letter, forty years late.",
+     "events": "Aiman wants to go first, stops himself and asks if it is safe. Pak Din and Jun Wei go behind the waterfall with a rope and find a tin. Jun Wei reads the letter, because Puan Rohana has no voice. Mariam had no money for the trip and was too proud to say it. The others were shouting about money. Uncle Goh remembers an old line of poetry. There is another paper in the tin, and it is new.",
+     "needs": {
+      "crosses": "seen on eight big trees"
+     },
+     "introduces": [
+      "tin"
+     ],
+     "sets": {
+      "mariam.letter": "read"
+     },
+     "learns": {
+      "jun": [
+       "k_mariam_why"
+      ],
+      "aiman": [
+       "k_mariam_why"
+      ],
+      "mei": [
+       "k_mariam_why"
+      ],
+      "rohana": [
+       "k_mariam_why"
+      ],
+      "goh": [
+       "k_mariam_why"
+      ],
+      "din": [
+       "k_mariam_why"
+      ]
+     },
+     "uses": {
+      "mei": [
+       "k_mariam"
+      ]
+     },
+     "words": [
+      "at last",
+      "confident",
+      "without",
+      "explain",
+      "proud",
+      "remember",
+      "trust",
+      "spend",
+      "missing",
+      "chance",
+      "after school",
+      "never mind"
+     ],
+     "picture": {
+      "alt": "Jun Wei and Pak Din stand behind a waterfall. Jun Wei holds a metal tin."
+     }
+    },
+    {
+     "id": "sc05",
+     "title": {
+      "en": "The Green Pen",
+      "zh": "绿色的笔"
+     },
+     "day": 27,
+     "time": "12:15",
+     "place": "waterfall",
+     "cast": [
+      "jun",
+      "kavi",
+      "mei",
+      "aiman",
+      "rohana",
+      "salmah",
+      "goh",
+      "din"
+     ],
+     "purpose": "Mariam is alive and alone, and the friends have thirty days.",
+     "events": "The new paper is from last month. Mariam comes every year. Somebody wants to cut the biggest trees, she wrote to everybody and nobody answered. Puan Rohana writes an answer and invites her to Room 9. All eight sign it. They carry the waste home. On the way down Mei Ling tells Jun Wei that he was brave. At the farm there is a new sign: work starts in thirty days.",
+     "needs": {
+      "mariam.letter": "read"
+     },
+     "introduces": [],
+     "sets": {
+      "mariam.reply": "an answer waits in the tin",
+      "forest.days_left": "30"
+     },
+     "learns": {
+      "jun": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "aiman": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "mei": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "kavi": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "rohana": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "goh": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "din": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ],
+      "salmah": [
+       "k_mariam_why",
+       "k_mariam_now",
+       "k_sign"
+      ]
+     },
+     "uses": {
+      "kavi": [
+       "k_crosses"
+      ],
+      "mei": [
+       "k_din_oils"
+      ]
+     },
+     "words": [
+      "suspect",
+      "by the way",
+      "invite",
+      "forgive",
+      "celebration",
+      "chat",
+      "forest",
+      "recycle",
+      "habit",
+      "support",
+      "return",
+      "at least",
+      "misunderstand",
+      "allowance",
+      "organise",
+      "present"
+     ],
+     "picture": {
+      "alt": "Eight people stand in front of a new sign at the edge of the forest."
      }
     }
    ]

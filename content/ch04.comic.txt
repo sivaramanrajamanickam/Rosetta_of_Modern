@@ -97,7 +97,7 @@
 020|two|din . fall neutral; kavi . idle neutral|boards
 030|close|jun . think worried
 040|two|jun 820 sorry worried; din 1260< idle surprised; -mei; -kavi; -aiman|box
-050|close|aiman 640 point neutral
+050|close|aiman 560 point neutral
 060|two|din . shrug surprised; aiman . point neutral; -jun
 080|close|aiman . sorry sad
 090|close|din . idle happy

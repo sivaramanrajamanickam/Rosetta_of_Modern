@@ -2,14 +2,16 @@
 A chapter without a script still gets pictures: the app then places the people of each scene itself."""
 from . import story
 
-PLACES = {"corridor": "corridor", "class_1a": "classroom", "room_9": "room9", "bus_stop": "bus", "jun_home": "home", "shops": "street", "field": "field", "office": "office", "key_shop": "keyshop"}
-DRAWN = {"classroom", "corridor", "field", "gate", "office", "library", "canteen", "hall", "garden", "church", "store", "room9", "street", "keyshop", "bus", "home"}
+PLACES = {"corridor": "corridor", "class_1a": "classroom", "room_9": "room9", "bus_stop": "bus", "jun_home": "home", "shops": "street", "field": "field", "office": "office", "key_shop": "keyshop", "forest_trail": "forest", "waterfall": "waterfall"}
+DRAWN = {"classroom", "corridor", "field", "gate", "office", "library", "canteen", "hall", "garden", "church", "store", "room9", "street", "keyshop", "bus", "home", "forest", "waterfall"}
 LIGHT = {"morning", "day", "evening", "night", "rain"}
 SHOTS = {"", "wide", "group", "two", "close"}
 POSES = {"idle", "wave", "point", "think", "hips", "cheer", "hold", "shrug", "sorry", "walk", "punch", "block", "kick", "power", "fall"}
 FACES = {"happy", "laugh", "neutral", "sad", "worried", "surprised", "angry", "think"}
-THINGS = {"map", "fan", "box", "book", "book2", "book3", "envelope", "ball", "boards", "keywall", "counter", "table", "oil", "can", "board", "bucket"}
-SHOWN = {"map", "coin", "fan", "box", "notebook", "keyring", "key", "shinykey", "envelope", "budget", "receipt", "keywall", "four", "lock", "pen", "ball", "five", "table", "oil", "can", "page", "door", "photo", "coins", "oldletter", "clubmoney", "sketch", "sketchold", "bell", "drop", "bag", "openbox", "greenmap"}
+THINGS = {"map", "fan", "box", "book", "book2", "book3", "envelope", "ball", "boards", "keywall", "counter", "table", "oil", "can", "board", "bucket", "photoboards", "van", "rubbish", "signboard"}
+SHOWN = {"map", "coin", "fan", "box", "notebook", "keyring", "key", "shinykey", "envelope", "budget", "receipt", "keywall", "four", "lock", "pen", "ball", "five", "table", "oil", "can", "page", "door", "photo", "coins", "oldletter", "clubmoney", "sketch", "sketchold", "bell", "drop", "bag", "openbox", "greenmap", "form", "newnote", "budget100", "plug", "ants", "hornbill", "redcross", "tin", "sign"}
+
+ROOM = 200  # the least distance between two people
 
 
 def light(time):
@@ -48,6 +50,8 @@ def read(text, scenes, lines, characters):
             if row.startswith("== "):
                 scene, seen, things, beats = parts.pop(0), {}, [], []
                 out[scene] = beats
+            else:
+                things = []  # furniture does not walk to the next place
             if scene not in lines:
                 errors.append(f"the pictures name {scene}, which is not in the chapter")
             if len(parts) != 2 or parts[0] not in DRAWN or parts[1] not in LIGHT:
@@ -67,6 +71,8 @@ def read(text, scenes, lines, characters):
         for p in filter(None, (x.strip() for x in people.split(";"))):
             person(p, seen, where, errors)
         errors += [f"{where}: {k} has no drawing" for k in seen if k not in characters]
+        row_x = sorted((int(str(v["at"]).rstrip("<")), k) for k, v in seen.items())
+        errors += [f"{where}: {a[1]} and {b[1]} stand on top of each other, keep {ROOM} between them" for a, b in zip(row_x, row_x[1:]) if b[0] - a[0] < ROOM]
         if stuff:
             things = [] if stuff == "none" else [x.strip() for x in stuff.split(",")]
             errors += [f"{where}: there is no drawing called {x}" for x in things if x not in THINGS]

@@ -161,6 +161,6 @@
 320|close|jun . idle sad
 330|two|kavi 860 hold worried; aiman 1240< idle sad; -jun
 340|close|aiman . idle neutral
-360|wide|aiman 1380 walk sad; jun 300 idle sad; kavi 700 idle sad; mei 520 idle sad
+360|wide|aiman 1380 walk sad; jun 300 idle sad; kavi 780 idle sad; mei 540 idle sad
 370|show door|||CREAK
 380|show key
